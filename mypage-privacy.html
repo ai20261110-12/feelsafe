@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>개인정보 및 데이터 - FeelSafe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/mypage.css">
+</head>
+<body>
+  <div class="app set">
+    <!-- Header Theme=Light -->
+    <header class="app-header app-header--light">
+      <a href="home.html" aria-label="FeelSafe 홈">
+        <img src="assets/icons/logo-navy.svg" width="59.2156" height="12.0156" alt="">
+      </a>
+      <div class="app-header__actions">
+        <button class="icon-btn" type="button" aria-label="알림, 새 알림 있음" data-bell>
+          <img src="assets/icons/bell-navy.svg" width="16" height="16" alt="">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <a class="icon-btn" href="mypage.html" aria-label="프로필">
+          <img src="assets/icons/account-navy.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="set__main">
+      <!-- Page Title: Show Back 켬 -->
+      <div class="page-title">
+        <div class="page-title__row">
+          <button class="page-title__back" type="button" aria-label="뒤로 가기" data-back="mypage.html">
+            <img src="assets/icons/arrow-back.svg" width="16" height="16" alt="">
+          </button>
+          <h1 class="text-title-medium-semibold">개인정보 및 데이터</h1>
+        </div>
+        <p class="page-title__caption text-body-small-regular">기록 보관과 권한 관리</p>
+      </div>
+      <section class="set-card" aria-labelledby="data-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="data-title">내 데이터</h2>
+          </div>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-keep v-keep" aria-describedby="d-keep" data-pending>
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-keep">기록 보관 기간</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-keep">지난 기록은 기간이 지나면 지워집니다</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-keep">1년</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-photokeep v-photokeep" aria-describedby="d-photokeep" data-pending>
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-photokeep">사진 보관 기간</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-photokeep">상처 사진은 이 휴대폰에만 저장됩니다</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-photokeep">30일</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-export" aria-describedby="d-export" data-pending>
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-export">기록 내보내기</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-export">진료 때 보여줄 수 있게 파일로 저장</span>
+            </span>
+            <span class="settings-row__trailing"><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+        </ul>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+
+      <section class="set-card" aria-labelledby="share-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="share-title">공유 및 권한</h2>
+          </div>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <a class="settings-row" href="mypage-guardian.html" aria-labelledby="t-guardianshare v-guardianshare" aria-describedby="d-guardianshare">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-guardianshare">보호자 공유</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-guardianshare">보호자 관리에서 바꿀 수 있어요</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-guardianshare">꺼짐</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-location v-location" aria-describedby="d-location" data-pending>
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-location">위치 정보</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-location">위험 알림에 위치를 넣지 않습니다</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-location">사용 안 함</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-permission" aria-describedby="d-permission" data-pending>
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-permission">기기 권한</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-permission">블루투스 · 알림 · 카메라</span>
+            </span>
+            <span class="settings-row__trailing"><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+        </ul>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+
+      <section class="set-card" aria-labelledby="account-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="account-title">계정</h2>
+          </div>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-policy" data-pending>
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-policy">개인정보 처리방침</span>
+            </span>
+            <span class="settings-row__trailing"><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-deleteall" aria-describedby="d-deleteall" aria-haspopup="dialog" data-sheet="delete-sheet">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-deleteall">모든 기록 삭제</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-deleteall">삭제하면 되돌릴 수 없습니다</span>
+            </span>
+            <span class="settings-row__trailing"><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+          <li>
+            <a class="settings-row" href="index.html" aria-labelledby="t-logout">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-logout">로그아웃</span>
+            </span>
+            <span class="settings-row__trailing"><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-withdraw" aria-haspopup="dialog" data-sheet="withdraw-sheet">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-withdraw">회원 탈퇴</span>
+            </span>
+            <span class="settings-row__trailing"><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+        </ul>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+    </main>
+
+    <!-- 6-7 모든 기록 삭제 확인 (Bottom Sheet Type=Confirm, 02 설계 7차 P12 · 8차 E).
+         예시 화면이라 확인해도 지우지 않는다. 처음 초점은 되돌리기 쉬운 "취소" -->
+    <dialog class="sheet" id="delete-sheet" aria-labelledby="delete-sheet-title" aria-describedby="delete-sheet-caption">
+      <div class="sheet__titles">
+        <h2 class="text-title-small-semibold" id="delete-sheet-title">모든 기록을 지울까요?</h2>
+        <p class="sheet__caption text-body-small-regular" id="delete-sheet-caption">위험 기록 · 사진 · 메모가 이 휴대폰에서 모두 지워지고 되돌릴 수 없어요.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--large btn--brand text-body-medium-semibold" type="button" data-sheet-ok="예시 화면이라 실제로 지우지 않았습니다.">지우기</button>
+        <button class="btn btn--large btn--inverse text-body-medium-semibold" type="button" data-sheet-cancel autofocus>취소</button>
+      </div>
+    </dialog>
+
+    <!-- 6-7 회원 탈퇴 확인 (Bottom Sheet Type=Confirm, 02 설계 7차 P12 · 8차 E) -->
+    <dialog class="sheet" id="withdraw-sheet" aria-labelledby="withdraw-sheet-title" aria-describedby="withdraw-sheet-caption">
+      <div class="sheet__titles">
+        <h2 class="text-title-small-semibold" id="withdraw-sheet-title">탈퇴할까요?</h2>
+        <p class="sheet__caption text-body-small-regular" id="withdraw-sheet-caption">계정과 모든 기록이 지워지고, 보호자 연결도 끊어져요.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--large btn--brand text-body-medium-semibold" type="button" data-sheet-ok="예시 화면이라 실제로 탈퇴하지 않았습니다.">탈퇴하기</button>
+        <button class="btn btn--large btn--inverse text-body-medium-semibold" type="button" data-sheet-cancel autofocus>취소</button>
+      </div>
+    </dialog>
+    <!-- Navigation Active=Settings -->
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <ul class="tabbar__list">
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="home.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-home.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">홈</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="sensor.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-sensor.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">센서</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="body-map.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-bodymap.svg" width="13.5322" height="21" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">신체 지도</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="history.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-history.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">기록</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="settings.html" aria-current="page">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-settings-active.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">설정</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/mypage.js"></script>
+</body>
+</html>

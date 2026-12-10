@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>신체 지도 - FeelSafe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/body-figure.css">
+  <link rel="stylesheet" href="css/body-map.css">
+</head>
+<body>
+  <div class="app body-map">
+    <!-- Header Theme=Light -->
+    <header class="app-header app-header--light">
+      <a href="home.html" aria-label="FeelSafe 홈">
+        <img src="assets/icons/logo-navy.svg" width="59.2156" height="12.0156" alt="">
+      </a>
+      <div class="app-header__actions">
+        <button class="icon-btn" type="button" aria-label="알림, 새 알림 있음" data-bell>
+          <img src="assets/icons/bell-navy.svg" width="16" height="16" alt="">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <a class="icon-btn" href="mypage.html" aria-label="프로필">
+          <img src="assets/icons/account-navy.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="body-map__main">
+      <!-- Page Title: Show Back 끔(탭 최상위), Show Caption 켬, Show Example 끔 -->
+      <div class="page-title">
+        <div class="page-title__row">
+          <h1 class="text-title-medium-semibold">신체 지도</h1>
+        </div>
+        <p class="page-title__caption text-body-small-regular">최근 7일 동안 부위별 위험 이력을 모아 보여줍니다.</p>
+      </div>
+
+      <!-- ===== 지도 카드 ===== -->
+      <section class="bm-card" aria-labelledby="map-title">
+        <h2 class="sr-only" id="map-title">부위별 상태</h2>
+
+        <div class="chip-group bm-card__row" role="radiogroup" aria-label="보기" data-group="view">
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="front">전면</button>
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="true" tabindex="0" data-value="back">후면</button>
+        </div>
+
+        <div class="figure">
+          <!-- 02 설계 3차 E2·E3: 부위 20개를 CSS 도형으로 그리고, 라디오 그룹으로 고른다. 이름이 그림의 글자 대안 -->
+          <div class="figure__body" id="figure-back" role="radiogroup" aria-label="신체 부위 (후면)" aria-describedby="figure-hint">
+            <button class="part part--none part--head" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="head" aria-label="머리, 측정 불가"></button>
+            <button class="part part--none part--neck" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="neck" aria-label="목, 측정 불가"></button>
+            <button class="part part--safe part--dashed part--back" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="back" aria-label="등, 정상, 간접 추정"></button>
+            <button class="part part--warning part--dashed part--waist" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="waist" aria-label="허리, 주의, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--hip" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="hip" aria-label="엉덩이, 정상, 간접 추정"></button>
+            <button class="part part--danger part--dashed part--sacrum" type="button" role="radio" aria-checked="true" tabindex="0" data-part="sacrum" aria-label="엉치뼈, 위험, 최근 7일 4회 반복, 간접 추정"></button>
+            <button class="part part--safe part--solid part--r-arm" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="r-arm" aria-label="오른팔, 정상, 직접 측정"></button>
+            <button class="part part--warning part--dashed part--r-hand" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="r-hand" aria-label="오른손, 주의, 최근 7일 3회 반복, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--l-arm" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="l-arm" aria-label="왼팔, 정상, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--l-hand" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="l-hand" aria-label="왼손, 정상, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--r-thigh" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="r-thigh" aria-label="오른 허벅지, 정상, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--r-knee" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="r-knee" aria-label="오른 무릎, 정상, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--r-calf" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="r-calf" aria-label="오른 종아리, 정상, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--r-ankle" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="r-ankle" aria-label="오른 발목, 정상, 간접 추정"></button>
+            <button class="part part--none part--r-sole" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="r-sole" aria-label="오른 발바닥, 측정 불가"></button>
+            <button class="part part--safe part--dashed part--l-thigh" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="l-thigh" aria-label="왼 허벅지, 정상, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--l-knee" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="l-knee" aria-label="왼 무릎, 정상, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--l-calf" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="l-calf" aria-label="왼 종아리, 정상, 간접 추정"></button>
+            <button class="part part--safe part--dashed part--l-ankle" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="l-ankle" aria-label="왼 발목, 정상, 간접 추정"></button>
+            <button class="part part--none part--l-sole" type="button" role="radio" aria-checked="false" tabindex="-1" data-part="l-sole" aria-label="왼 발바닥, 측정 불가"></button>
+
+            <!-- Repeat Badge: 횟수는 부위 이름에 들어 있어 그림 위 배지는 숨긴다 -->
+            <span class="repeat-badge figure__badge figure__badge--sacrum text-caption-small-semibold" aria-hidden="true">4</span>
+            <span class="repeat-badge figure__badge figure__badge--r-hand text-caption-small-semibold" aria-hidden="true">3</span>
+
+            <span class="figure__side figure__side--left text-caption-small-regular" aria-hidden="true">왼쪽</span>
+            <span class="figure__side figure__side--right text-caption-small-regular" aria-hidden="true">오른쪽</span>
+          </div>
+          <!-- 02 설계 3차 C1: 전면 그림 시안이 없어 임시 안내 -->
+          <p class="figure__empty text-body-small-regular" id="figure-front" hidden>전면 그림은 아직 준비 중입니다.</p>
+        </div>
+
+        <p class="bm-card__hint text-body-small-regular" id="figure-hint">부위를 누르면 아래에 상세 정보가 나타납니다.</p>
+
+        <div class="legend">
+          <div class="legend__row">
+            <h3 class="legend__title text-body-small-semibold">상태</h3>
+            <ul class="legend__items legend__items--status">
+              <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--safe" aria-hidden="true"></span>정상</li>
+              <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--warning" aria-hidden="true"></span>주의</li>
+              <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--danger" aria-hidden="true"></span>위험</li>
+              <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--neutral" aria-hidden="true"></span>측정 불가</li>
+            </ul>
+          </div>
+          <!-- 02 설계 3차 C2: 그림의 실선·점선 테두리를 설명하는 범례를 더함 (Legend Item 계약 3장 2번) -->
+          <div class="legend__row">
+            <h3 class="legend__title text-body-small-semibold">테두리</h3>
+            <ul class="legend__items">
+              <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--outline-strong" aria-hidden="true"></span>직접 측정</li>
+              <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--outline-dashed" aria-hidden="true"></span>간접 추정</li>
+            </ul>
+          </div>
+          <div class="legend__row legend__row--stack">
+            <h3 class="sr-only">반복</h3>
+            <ul class="legend__items">
+              <li class="legend-item text-body-small-regular"><span class="repeat-badge repeat-badge--legend text-caption-small-semibold" aria-hidden="true">반복</span>최근 7일 3회 이상 반복된 횟수</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 상세 카드 ===== -->
+      <section class="bm-card" id="detail" aria-labelledby="detail-title">
+        <div class="detail__head">
+          <div class="detail__texts">
+            <h2 class="text-title-small-semibold" id="detail-title">엉치뼈</h2>
+            <p class="detail__caption text-body-small-regular" id="detail-caption">후면 · 최근 발생 12월 8일 14:20</p>
+          </div>
+          <span class="status-label status-label--danger text-body-small-medium" id="detail-status">위험</span>
+        </div>
+
+        <!-- 엉치뼈만 시안에 수치가 있다. 다른 부위는 수치를 지어내지 않는다 (02 설계 3차 E4·C3) -->
+        <dl class="metrics" id="detail-metrics">
+          <div class="metric">
+            <dt class="metric__label text-body-small-regular">온도</dt>
+            <dd class="metric__value"><span class="text-title-medium-semibold">측정 불가</span></dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label text-body-small-regular">압력</dt>
+            <dd class="metric__value metric__value--danger"><span class="text-title-large-semibold">22.4</span><span class="metric__unit"><img src="assets/icons/unit-kpa-danger.svg" width="6" height="4" alt=""></span><span class="sr-only">킬로파스칼, 위험</span></dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label text-body-small-regular">접촉</dt>
+            <dd class="metric__value metric__value--warning"><span class="text-title-large-semibold">있음</span><span class="sr-only">, 주의</span></dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label text-body-small-regular">충격</dt>
+            <dd class="metric__value metric__value--safe"><span class="text-title-large-semibold">0.0</span><img src="assets/icons/unit-g-safe.svg" width="8" height="8" alt=""><span class="sr-only">G, 정상</span></dd>
+          </div>
+          <!-- 02 설계 3차 C4: 측정값이 아닌 셈 값은 상태 색을 쓰지 않는다 -->
+          <div class="metric">
+            <dt class="metric__label text-body-small-regular">위험 지속</dt>
+            <dd class="metric__value"><span class="text-title-large-semibold">70</span><span class="text-body-small-regular">분</span></dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label text-body-small-regular">반복 (7일)</dt>
+            <dd class="metric__value"><span class="text-title-large-semibold">4</span><span class="text-body-small-regular">회</span></dd>
+          </div>
+        </dl>
+
+        <aside class="notice-box" id="detail-notice" aria-labelledby="notice-title">
+          <h3 class="notice-box__title text-body-medium-semibold" id="notice-title">반복 위험 안내</h3>
+          <p class="text-body-small-regular">최근 7일 동안 엉치뼈 압력 위험이 4회 반복됐어요. 30분마다 앉은 자세를 바꾸고, 아픈지 확인해 주세요.</p>
+        </aside>
+
+        <!-- 다른 부위: 시안에 있는 이력·반복 횟수만 보여 준다 (02 설계 3차 E4) -->
+        <p class="detail__repeat text-body-small-regular" id="detail-repeat" hidden><span class="repeat-badge text-caption-small-semibold" aria-hidden="true"></span><span></span></p>
+        <ol class="history-list" id="detail-history" aria-label="이 부위의 위험 이력" hidden></ol>
+        <p class="detail__empty text-body-small-regular" id="detail-empty" hidden>최근 7일 동안 위험 기록이 없습니다.</p>
+
+        <div class="bm-card__actions" id="detail-actions">
+          <!-- 02 설계 3차 E7: 아래 상태 기록으로 이동 -->
+          <button class="btn btn--large btn--inverse text-body-medium-semibold" type="button" id="go-record">상태 기록</button>
+        </div>
+      </section>
+
+      <!-- ===== 반복 위험 부위 ===== -->
+      <section class="bm-card" aria-labelledby="repeat-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="repeat-title">반복 위험 부위</h2>
+            <p class="section-title__caption text-body-small-regular">최근 7일 동안 3회 이상 위험이 생긴 부위</p>
+          </div>
+        </div>
+        <!-- 02 설계 3차 E10: 계약 없는 줄. 누를 수 없는 줄로 둔다 -->
+        <ul class="repeat-list">
+          <li class="repeat-row">
+            <span class="repeat-badge text-caption-small-semibold" aria-hidden="true">4</span>
+            <div class="repeat-row__body">
+              <p class="text-body-medium-semibold">엉치뼈 · 압력 위험 4회</p>
+              <p class="repeat-row__meta text-body-small-regular">마지막 <time datetime="2026-12-08T14:20">12월 8일 14:20</time></p>
+            </div>
+            <span class="status-label status-label--danger text-body-small-medium">위험</span>
+          </li>
+          <li class="repeat-row">
+            <span class="repeat-badge text-caption-small-semibold" aria-hidden="true">3</span>
+            <div class="repeat-row__body">
+              <p class="text-body-medium-semibold">오른손 · 고온 물체 접근 3회</p>
+              <p class="repeat-row__meta text-body-small-regular">마지막 <time datetime="2026-12-08T09:05">12월 8일 09:05</time></p>
+            </div>
+            <span class="status-label status-label--warning text-body-small-medium">주의</span>
+          </li>
+          <!-- 02 설계 8차 D2-6: 4-4와 같게 왼손 · 저온 3회를 더한다 (그림 배지는 시안에 없어 목록에만) -->
+          <li class="repeat-row">
+            <span class="repeat-badge text-caption-small-semibold" aria-hidden="true">3</span>
+            <div class="repeat-row__body">
+              <p class="text-body-medium-semibold">왼손 · 저온 3회</p>
+              <p class="repeat-row__meta text-body-small-regular">마지막 <time datetime="2026-12-08T11:05">12월 8일 11:05</time></p>
+            </div>
+            <span class="status-label status-label--warning text-body-small-medium">주의</span>
+          </li>        </ul>
+      </section>
+
+      <!-- ===== 위험 이력 ===== -->
+      <section class="bm-card" aria-labelledby="history-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="history-title">위험 이력</h2>
+            <p class="section-title__caption text-body-small-regular">위험이 생긴 시간과 부위</p>
+          </div>
+        </div>
+        <!-- 02 설계 3차 E6: 오늘 = 12월 8일 → 8차 D1 · D2-5: 오늘 4줄, 7일 · 30일 = 7줄 (더 오래된 예시 데이터 없음) -->
+        <div class="chip-group bm-card__row" role="radiogroup" aria-label="기간" data-group="period">
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="today">오늘</button>
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="true" tabindex="0" data-value="7d">7일</button>
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="30d">30일</button>
+        </div>
+        <ol class="history-list" id="history-list" aria-labelledby="history-title">
+          <li class="history-item" data-part="sacrum" data-day="8">
+            <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-08T14:20">14:20</time><span class="history-item__date text-body-small-regular">12월 8일</span></span>
+            <span class="history-item__body"><span class="text-body-medium-semibold">엉치뼈 · 압력 위험</span><span class="text-body-small-regular">지속 1시간 10분</span></span>
+            <span class="status-label status-label--danger text-body-small-medium">위험</span>
+          </li>
+          <li class="history-item" data-part="l-hand" data-day="8">
+            <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-08T11:05">11:05</time><span class="history-item__date text-body-small-regular">12월 8일</span></span>
+            <span class="history-item__body"><span class="text-body-medium-semibold">왼손 · 저온</span><span class="text-body-small-regular">지속 25분</span></span>
+            <span class="status-label status-label--warning text-body-small-medium">주의</span>
+          </li>
+          <li class="history-item" data-part="r-hand" data-day="8">
+            <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-08T09:05">09:05</time><span class="history-item__date text-body-small-regular">12월 8일</span></span>
+            <span class="history-item__body"><span class="text-body-medium-semibold">오른손 · 고온 물체 접근</span><span class="text-body-small-regular">지속 3분</span></span>
+            <span class="status-label status-label--warning text-body-small-medium">주의</span>
+          </li>
+          <li class="history-item" data-part="r-hand" data-day="8">
+            <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-08T07:40">07:40</time><span class="history-item__date text-body-small-regular">12월 8일</span></span>
+            <span class="history-item__body"><span class="text-body-medium-semibold">오른손 · 충격</span><span class="text-body-small-regular">1초 미만</span></span>
+            <span class="status-label status-label--warning text-body-small-medium">주의</span>
+          </li>
+          <li class="history-item" data-part="sacrum" data-day="7">
+            <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-07T21:40">21:40</time><span class="history-item__date text-body-small-regular">12월 7일</span></span>
+            <span class="history-item__body"><span class="text-body-medium-semibold">엉치뼈 · 압력 위험</span><span class="text-body-small-regular">지속 48분</span></span>
+            <span class="status-label status-label--danger text-body-small-medium">위험</span>
+          </li>
+          <li class="history-item" data-part="waist" data-day="7">
+            <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-07T15:10">15:10</time><span class="history-item__date text-body-small-regular">12월 7일</span></span>
+            <span class="history-item__body"><span class="text-body-medium-semibold">허리 · 같은 자세 지속</span><span class="text-body-small-regular">지속 2시간</span></span>
+            <span class="status-label status-label--warning text-body-small-medium">주의</span>
+          </li>
+          <li class="history-item" data-part="r-hand" data-day="6">
+            <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-06T11:30">11:30</time><span class="history-item__date text-body-small-regular">12월 6일</span></span>
+            <span class="history-item__body"><span class="text-body-medium-semibold">오른손 · 고온 물체 접근</span><span class="text-body-small-regular">지속 2분</span></span>
+            <span class="status-label status-label--warning text-body-small-medium">주의</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ===== 상태 기록 (카드 없음) ===== -->
+      <section class="record" aria-labelledby="record-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="record-title" tabindex="-1">상태 기록</h2>
+            <p class="section-title__caption text-body-small-regular" id="record-caption">엉치뼈 · 12월 8일 14:20 위험 이후</p>
+          </div>
+        </div>
+
+        <div class="record__photos">
+          <!-- Photo Slot: 찬 칸이 앞, 빈 칸은 맨 뒤 하나 (02 설계 3차 E8: 최대 4장, 어디에도 보내지 않음) -->
+          <ul class="photo-list" id="photo-list" aria-label="사진">
+            <li class="photo-slot photo-slot--filled"><span class="photo-slot__placeholder text-body-small-regular" role="img" aria-label="예시 사진 자리">사진</span></li>
+            <li class="photo-list__add">
+              <button class="photo-slot photo-slot--empty text-body-small-medium" type="button" id="photo-add">
+                <img src="assets/icons/plus-16.svg" width="16" height="16" alt="">사진 추가
+              </button>
+            </li>
+          </ul>
+          <input class="sr-only" type="file" accept="image/*" id="photo-input" tabindex="-1" aria-hidden="true">
+          <!-- 02 설계 3차 C5: Photo Slot 계약 2장의 저장 위치 안내 -->
+          <p class="record__note text-body-small-regular">사진은 이 휴대폰에만 저장됩니다.</p>
+        </div>
+
+        <div class="memo-field">
+          <label class="text-body-medium-semibold" for="memo">메모</label>
+          <textarea class="memo-field__box text-body-medium-regular" id="memo" rows="4" placeholder="통증, 붓기 등을 적어 주세요."></textarea>
+        </div>
+
+        <div class="record__actions">
+          <!-- 02 설계 3차 E9: 저장할 곳이 없어 안내만 보여 준다 (미구현) -->
+          <button class="btn btn--large btn--brand text-body-medium-semibold" type="button" id="record-save">기록 저장</button>
+          <p class="record__status text-body-small-regular" id="record-status" role="status"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation Active=Body Map -->
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <ul class="tabbar__list">
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="home.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-home.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">홈</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="sensor.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-sensor.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">센서</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="body-map.html" aria-current="page">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-bodymap-active.svg" width="13.5322" height="21" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">신체 지도</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="history.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-history.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">기록</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="settings.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-settings.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">설정</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/body-map.js"></script>
+</body>
+</html>

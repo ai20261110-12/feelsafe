@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>기록 - FeelSafe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/record.css">
+</head>
+<body>
+  <div class="app rec">
+    <!-- Header Theme=Light -->
+    <header class="app-header app-header--light">
+      <a href="home.html" aria-label="FeelSafe 홈">
+        <img src="assets/icons/logo-navy.svg" width="59.2156" height="12.0156" alt="">
+      </a>
+      <div class="app-header__actions">
+        <button class="icon-btn" type="button" aria-label="알림, 새 알림 있음" data-bell>
+          <img src="assets/icons/bell-navy.svg" width="16" height="16" alt="">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <a class="icon-btn" href="mypage.html" aria-label="프로필">
+          <img src="assets/icons/account-navy.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="rec__main">
+      <!-- Page Title: Show Back 끔(탭 최상위), Show Caption 켬, Show Example 켬 -->
+      <div class="page-title">
+        <div class="page-title__row">
+          <h1 class="text-title-medium-semibold">기록</h1>
+        </div>
+        <p class="page-title__caption text-body-small-regular">위험 기록 및 사후 관리</p>
+        <span class="tag tag--neutral text-body-small-medium">예시 데이터 · 실제 정보가 아닙니다</span>
+      </div>
+
+      <!-- 02 설계 4차 F2: 4-1 목록과 4-4 통계를 한 페이지에서 바꾼다 -->
+      <div class="chip-group rec__row" role="radiogroup" aria-label="보기" data-group="view">
+        <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="true" tabindex="0" data-value="list">기록</button>
+        <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="stats">통계</button>
+      </div>
+
+      <!-- ===================== 4-1 기록 · 목록 ===================== -->
+      <div class="rec__panel" id="panel-list">
+        <div class="date-row">
+          <button class="date-row__btn date-row__btn--prev" type="button" aria-label="이전 날" id="day-prev">
+            <img src="assets/icons/prev-day.svg" width="16" height="16" alt="">
+          </button>
+          <p class="date-row__date text-title-small-semibold" id="day-label" aria-live="polite">12월 8일 (화) · 오늘</p>
+          <button class="date-row__btn" type="button" aria-label="다음 날" aria-disabled="true" id="day-next">
+            <img src="assets/icons/next-day.svg" width="16" height="16" alt="">
+          </button>
+        </div>
+
+        <div class="chip-group rec__row" role="radiogroup" aria-label="기간" data-group="list-period">
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="true" tabindex="0" data-value="today">오늘</button>
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="7d">7일</button>
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="30d">30일</button>
+        </div>
+
+        <!-- 요약 카드: 계약 없음 (02 설계 4차 F14) -->
+        <ul class="summary" id="summary" aria-label="요약">
+          <li class="summary__card">
+            <span class="summary__label text-body-small-regular" id="summary-detected">오늘 위험 감지</span>
+            <span class="summary__value"><span class="text-display-medium-semibold">4</span><span class="text-body-small-regular">건</span></span>
+          </li>
+          <li class="summary__card">
+            <span class="summary__label text-body-small-regular">확인 필요</span>
+            <span class="summary__value"><span class="text-display-medium-semibold">2</span><span class="text-body-small-regular">건</span></span>
+          </li>
+          <li class="summary__card">
+            <span class="summary__label text-body-small-regular">확인 완료</span>
+            <span class="summary__value"><span class="text-display-medium-semibold">2</span><span class="text-body-small-regular">건</span></span>
+          </li>
+        </ul>
+
+        <section class="rec-card" aria-labelledby="records-title">
+          <div class="section-title">
+            <div class="section-title__texts">
+              <h2 class="section-title__title text-title-small-semibold" id="records-title">위험 기록</h2>
+              <p class="section-title__caption text-body-small-regular">기록을 누르면 상세 화면으로 이동합니다</p>
+            </div>
+          </div>
+          <!-- History Item Show Trailing 켬: 줄 전체가 링크 (계약 4-1). 02 설계 4차 F5 -->
+          <ol class="history-list" id="record-list" aria-labelledby="records-title">
+            <li>
+              <a class="history-item history-item--link" href="record-detail.html">
+                <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-08T14:20">14:20</time><span class="history-item__date text-body-small-regular">12월 8일</span></span>
+                <span class="history-item__body">
+                  <span class="text-body-medium-semibold"><span class="sr-only">, </span>엉치뼈 · 압력</span>
+                  <span class="meta-text text-body-small-regular"><span class="sr-only">, </span>지속 1시간 10분<span class="meta-text__dot" aria-hidden="true"></span><span class="sr-only">, </span>진행 중</span>
+                </span>
+                <span class="status-label status-label--danger text-body-small-medium"><span class="sr-only">, </span>위험</span>
+                <span class="history-item__trailing">
+                  <span class="tag tag--need text-body-small-semibold"><span class="sr-only">, </span>확인 필요</span>
+                  <img src="assets/icons/chevron-12.svg" width="12" height="12" alt="">
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="history-item history-item--link" href="record-detail.html?id=lhand-1105">
+                <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-08T11:05">11:05</time><span class="history-item__date text-body-small-regular">12월 8일</span></span>
+                <span class="history-item__body">
+                  <span class="text-body-medium-semibold"><span class="sr-only">, </span>왼손 · 저온</span>
+                  <span class="meta-text text-body-small-regular"><span class="sr-only">, </span>지속 25분<span class="meta-text__dot" aria-hidden="true"></span><span class="sr-only">, </span>위험 종료</span>
+                </span>
+                <span class="status-label status-label--warning text-body-small-medium"><span class="sr-only">, </span>주의</span>
+                <span class="history-item__trailing">
+                  <span class="tag tag--need text-body-small-semibold"><span class="sr-only">, </span>확인 필요</span>
+                  <img src="assets/icons/chevron-12.svg" width="12" height="12" alt="">
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="history-item history-item--link" href="record-detail.html?id=rhand-0905">
+                <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-08T09:05">09:05</time><span class="history-item__date text-body-small-regular">12월 8일</span></span>
+                <span class="history-item__body">
+                  <span class="text-body-medium-semibold"><span class="sr-only">, </span>오른손 · 고온</span>
+                  <span class="meta-text text-body-small-regular"><span class="sr-only">, </span>지속 3분<span class="meta-text__dot" aria-hidden="true"></span><span class="sr-only">, </span>위험 종료</span>
+                </span>
+                <span class="status-label status-label--warning text-body-small-medium"><span class="sr-only">, </span>주의</span>
+                <span class="history-item__trailing">
+                  <span class="tag tag--done text-body-small-medium"><span class="sr-only">, </span>확인 완료</span>
+                  <img src="assets/icons/chevron-12.svg" width="12" height="12" alt="">
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="history-item history-item--link" href="record-detail.html?id=rhand-0740">
+                <span class="history-item__time"><time class="text-body-medium-semibold" datetime="2026-12-08T07:40">07:40</time><span class="history-item__date text-body-small-regular">12월 8일</span></span>
+                <span class="history-item__body">
+                  <span class="text-body-medium-semibold"><span class="sr-only">, </span>오른손 · 충격</span>
+                  <span class="meta-text text-body-small-regular"><span class="sr-only">, </span>1초 미만<span class="meta-text__dot" aria-hidden="true"></span><span class="sr-only">, </span>위험 종료</span>
+                </span>
+                <span class="status-label status-label--warning text-body-small-medium"><span class="sr-only">, </span>주의</span>
+                <span class="history-item__trailing">
+                  <span class="tag tag--done text-body-small-medium"><span class="sr-only">, </span>확인 완료</span>
+                  <img src="assets/icons/chevron-12.svg" width="12" height="12" alt="">
+                </span>
+              </a>
+            </li>
+          </ol>
+          <!-- 02 설계 4차 F3 -->
+          <p class="rec-card__empty text-body-small-regular" id="record-empty" hidden>이 날의 예시 기록은 없습니다.</p>
+        </section>
+      </div>
+
+      <!-- ===================== 4-4 기록 · 통계·패턴 ===================== -->
+      <div class="rec__panel" id="panel-stats" hidden>
+        <div class="chip-group rec__row" role="radiogroup" aria-label="기간" data-group="stats-period">
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="day">일별</button>
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="true" tabindex="0" data-value="week">주별</button>
+          <button class="chip text-body-small-medium" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="month">월별</button>
+        </div>
+
+        <!-- 02 설계 4차 F12: 일별·월별은 예시 데이터가 없다 -->
+        <section class="rec-card" id="stats-empty" aria-label="통계" hidden>
+          <p class="rec-card__empty text-body-small-regular">이 기간의 예시 데이터는 없습니다.</p>
+        </section>
+
+        <!-- Record Chart Type=Count -->
+        <section class="rec-card" data-stats-week aria-labelledby="count-title">
+          <div class="section-title">
+            <div class="section-title__texts">
+              <h2 class="section-title__title text-title-small-semibold" id="count-title">위험 발생 횟수</h2>
+              <p class="section-title__caption text-body-small-regular">12월 1일 ~ 12월 5일 · 평일</p>
+            </div>
+          </div>
+          <figure class="record-chart" aria-labelledby="count-title">
+            <div class="record-chart__plot" data-fit="324" style="height:150px" role="img" aria-label="평일 위험 발생 횟수, 월 2 · 화 3 · 수 1 · 목 4 · 금 3, 모두 13건">
+              <span class="record-chart__baseline" style="top:126px"></span>
+              <span class="record-chart__bar" style="left:22.4px;top:86px;height:40px"></span>
+              <span class="record-chart__bar-value text-caption-small-semibold" style="left:29.9px;top:72px">2</span>
+              <span class="record-chart__axis text-caption-small-regular" style="left:28.9px;top:132px">월</span>
+              <span class="record-chart__bar" style="left:87.2px;top:66px;height:60px"></span>
+              <span class="record-chart__bar-value text-caption-small-semibold" style="left:94.2px;top:52px">3</span>
+              <span class="record-chart__axis text-caption-small-regular" style="left:93.7px;top:132px">화</span>
+              <span class="record-chart__bar" style="left:152px;top:106px;height:20px"></span>
+              <span class="record-chart__bar-value text-caption-small-semibold" style="left:160px;top:92px">1</span>
+              <span class="record-chart__axis text-caption-small-regular" style="left:158.5px;top:132px">수</span>
+              <span class="record-chart__bar" style="left:216.8px;top:46px;height:80px"></span>
+              <span class="record-chart__bar-value text-caption-small-semibold" style="left:223.8px;top:32px">4</span>
+              <span class="record-chart__axis text-caption-small-regular" style="left:223.3px;top:132px">목</span>
+              <span class="record-chart__bar" style="left:281.6px;top:66px;height:60px"></span>
+              <span class="record-chart__bar-value text-caption-small-semibold" style="left:288.6px;top:52px">3</span>
+              <span class="record-chart__axis text-caption-small-regular" style="left:288.1px;top:132px">금</span>
+            </div>
+            <table class="sr-only">
+              <caption>요일별 위험 발생 횟수</caption>
+              <thead><tr><th scope="col">요일</th><th scope="col">위험 횟수 (건)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">월</th><td>2</td></tr>
+                <tr><th scope="row">화</th><td>3</td></tr>
+                <tr><th scope="row">수</th><td>1</td></tr>
+                <tr><th scope="row">목</th><td>4</td></tr>
+                <tr><th scope="row">금</th><td>3</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </section>
+
+        <!-- 비율 막대: 계약 없음 (02 설계 4차 F13) -->
+        <section class="rec-card" data-stats-week aria-labelledby="ratio-title">
+          <div class="section-title">
+            <div class="section-title__texts">
+              <h2 class="section-title__title text-title-small-semibold" id="ratio-title">위험 종류별 비율</h2>
+              <p class="section-title__caption text-body-small-regular">평일 (월~금) · 13건</p>
+            </div>
+          </div>
+          <ul class="ratio-list">
+            <li class="ratio-row text-body-small-regular"><span class="ratio-row__name">압력</span><span class="ratio-row__track" aria-hidden="true"><span class="ratio-row__bar" style="--ratio:38%"></span></span><span class="ratio-row__value">38%</span></li>
+            <li class="ratio-row text-body-small-regular"><span class="ratio-row__name">저온</span><span class="ratio-row__track" aria-hidden="true"><span class="ratio-row__bar" style="--ratio:23%"></span></span><span class="ratio-row__value">23%</span></li>
+            <li class="ratio-row text-body-small-regular"><span class="ratio-row__name">고온</span><span class="ratio-row__track" aria-hidden="true"><span class="ratio-row__bar" style="--ratio:15%"></span></span><span class="ratio-row__value">15%</span></li>
+            <li class="ratio-row text-body-small-regular"><span class="ratio-row__name">접촉</span><span class="ratio-row__track" aria-hidden="true"><span class="ratio-row__bar" style="--ratio:15%"></span></span><span class="ratio-row__value">15%</span></li>
+            <li class="ratio-row text-body-small-regular"><span class="ratio-row__name">충격</span><span class="ratio-row__track" aria-hidden="true"><span class="ratio-row__bar" style="--ratio:8%"></span></span><span class="ratio-row__value">8%</span></li>
+          </ul>
+        </section>
+
+        <section class="rec-card" data-stats-week aria-labelledby="parts-title">
+          <div class="section-title">
+            <div class="section-title__texts">
+              <h2 class="section-title__title text-title-small-semibold" id="parts-title">신체 부위별 반복 위험</h2>
+              <p class="section-title__caption text-body-small-regular">최근 7일 · 3회 이상</p>
+            </div>
+          </div>
+          <ul class="repeat-list">
+            <li class="repeat-row">
+              <span class="repeat-badge text-caption-small-semibold" aria-hidden="true">4</span>
+              <div class="repeat-row__body">
+                <p class="text-body-medium-semibold">엉치뼈 · 압력 4회</p>
+                <p class="repeat-row__meta text-body-small-regular">같은 자세 지속</p>
+              </div>
+              <span class="status-label status-label--danger text-body-small-medium">위험</span>
+            </li>
+            <li class="repeat-row">
+              <span class="repeat-badge text-caption-small-semibold" aria-hidden="true">3</span>
+              <div class="repeat-row__body">
+                <p class="text-body-medium-semibold">오른손 · 고온 3회</p>
+                <p class="repeat-row__meta text-body-small-regular">고온 물체 접근</p>
+              </div>
+              <span class="status-label status-label--warning text-body-small-medium">주의</span>
+            </li>
+            <li class="repeat-row">
+              <span class="repeat-badge text-caption-small-semibold" aria-hidden="true">3</span>
+              <div class="repeat-row__body">
+                <p class="text-body-medium-semibold">왼손 · 저온 3회</p>
+                <p class="repeat-row__meta text-body-small-regular">영하 노출</p>
+              </div>
+              <span class="status-label status-label--warning text-body-small-medium">주의</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Record Chart Type=Exposure. 값은 선 SVG 좌표에서 계산 (02 설계 4차 F15) -->
+        <section class="rec-card" data-stats-week aria-labelledby="exposure-title">
+          <div class="section-title">
+            <div class="section-title__texts">
+              <h2 class="section-title__title text-title-small-semibold" id="exposure-title">위험 노출 시간 변화</h2>
+              <p class="section-title__caption text-body-small-regular">하루 동안 위험에 노출된 시간(분)</p>
+            </div>
+          </div>
+          <figure class="record-chart" aria-labelledby="exposure-title">
+            <div class="record-chart__plot" data-fit="324" style="height:150px" role="img" aria-label="평일 하루 위험 노출 시간, 월 40분 · 화 55분 · 수 30분 · 목 80분 · 금 72분">
+              <span class="record-chart__grid" style="top:128px"></span>
+              <span class="record-chart__tick text-caption-small-regular" style="top:122px">0</span>
+              <span class="record-chart__grid" style="top:68px"></span>
+              <span class="record-chart__tick text-caption-small-regular" style="top:62px">50</span>
+              <span class="record-chart__grid" style="top:8px"></span>
+              <span class="record-chart__tick text-caption-small-regular" style="top:2px">100</span>
+              <img src="assets/charts/record-exposure.svg" alt="" style="left:27.76px;top:30.95px;width:292.37px;height:62.2px">
+              <span class="record-chart__axis text-caption-small-regular" style="left:24.5px;top:136px">월</span>
+              <span class="record-chart__axis text-caption-small-regular" style="left:97.5px;top:136px">화</span>
+              <span class="record-chart__axis text-caption-small-regular" style="left:170.5px;top:136px">수</span>
+              <span class="record-chart__axis text-caption-small-regular" style="left:243.5px;top:136px">목</span>
+              <span class="record-chart__axis text-caption-small-regular" style="left:316.5px;top:136px">금</span>
+            </div>
+            <table class="sr-only">
+              <caption>요일별 위험 노출 시간</caption>
+              <thead><tr><th scope="col">요일</th><th scope="col">노출 시간 (분)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">월</th><td>40</td></tr>
+                <tr><th scope="row">화</th><td>55</td></tr>
+                <tr><th scope="row">수</th><td>30</td></tr>
+                <tr><th scope="row">목</th><td>80</td></tr>
+                <tr><th scope="row">금</th><td>72</td></tr>
+              </tbody>
+            </table>
+          </figure>
+          <p class="rec-card__text text-body-small-regular">지난주보다 노출 시간이 18% 늘었습니다.</p>
+        </section>
+
+        <section class="rec-card" aria-labelledby="prevent-title">
+          <div class="section-title">
+            <div class="section-title__texts">
+              <h2 class="section-title__title text-title-small-semibold" id="prevent-title">반복 위험 부위 예방 안내</h2>
+            </div>
+          </div>
+          <!-- Notice Box 3개를 한 목록으로 (02 설계 4차 G4) -->
+          <ul class="notice-list">
+            <li>
+              <aside class="notice-box" aria-labelledby="prevent-1">
+                <h3 class="notice-box__title text-body-medium-semibold" id="prevent-1">엉치뼈 · 압력</h3>
+                <p class="text-body-small-regular">오래 앉아 있을 때 30분마다 자세를 바꾸고, 하루 한 번 피부를 확인하세요.</p>
+              </aside>
+            </li>
+            <li>
+              <aside class="notice-box" aria-labelledby="prevent-2">
+                <h3 class="notice-box__title text-body-medium-semibold" id="prevent-2">오른손 · 고온</h3>
+                <p class="text-body-small-regular">뜨거운 물체 가까이에서 작업할 때 장갑을 끼고 손 위치를 확인하세요.</p>
+              </aside>
+            </li>
+            <li>
+              <aside class="notice-box" aria-labelledby="prevent-3">
+                <h3 class="notice-box__title text-body-medium-semibold" id="prevent-3">왼손 · 저온</h3>
+                <p class="text-body-small-regular">영하의 바깥에서는 장갑을 끼고, 손이 차가워지면 실내에서 천천히 녹이세요.</p>
+              </aside>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <!-- Navigation Active=History -->
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <ul class="tabbar__list">
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="home.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-home.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">홈</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="sensor.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-sensor.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">센서</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="body-map.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-bodymap.svg" width="13.5322" height="21" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">신체 지도</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="history.html" aria-current="page">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-history-active.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">기록</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="settings.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-settings.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">설정</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

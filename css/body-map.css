@@ -1,0 +1,240 @@
+/*
+ * 3-0 신체 지도 (02 설계 3차)
+ * 신체 그림의 부위 좌표·크기는 Figma "Body Figure / 후면"(220×452) 안의 원시값이다.
+ */
+/* 붙어 있는 Header(48)에 초점 요소가 가리지 않게 스크롤 여유를 둔다 (WCAG 2.4.11) */
+:root {
+  scroll-padding-top: 48px;
+}
+
+.body-map {
+  background: var(--surface-neutral-secondary);
+}
+
+.body-map__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  padding: var(--spacing-inset-2xl) var(--spacing-margin-screen) calc(var(--size-tabbar-height) + var(--spacing-gap-4xl));
+}
+
+/* 3-0의 Section Title 인스턴스는 계약 값 324 (02 설계 3차 C8) */
+.body-map .section-title {
+  width: 324px;
+  max-width: 100%; /* 02 설계 7차 P5 */
+}
+
+/* ---------- 카드 ---------- */
+.bm-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  width: var(--size-card-width);
+  max-width: 100%;
+  padding: var(--spacing-inset-2xl) var(--spacing-inset-m);
+  border-radius: var(--radius-container-large);
+  background: var(--surface-neutral-primary);
+  box-shadow: var(--elevation-card-default);
+}
+
+.bm-card__row,
+.bm-card__actions {
+  width: 324px;
+  max-width: 100%;
+}
+
+.bm-card__actions {
+  display: flex;
+  justify-content: center;
+}
+
+.bm-card__hint {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  color: var(--foreground-neutral-secondary);
+  text-align: center;
+}
+
+/* ---------- 신체 그림 (부위 도형은 css/body-figure.css) ---------- */
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 324px;
+  max-width: 100%;
+}
+
+.figure__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 452px; /* 그림 자리를 그대로 둬 아래가 움직이지 않게 한다 */
+  margin: 0;
+  color: var(--foreground-neutral-secondary);
+  text-align: center;
+}
+
+/* ---------- 범례 ---------- */
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-m);
+  width: 324px;
+  max-width: 100%;
+}
+
+.legend__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-gap-xs);
+}
+
+.legend__title {
+  margin: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+.legend__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-gap-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 상세 ---------- */
+.detail__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-gap-s);
+  width: 324px;
+  max-width: 100%;
+}
+
+.detail__texts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-width: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+.detail__texts h2,
+.detail__caption {
+  margin: 0;
+}
+
+.detail__caption,
+.detail__empty {
+  color: var(--foreground-neutral-secondary);
+}
+
+.detail__repeat,
+.detail__empty {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.detail__repeat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-xs);
+  color: var(--foreground-neutral-primary);
+}
+
+/* 수치 칸: 계약 없음 (02 설계 3차 E11). 158×73, 2열 */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-gap-s);
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-height: 73px;
+  padding: var(--spacing-inset-m);
+  border-radius: var(--radius-container-small);
+  background: var(--surface-neutral-secondary);
+}
+
+.metric__label {
+  color: var(--foreground-neutral-secondary);
+}
+
+.metric__value {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+/* 흰 바탕 위 상태 글자는 …/Strong (DESIGN.md, 02 설계 7차 P1) */
+.metric__value--safe { color: var(--foreground-safe-strong); }
+.metric__value--warning { color: var(--foreground-warning-strong); }
+.metric__value--danger { color: var(--foreground-danger-strong); }
+
+.metric__unit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+}
+
+/* ---------- 상태 기록 (카드 없음) ---------- */
+.record {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-gap-l);
+  width: 324px;
+  max-width: 100%;
+}
+
+.record__photos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-s);
+}
+
+.photo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-gap-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record__note,
+.record__status {
+  margin: 0;
+  color: var(--foreground-neutral-secondary);
+}
+
+.record__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+  width: 100%;
+}
+
+.record__status {
+  color: var(--foreground-neutral-primary);
+}

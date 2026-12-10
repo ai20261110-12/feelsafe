@@ -1,0 +1,45 @@
+/*
+ * 0-0 로그인 · 0-1 로그인 오류 — 화면 배치
+ * Figma 프레임이 세로 Auto layout(가운데 정렬, 묶음 사이 Gap/4XL)이라 그대로 옮긴다.
+ */
+
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--spacing-margin-screen);
+  background: var(--surface-neutral-primary);
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-4xl);
+}
+
+.login__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+  color: var(--foreground-neutral-primary);
+}
+
+.login__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-l);
+}
+
+/* 회원가입 "준비 중" 안내 (02 설계 7차 P8). 글이 없으면 자리를 차지하지 않는다 */
+.login__status {
+  margin: 0;
+  color: var(--foreground-neutral-secondary);
+  text-align: center;
+}
+
+.login__status:empty {
+  display: none;
+}

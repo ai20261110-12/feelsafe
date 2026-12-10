@@ -1,0 +1,135 @@
+/*
+ * 1 홈 — 화면 배치
+ * Figma 홈 프레임은 절대 위치로 놓여 있어 화면 단위 세로 간격에 토큰이 없다.
+ * 시안에서 잰 값을 아래 변수에 모아 두고, 03 구현 리포트에 기록한다.
+ */
+
+.home {
+  --home-gap-connection: 17px;   /* 머리줄 아래 → 연결 상태 (시안 86 → 103) */
+  --home-gap-hero: 40.5px;       /* 연결 상태 → 현재 종합 상태 (117 → 157.5) */
+  --home-gap-card: 66px;         /* 설명 → 단계 카드 (415 → 481) */
+  --home-gap-more: 71px;         /* 단계 카드 → 전체 센서 보기 (553 → 624) */
+  --home-gap-cards: 25px;        /* 전체 센서 보기 → 상태 카드 줄 (638 → 663) */
+
+  background: var(--surface-neutral-secondary);
+  /* 탭바(64)에 내용이 가리지 않도록 (시안: 카드 줄 아래 46 → 탭바) */
+  padding-bottom: calc(var(--size-tabbar-height) + var(--spacing-gap-4xl));
+}
+
+/* 히어로 장식 원 (Ellipse 4): 토큰 없음, Figma SVG 그대로 사용 (02 설계 A8) */
+.home__glow {
+  position: absolute;
+  top: calc(-74px - 38px - 200px); /* 시안 y −74, 상태 표시줄 38 제외, SVG 흐림 여백 200 */
+  left: 50%;
+  width: 1240px;
+  height: 1025px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* 장식 원 위로 내용을 올림 (탭바는 fixed라 제외) */
+.home > header,
+.home > main {
+  position: relative;
+}
+
+.home__connection {
+  margin: var(--home-gap-connection) var(--spacing-margin-screen) 0;
+}
+
+/* ---------- 히어로 (현재 종합 상태) ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--home-gap-hero);
+  padding: 0 var(--spacing-margin-screen);
+  color: var(--foreground-inverse-primary);
+  text-align: center;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-xs);
+}
+
+.hero__score {
+  margin-top: var(--spacing-gap-xs);
+}
+
+.hero__verdict {
+  margin-top: var(--spacing-gap-xs);
+}
+
+.hero__label {
+  margin-top: var(--spacing-gap-xs);
+}
+
+/* "중간 · 주의 범위" 알약: 컴포넌트 없음, 기존 토큰으로 구성 (02 설계 A9) */
+.hero__pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: var(--spacing-gap-xs);
+  padding: var(--spacing-inset-xs) var(--spacing-inset-m);
+  border: 1px solid var(--border-warning-primary);
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-warning-secondary);
+}
+
+.hero__desc {
+  max-width: 297px; /* 시안 글 상자 너비 */
+  margin-top: var(--spacing-gap-s);
+}
+
+/* ---------- 단계 카드 ---------- */
+.home__card {
+  max-width: calc(100% - var(--spacing-margin-screen) * 2); /* 02 설계 7차 P5: 좌우 여백 24 유지 */
+  margin: var(--home-gap-card) var(--spacing-margin-screen) 0;
+}
+
+/* ---------- 전체 센서 보기 ---------- */
+.home__more {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--home-gap-more);
+  padding-right: calc(var(--spacing-margin-screen) + var(--spacing-gap-xs)); /* 시안 오른쪽 끝 28 */
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-xs);
+  /* 보이는 크기(65×14)는 그대로, 누르는 영역만 세로 44 (02 설계 7차 P11) */
+  min-height: 44px;
+  margin: -15px 0;
+  color: var(--foreground-neutral-primary);
+  border-radius: var(--radius-control-default);
+}
+
+/* ---------- 상태 카드 줄 (가로 스크롤) ---------- */
+.status-strip {
+  display: flex;
+  gap: var(--spacing-gap-s);
+  margin-top: var(--home-gap-cards);
+  /* 그림자가 잘리지 않도록 아래 여백을 두고 같은 만큼 바깥 여백을 줄임 */
+  padding: 0 var(--spacing-margin-screen) var(--spacing-inset-xs);
+  overflow-x: auto;
+  scroll-padding-inline: var(--spacing-margin-screen);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.status-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.status-strip > * {
+  scroll-snap-align: start;
+}
+
+/* 스크롤 영역에 초점이 오면 카드 줄 둘레에 링 */
+.status-strip:focus-visible {
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+  border-radius: var(--radius-container-large);
+}

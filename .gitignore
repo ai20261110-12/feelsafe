@@ -1,0 +1,8 @@
+# 로컬 도구 설정 (내 컴퓨터 경로가 들어 있다, 00 작업 공간 3차 결정)
+.claude/
+
+# 운영체제 · 편집기가 만드는 파일
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp

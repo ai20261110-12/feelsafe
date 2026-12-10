@@ -1,0 +1,289 @@
+/*
+ * 4-1 ~ 4-4 기록 (02 설계 4차)
+ * history.html(4-1 목록 · 4-4 통계), record-detail.html(4-2), aftercare.html(4-3)이 함께 쓴다.
+ */
+:root {
+  scroll-padding-top: 48px;
+}
+
+.rec {
+  background: var(--surface-neutral-secondary);
+}
+
+.rec__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  padding: var(--spacing-inset-2xl) var(--spacing-margin-screen) calc(var(--size-tabbar-height) + var(--spacing-gap-4xl));
+}
+
+/* 기록 화면의 Section Title은 계약 값 324 (02 설계 3차 C8과 같다) */
+.rec .section-title {
+  width: 324px;
+  max-width: 100%; /* 02 설계 7차 P5 */
+}
+
+/* 4-1 목록 · 4-4 통계 보기 (02 설계 4차 F2) */
+.rec__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  width: 100%;
+}
+
+.rec__row {
+  width: var(--size-card-width);
+  max-width: 100%;
+}
+
+/* ---------- 카드 ---------- */
+.rec-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  width: var(--size-card-width);
+  max-width: 100%;
+  padding: var(--spacing-inset-2xl) var(--spacing-inset-m);
+  border-radius: var(--radius-container-large);
+  background: var(--surface-neutral-primary);
+  box-shadow: var(--elevation-card-default);
+}
+
+.rec-card__text,
+.rec-card__empty {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+.rec-card__empty {
+  color: var(--foreground-neutral-secondary);
+}
+
+.rec-card__actions {
+  display: flex;
+  justify-content: center;
+  width: 324px;
+  max-width: 100%;
+}
+
+/* ---------- 4-1 요약 카드 (계약 없음, 02 설계 4차 F14) ---------- */
+.summary {
+  display: flex;
+  gap: var(--spacing-gap-s);
+  width: var(--size-card-width);
+  max-width: 100%;
+  min-height: 105px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary__card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-width: 0;
+  padding: var(--spacing-inset-l);
+  border-radius: var(--radius-container-large);
+  background: var(--surface-neutral-primary);
+  box-shadow: var(--elevation-card-default);
+  color: var(--foreground-neutral-primary);
+}
+
+.summary__label {
+  color: var(--foreground-neutral-secondary);
+}
+
+.summary__value {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-gap-xs);
+}
+
+/* ---------- 4-4 비율 막대 (계약 없음, 02 설계 4차 F13) ---------- */
+.ratio-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-m);
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ratio-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-m);
+  color: var(--foreground-neutral-primary);
+}
+
+.ratio-row__name,
+.ratio-row__value {
+  flex: none;
+  width: 32px;
+}
+
+.ratio-row__value {
+  text-align: right;
+}
+
+.ratio-row__track {
+  position: relative;
+  flex: 1 1 0;
+  height: 8px;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-neutral-secondary);
+}
+
+.ratio-row__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ratio);
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-inverse-primary);
+}
+
+/* 예방 안내: Notice Box 3개를 한 목록으로 (02 설계 4차 G4) */
+.notice-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 4-2 기록 상세 ---------- */
+.overview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  width: 324px;
+  max-width: 100%;
+}
+
+.overview__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-s);
+  width: 100%;
+  color: var(--foreground-neutral-primary);
+}
+
+.overview__info h2 {
+  margin: 0;
+}
+
+/* 개요의 Key Value Row 사이는 8 (시안 Info 안 63 → 106 → 149) */
+.overview .kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-s);
+}
+
+.overview__tags {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+}
+
+/* 손상 가능성 분석: 계약 없는 회색 상자 (02 설계 4차 G10) */
+.analysis {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  width: 324px;
+  max-width: 100%;
+  padding: var(--spacing-inset-m) var(--spacing-inset-l);
+  border-radius: var(--radius-container-small);
+  background: var(--surface-neutral-secondary);
+  color: var(--foreground-neutral-primary);
+}
+
+.analysis h3,
+.analysis p {
+  margin: 0;
+}
+
+/* ---------- 4-3 사후 관리 ---------- */
+.photo-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-s);
+  width: 324px;
+  max-width: 100%;
+}
+
+.photo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-gap-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-block__note {
+  margin: 0;
+  color: var(--foreground-neutral-secondary);
+}
+
+/* 재확인 일정 줄 (계약 없음, 02 설계 4차 F11) */
+.recheck-list {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recheck-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-m);
+  padding: var(--spacing-inset-m) 0;
+  border-bottom: 1px solid var(--border-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+
+.recheck-row__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-width: 0;
+}
+
+.recheck-row__body p {
+  margin: 0;
+}
+
+.recheck-row__date {
+  color: var(--foreground-neutral-secondary);
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+}
+
+.form-actions__buttons {
+  display: flex;
+  gap: var(--spacing-gap-s);
+}
+
+.form-actions__status {
+  margin: 0;
+  color: var(--foreground-neutral-primary);
+}

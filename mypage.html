@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>마이페이지 - FeelSafe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/mypage.css">
+</head>
+<body>
+  <div class="app set">
+    <!-- Header Theme=Light -->
+    <header class="app-header app-header--light">
+      <a href="home.html" aria-label="FeelSafe 홈">
+        <img src="assets/icons/logo-navy.svg" width="59.2156" height="12.0156" alt="">
+      </a>
+      <div class="app-header__actions">
+        <button class="icon-btn" type="button" aria-label="알림, 새 알림 있음" data-bell>
+          <img src="assets/icons/bell-navy.svg" width="16" height="16" alt="">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <a class="icon-btn" href="mypage.html" aria-label="프로필">
+          <img src="assets/icons/account-navy.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="set__main">
+      <!-- Page Title: Show Back 켬 -->
+      <div class="page-title">
+        <div class="page-title__row">
+          <button class="page-title__back" type="button" aria-label="뒤로 가기" data-back="settings.html">
+            <img src="assets/icons/arrow-back.svg" width="16" height="16" alt="">
+          </button>
+          <h1 class="text-title-medium-semibold">마이페이지</h1>
+        </div>
+        <p class="page-title__caption text-body-small-regular">내 정보와 안전 설정</p>
+        <span class="tag tag--neutral text-body-small-medium">예시 데이터 · 실제 정보가 아닙니다</span>
+      </div>
+      <section class="set-card" aria-labelledby="profile-name">
+        <div class="profile">
+          <span class="avatar avatar--large" aria-hidden="true"><img src="assets/icons/account-navy.svg" width="40" height="40" alt=""></span>
+          <div class="profile__info">
+            <h2 class="text-title-small-semibold" id="profile-name">김안전</h2>
+            <p class="profile__status">
+              <span class="profile__label text-body-small-regular">안전 프로필</span>
+              <span class="tag tag--done text-body-small-medium">등록 완료</span>
+            </p>
+          </div>
+        </div>
+        <a class="btn btn--large btn--inverse text-body-medium-semibold" href="mypage-profile.html">프로필 수정</a>
+      </section>
+
+      <!-- 기기 카드: 누를 수 없는 정보 카드 (02 설계 6차 L5). Device Connection 없이 직접 만든 카드 -->
+      <section class="set-card" aria-labelledby="device-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="device-title">Galaxy Watch 8</h2>
+            <p class="section-title__caption text-body-small-regular">오른쪽 손목 · 마지막 수신 1분 전</p>
+          </div>
+          <span class="section-title__trailing"><span class="status-label status-label--safe text-body-small-medium">연결됨</span></span>
+        </div>
+        <!-- 배터리 막대 (02 설계 5차 H13와 같다) -->
+        <p class="battery">
+          <span class="battery__label text-body-small-regular">배터리</span>
+          <span class="battery__track" aria-hidden="true"><span class="battery__bar" style="--level:76%"></span></span>
+          <span class="text-body-medium-semibold">76%</span>
+        </p>      </section>
+
+      <!-- "안전 설정" 띠 + 메뉴 카드 (02 설계 6차 L2: 설정 탭에서 바꾸는 줄은 설정 탭의 해당 묶음으로) -->
+      <section class="set__group" aria-labelledby="group-safety">
+        <div class="notice-box notice-box--wide">
+          <h2 class="notice-box__title text-body-medium-semibold" id="group-safety">안전 설정</h2>
+          <p class="text-body-small-regular">알림 · 기기 · 보호자 설정은 설정 탭에서 바뀝니다. 누르면 설정 탭의 해당 묶음으로 이동해요.</p>
+        </div>
+        <div class="set-card">
+        <ul class="settings-list">
+          <li>
+            <a class="settings-row" href="mypage-profile.html" aria-labelledby="t-profile v-profile" aria-describedby="d-profile">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-profile">나의 안전 프로필</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-profile">감각 특성 · 감각 저하 부위</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-profile">등록 완료</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="mypage-health.html" aria-labelledby="t-health v-health" aria-describedby="d-health">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-health">건강 및 안전 정보</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-health">위험 요소 · 주의 부위</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-health">주의 부위 3곳</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="settings.html#card-wearable" aria-labelledby="t-wearable v-wearable" aria-describedby="d-wearable">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-wearable">웨어러블 기기</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-wearable">연결 상태 · 센서 점검</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-wearable">설정 탭에서</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="settings.html#card-alerts" aria-labelledby="t-alerts v-alerts" aria-describedby="d-alerts">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-alerts">알림 설정</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-alerts">음성 · 진동 · 시각 · 단계별</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-alerts">설정 탭에서</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="settings.html#card-guardian" aria-labelledby="t-guardian v-guardian" aria-describedby="d-guardian">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-guardian">보호자 관리</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-guardian">보호자 · 공유 범위</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-guardian">설정 탭에서</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+        </ul>
+        </div>
+      </section>
+
+      <section class="set__group" aria-labelledby="group-general">
+        <h2 class="set__group-title text-title-small-semibold" id="group-general">일반 설정</h2>
+        <div class="set-card">
+        <ul class="settings-list">
+          <li>
+            <a class="settings-row" href="settings.html#card-privacy" aria-labelledby="t-privacy v-privacy" aria-describedby="d-privacy">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-privacy">개인정보 및 데이터 관리</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-privacy">기록 · 사진 · 공유 권한 · 계정</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-privacy">설정 탭에서</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="mypage-support.html" aria-labelledby="t-support v-support" aria-describedby="d-support">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-support">고객 지원</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-support">사용 방법 · 자주 묻는 질문 · 문의</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-support">버전 1.0.0</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+        </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation Active=Settings -->
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <ul class="tabbar__list">
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="home.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-home.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">홈</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="sensor.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-sensor.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">센서</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="body-map.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-bodymap.svg" width="13.5322" height="21" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">신체 지도</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="history.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-history.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">기록</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="settings.html" aria-current="page">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-settings-active.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">설정</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/mypage.js"></script>
+</body>
+</html>

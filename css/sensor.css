@@ -1,0 +1,144 @@
+/*
+ * 2-1 통합 센서 모니터링 · 2-2 센서 팝업 (같은 페이지, 02 설계 2차)
+ * 세로 위치는 Figma 절대 좌표(상태 표시줄 38을 뺀 값)에서 잰 원시값이다.
+ */
+/* 붙어 있는 Header(48)에 초점 요소가 가리지 않게 스크롤 여유를 둔다 (WCAG 2.4.11) */
+:root {
+  scroll-padding-top: 48px;
+}
+
+.sensor {
+  --sensor-gap-monitor: 42px;  /* Page Title 아래 ~ 인체 그림 위 */
+  --sensor-gap-rows: 18px;     /* 인체 그림 위 ~ 첫 센서 줄 위 */
+  --sensor-gap-card: 58px;     /* 인체 그림 아래 ~ 그래프 카드 위 */
+  --sensor-row-step: calc(var(--size-sensorrow-height) + var(--spacing-gap-s)); /* 줄 하나 + 줄 사이 = 52 */
+  background: var(--surface-neutral-secondary);
+}
+
+.sensor__main {
+  padding: var(--spacing-inset-2xl) var(--spacing-margin-screen) calc(var(--size-tabbar-height) + var(--spacing-gap-4xl));
+}
+
+/* ---------- 인체 그림 + 센서 줄 ---------- */
+.monitor {
+  position: relative;
+  height: 341px; /* 인체 그림 높이 */
+  margin-top: var(--sensor-gap-monitor);
+}
+
+.monitor__body {
+  position: absolute;
+  top: 0;
+  left: calc(var(--spacing-margin-screen) * -1); /* 화면 왼쪽 끝(x=0)에 붙음 */
+  width: 227px;
+  height: 341px;
+  object-fit: cover;
+}
+
+/* 위험 표시 점: 점 + 같은 색의 옅은 테두리 (Figma의 흐린 원 PNG 대신 CSS) */
+.monitor__risk {
+  position: absolute;
+  border-radius: var(--radius-pill-full);
+}
+
+.monitor__risk::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0.4;
+}
+
+.monitor__risk--danger {
+  top: 135px;
+  left: 81px;
+  width: 16px;
+  height: 16px;
+  background: var(--surface-danger-primary);
+}
+
+.monitor__risk--warning {
+  top: 166px;
+  left: 154px;
+  width: 10px;
+  height: 10px;
+  background: var(--surface-warning-primary);
+}
+
+.monitor__risk--warning::before {
+  inset: -2px;
+}
+
+.sensor-rows {
+  position: absolute;
+  top: var(--sensor-gap-rows);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sensor-row__unit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+}
+
+/* 팝업: 누른 센서 줄 바로 아래 8 (02 설계 B3). --row는 JS가 줄 번호(0~5)로 넣는다 */
+.monitor .popup {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--sensor-gap-rows) + var(--sensor-row-step) * var(--row, 0) + var(--size-sensorrow-height) + var(--spacing-gap-s));
+  left: 0;
+}
+
+/* ---------- 통합 그래프 카드 ---------- */
+.graph-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-m);
+  width: var(--size-card-width);
+  max-width: 100%;
+  margin-top: var(--sensor-gap-card);
+  padding: var(--spacing-inset-2xl) 0;
+  border-radius: var(--radius-container-large);
+  background: var(--surface-neutral-primary);
+  box-shadow: var(--elevation-card-default);
+}
+
+.graph-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xl);
+  width: var(--size-sectionheader-width);
+  max-width: calc(100% - 30px); /* 02 설계 7차 P5: 카드 안 좌우 15(354 − 324) 유지 */
+}
+
+/* 그래프 칸: 좁은 화면에서는 js/common.js가 비율대로 줄인다 (data-fit) */
+.graph-card .chart {
+  width: 324px;
+  max-width: calc(100% - 30px);
+}
+
+.graph-card__chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xl);
+}
+
+.graph-card .btn-row {
+  width: 324px;
+  max-width: calc(100% - 30px);
+}
+
+.graph-card .btn {
+  flex: 1 1 0;
+  min-width: 0; /* 02 설계 7차 P5: 좁은 화면에서는 158보다 줄어든다 */
+}

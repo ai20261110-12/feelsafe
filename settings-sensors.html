@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>센서 상태 - FeelSafe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <div class="app set">
+    <!-- Header Theme=Light -->
+    <header class="app-header app-header--light">
+      <a href="home.html" aria-label="FeelSafe 홈">
+        <img src="assets/icons/logo-navy.svg" width="59.2156" height="12.0156" alt="">
+      </a>
+      <div class="app-header__actions">
+        <button class="icon-btn" type="button" aria-label="알림, 새 알림 있음" data-bell>
+          <img src="assets/icons/bell-navy.svg" width="16" height="16" alt="">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <a class="icon-btn" href="mypage.html" aria-label="프로필">
+          <img src="assets/icons/account-navy.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="set__main">
+      <!-- Page Title: Show Back 켬 -->
+      <div class="page-title">
+        <div class="page-title__row">
+          <button class="page-title__back" type="button" aria-label="뒤로 가기" data-back="settings.html">
+            <img src="assets/icons/arrow-back.svg" width="16" height="16" alt="">
+          </button>
+          <h1 class="text-title-medium-semibold">센서 상태</h1>
+        </div>
+        <p class="page-title__caption text-body-small-regular">센서 연결 오류와 측정 불가 상태</p>
+        <span class="tag tag--neutral text-body-small-medium">예시 데이터 · 실제 정보가 아닙니다</span>
+      </div>
+
+      <!-- 기기 카드: Device Connection 계약 없이 시안대로 만든 카드 (값 목록 알려진 문제 ③) -->
+      <section class="set-card" aria-labelledby="device-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="device-title">Galaxy Watch 8</h2>
+            <p class="section-title__caption text-body-small-regular">오른쪽 손목에 착용</p>
+          </div>
+          <span class="section-title__trailing"><span class="status-label status-label--safe text-body-small-medium">연결됨</span></span>
+        </div>
+        <!-- 배터리 막대 (02 설계 5차 H13): 막대는 장식, 읽는 글자는 "배터리 76%" -->
+        <p class="battery">
+          <span class="battery__label text-body-small-regular">배터리</span>
+          <span class="battery__track" aria-hidden="true"><span class="battery__bar" style="--level:76%"></span></span>
+          <span class="text-body-medium-semibold">76%</span>
+        </p>
+        <dl class="kv-list">
+          <div class="kv-row kv-row--plain">
+            <dt class="text-body-small-regular">마지막 데이터 수신</dt>
+            <dd><span class="text-body-medium-semibold">1분 전 (15:29)</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="set-card" aria-labelledby="sensors-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="sensors-title">센서별 작동 상태</h2>
+            <p class="section-title__caption text-body-small-regular">색과 함께 글자로도 상태를 표시합니다</p>
+          </div>
+          <span class="section-title__trailing"><span class="tag tag--sensor text-body-small-medium">센서 상태</span></span>
+        </div>
+        <ul class="sensor-status-list" aria-labelledby="sensors-title">
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">피부 온도</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">주변 온도</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">움직임</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">근접 (접촉)</span><span class="sensor-status-row__state"><span class="status-label status-label--danger text-body-small-medium">오류</span><span class="sensor-status-row__reason text-body-small-regular">신호 없음 · 3분 전부터</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">압력</span><span class="sensor-status-row__state"><span class="status-label status-label--none text-body-small-medium">측정 불가</span></span></li>
+        </ul>
+      </section>
+
+      <section class="set-card" aria-labelledby="fix-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="fix-title">연결 오류 및 점검 안내</h2>
+          </div>
+          <span class="section-title__trailing"><span class="tag tag--need text-body-small-semibold">점검 필요</span></span>
+        </div>
+        <aside class="notice-box" aria-labelledby="fix-notice-title">
+          <h3 class="notice-box__title text-body-medium-semibold" id="fix-notice-title">근접 센서 신호가 들어오지 않아요</h3>
+          <p class="text-body-small-regular">1. 워치 뒷면을 마른 천으로 닦아 주세요.<br>2. 손목에 밀착되게 다시 착용해 주세요.<br>3. 그래도 안 되면 기기를 다시 연결해 주세요.<br>이 센서가 멈춘 동안 접촉 위험은 감지되지 않습니다.</p>
+        </aside>
+        <div class="btn-row">
+          <button class="btn btn--large btn--brand text-body-medium-semibold" type="button" data-pending="예시 화면이라 실제 기기에 다시 연결하지 않습니다.">다시 연결</button>
+          <button class="btn btn--large btn--inverse text-body-medium-semibold" type="button" data-pending="자세한 점검 안내는 아직 준비 중입니다.">점검 방법 보기</button>
+        </div>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+    </main>
+    <!-- Navigation Active=Settings -->
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <ul class="tabbar__list">
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="home.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-home.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">홈</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="sensor.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-sensor.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">센서</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="body-map.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-bodymap.svg" width="13.5322" height="21" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">신체 지도</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="history.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-history.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">기록</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="settings.html" aria-current="page">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-settings-active.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">설정</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/settings-detail.js"></script>
+</body>
+</html>

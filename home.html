@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>홈 - FeelSafe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <div class="app home">
+    <img class="home__glow" src="assets/icons/hero-ellipse.svg" width="1240" height="1025" alt="">
+
+    <!-- Header Theme=OnHero -->
+    <header class="app-header on-hero">
+      <a href="home.html" aria-label="FeelSafe 홈">
+        <img src="assets/icons/logo-white.svg" width="59.2156" height="12.0156" alt="">
+      </a>
+      <div class="app-header__actions">
+        <!-- 02 설계 A4: 알림 화면 없음 → 7차 P8: 누르면 "준비 중" 안내 (js/common.js) / C4: 시안 고정값이라 새 알림 점 표시 -->
+        <button class="icon-btn" type="button" aria-label="알림, 새 알림 있음" data-bell>
+          <img src="assets/icons/bell-white.svg" width="16" height="16" alt="">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <!-- 02 설계 A5: 마이페이지 6-1A로 이동 (아직 구현 전) -->
+        <a class="icon-btn" href="mypage.html" aria-label="프로필">
+          <img src="assets/icons/account-white.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <h1 class="sr-only">홈 - 통합 안전 모니터링</h1>
+
+      <!-- Connection Status Style=OnHero -->
+      <p class="connection home__connection text-body-small-semibold" role="status">
+        <span class="connection__dot" aria-hidden="true"></span>Galaxy Watch 8 연결됨
+      </p>
+
+      <section class="hero on-hero" aria-labelledby="hero-title">
+        <h2 class="hero__eyebrow text-title-small-semibold" id="hero-title">
+          <img src="assets/icons/shield-check.svg" width="16" height="16" alt="">현재 종합 상태
+        </h2>
+        <p class="hero__score text-display-large-semibold">53%</p>
+        <p class="hero__verdict text-title-large-bold">주변 환경 주의</p>
+        <p class="hero__label text-title-small-semibold">복합 위험도 (손상 가능성 추정)</p>
+        <p class="hero__pill text-title-small-medium">
+          중간<img src="assets/icons/dot-pill.svg" width="12" height="12" alt=""><span class="sr-only">, </span>주의 범위
+        </p>
+        <p class="hero__desc text-body-medium-regular">
+          주변 온도가 영하(-5°C)입니다. 보온에 유의하세요.<br>
+          고온·압력 위험이 감지되면 즉시 음성 및 진동으로 알려드립니다.
+        </p>
+      </section>
+
+      <!-- Card Status=Danger (02 설계 A6: 4-2 기록 상세로 이동. 04 검증 F1: 오른손 · 고온 · 확인 완료 기록과 잇는다) -->
+      <a class="step-card step-card--danger home__card" href="record-detail.html?id=rhand-0905">
+        <span class="sr-only">위험, </span>
+        <span class="step-card__leading">
+          <span class="step-card__badge text-body-small-medium" aria-hidden="true">
+            <span>1단계</span><span>사전 예측</span>
+          </span>
+          <span class="sr-only">1단계 사전 예측, </span>
+          <span class="step-card__text">
+            <strong class="text-body-medium-semibold">전방 고온 물체 접근 감지 (오른손 부근)</strong>
+            <span class="meta text-body-small-regular">
+              접촉 전 회피 완료<img src="assets/icons/dot-meta-card.svg" width="8" height="8" alt=""><span class="sr-only">, </span>피부 이상 없음 확인
+            </span>
+          </span>
+        </span>
+        <img class="step-card__chevron" src="assets/icons/chevron-right.svg" width="16" height="16" alt="">
+      </a>
+
+      <section aria-labelledby="sensors-title">
+        <h2 class="sr-only" id="sensors-title">센서별 상태</h2>
+        <div class="home__more">
+          <!-- 센서 화면 2-1로 이동 (아직 구현 전) -->
+          <a class="more-link text-body-small-semibold" href="sensor.html">
+            전체 센서 보기<img src="assets/icons/arrow-forward-ios.svg" width="8" height="8" alt="">
+          </a>
+        </div>
+
+        <!-- Status Card 5장: 정보용이라 카드에는 초점 없음, 스크롤 영역만 초점 받음 (계약 4-2) -->
+        <div class="status-strip" role="region" aria-label="상태 요약" tabindex="0">
+          <article class="status-card status-card--safe" aria-label="현재 신체 온도 36.5도, 정상 체온, 안전">
+            <div class="status-card__head" aria-hidden="true">
+              <h3 class="text-body-medium-semibold">현재 신체 온도</h3>
+              <img class="status-card__unit-icon" src="assets/icons/unit-celsius.svg" width="12" height="12" alt="">
+            </div>
+            <div class="status-card__body" aria-hidden="true">
+              <p class="status-card__value text-display-medium-semibold">36.5</p>
+              <p class="text-body-small-regular">정상 체온</p>
+            </div>
+          </article>
+
+          <article class="status-card status-card--danger" aria-label="현재 주변 온도 영하 5도, 옷차림 주의, 위험">
+            <div class="status-card__head" aria-hidden="true">
+              <h3 class="text-body-medium-semibold">현재 주변 온도</h3>
+              <img class="status-card__unit-icon" src="assets/icons/unit-celsius.svg" width="12" height="12" alt="">
+            </div>
+            <div class="status-card__body" aria-hidden="true">
+              <p class="status-card__value text-display-medium-semibold">-5</p>
+              <p class="text-body-small-regular">옷차림 주의</p>
+            </div>
+          </article>
+
+          <article class="status-card status-card--danger" aria-label="압력 감지 22.4 킬로파스칼, 지속 1시간, 위험">
+            <div class="status-card__head" aria-hidden="true">
+              <h3 class="text-body-medium-semibold">압력 감지</h3>
+              <span class="text-body-small-regular">kPa</span>
+            </div>
+            <div class="status-card__body" aria-hidden="true">
+              <p class="status-card__value text-display-medium-semibold">22.4</p>
+              <p class="text-body-small-regular">지속 1시간</p>
+            </div>
+          </article>
+
+          <article class="status-card status-card--warning" aria-label="충격, 움직임 0.2 G, 주의, 자세 유지 2시간, 주의">
+            <div class="status-card__head" aria-hidden="true">
+              <h3 class="meta text-body-small-semibold">충격<img src="assets/icons/dot-meta.svg" width="8" height="8" alt="">움직임</h3>
+              <img class="status-card__unit-icon" src="assets/icons/unit-g.svg" width="12" height="12" alt="">
+            </div>
+            <div class="status-card__body" aria-hidden="true">
+              <p class="status-card__value text-display-medium-semibold">0.2</p>
+              <p class="meta text-body-small-regular">주의<img src="assets/icons/dot-meta.svg" width="8" height="8" alt="">자세 유지 2시간</p>
+            </div>
+          </article>
+
+          <article class="status-card status-card--safe status-card--text" aria-label="접촉, 근접 비접촉 안전, 전방 물체 35센티미터 이상, 안전">
+            <div class="status-card__head" aria-hidden="true">
+              <h3 class="meta text-body-small-semibold">접촉<img src="assets/icons/dot-meta.svg" width="8" height="8" alt="">근접</h3>
+              <img class="status-card__unit-icon" src="assets/icons/unit-cm-m.svg" width="19.375" height="12" alt="">
+            </div>
+            <div class="status-card__body" aria-hidden="true">
+              <p class="status-card__value text-title-large-semibold">비접촉 안전</p>
+              <p class="text-body-small-regular">전방 물체 35cm 이상</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation Active=Home -->
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <ul class="tabbar__list">
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="home.html" aria-current="page">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-home-active.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">홈</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="sensor.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-sensor.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">센서</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="body-map.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-bodymap.svg" width="13.5322" height="21" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">신체 지도</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="history.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-history.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">기록</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="settings.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-settings.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">설정</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+</body>
+</html>

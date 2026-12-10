@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>설정 - FeelSafe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <div class="app set">
+    <!-- Header Theme=Light -->
+    <header class="app-header app-header--light">
+      <a href="home.html" aria-label="FeelSafe 홈">
+        <img src="assets/icons/logo-navy.svg" width="59.2156" height="12.0156" alt="">
+      </a>
+      <div class="app-header__actions">
+        <button class="icon-btn" type="button" aria-label="알림, 새 알림 있음" data-bell>
+          <img src="assets/icons/bell-navy.svg" width="16" height="16" alt="">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <a class="icon-btn" href="mypage.html" aria-label="프로필">
+          <img src="assets/icons/account-navy.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="set__main">
+      <!-- Page Title: 탭 최상위라 Show Back 끔 -->
+      <div class="page-title">
+        <h1 class="text-title-medium-semibold">설정</h1>
+        <p class="page-title__caption text-body-small-regular">나에게 맞는 안전 환경을 설정하세요.</p>
+        <span class="tag tag--neutral text-body-small-medium">예시 데이터 · 실제 정보가 아닙니다</span>
+      </div>
+
+      <!-- 위험 관련 묶음: 남색 "안전 설정" 띠 (Notice Box, Show Icon 끔) + 카드 4개 (02 설계 5차 H9) -->
+      <section class="set__group" aria-labelledby="group-safety">
+        <div class="notice-box notice-box--wide">
+          <h2 class="notice-box__title text-body-medium-semibold" id="group-safety">안전 설정</h2>
+          <p class="text-body-small-regular">위험 감지와 알림에 직접 영향을 주는 설정입니다. 위험 기준은 안전을 위해 잠겨 있어요.</p>
+        </div>
+
+      <section class="set-card" aria-labelledby="card-alerts">
+        <div class="section-title">
+          <img class="section-title__icon" src="assets/icons/settings/section-alerts.svg" width="24" height="24" alt="">
+          <div class="section-title__texts">
+            <h3 class="section-title__title text-title-small-semibold" id="card-alerts">알림 설정</h3>
+            <p class="section-title__caption text-body-small-regular">최소 한 가지 알림 방식은 켜져 있어야 해요</p>
+          </div>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="true" aria-labelledby="t-voice" aria-describedby="d-voice" data-switch="voice" data-alert>
+            <img class="settings-row__icon" src="assets/icons/settings/voice-alert.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-voice">음성 알림</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-voice">위험 내용을 소리로 읽어 줍니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="true" aria-labelledby="t-vibration" aria-describedby="d-vibration" data-switch="vibration" data-alert>
+            <img class="settings-row__icon" src="assets/icons/settings/vibration-alert.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-vibration">진동 알림</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-vibration">워치와 휴대폰이 진동합니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="true" aria-labelledby="t-screen" aria-describedby="d-screen" data-switch="screen" data-alert>
+            <img class="settings-row__icon" src="assets/icons/settings/screen-alert.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-screen">화면 알림</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-screen">화면 전체에 경고를 띄웁니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-repeat v-repeat" aria-describedby="d-repeat" data-pending>
+            <img class="settings-row__icon" src="assets/icons/settings/repeat-alert.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-repeat">반복 알림</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-repeat">조치할 때까지 다시 알립니다</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-repeat">1분마다</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-volume v-volume" aria-describedby="d-volume" data-pending>
+            <img class="settings-row__icon" src="assets/icons/settings/alert-volume.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-volume">알림 음량</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-volume">음성 알림과 경고음 크기</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-volume">보통</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+        </ul>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+
+      <section class="set-card" aria-labelledby="card-detection">
+        <div class="section-title">
+          <img class="section-title__icon" src="assets/icons/settings/section-detection.svg" width="24" height="24" alt="">
+          <div class="section-title__texts">
+            <h3 class="section-title__title text-title-small-semibold" id="card-detection">안전 감지 설정</h3>
+            <p class="section-title__caption text-body-small-regular">감지는 항상 켜져 있고, 기준은 바꿀 수 없어요</p>
+          </div>
+          <span class="section-title__trailing"><span class="tag tag--done text-body-small-medium">기준 잠김</span></span>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <a class="settings-row" href="settings-threshold.html" aria-labelledby="t-temp v-temp" aria-describedby="d-temp">
+            <img class="settings-row__icon" src="assets/icons/settings/temp-detect.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-temp">온도 감지</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-temp">피부 온도 · 주변 온도</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-temp">항상 켜짐</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="settings-threshold.html" aria-labelledby="t-pressure v-pressure" aria-describedby="d-pressure">
+            <img class="settings-row__icon" src="assets/icons/settings/pressure-detect.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-pressure">압력 감지</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-pressure">같은 부위가 오래 눌린 상태</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-pressure">항상 켜짐</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="settings-threshold.html" aria-labelledby="t-impact v-impact" aria-describedby="d-impact">
+            <img class="settings-row__icon" src="assets/icons/settings/impact-detect.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-impact">충격 감지</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-impact">넘어짐 · 부딪힘</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-impact">항상 켜짐</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="settings-threshold.html" aria-labelledby="t-duration v-duration" aria-describedby="d-duration">
+            <img class="settings-row__icon" src="assets/icons/settings/exposure-duration.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-duration">위험 노출 지속시간</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-duration">위험 상태가 이어진 시간 기준</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-duration">잠김</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="settings-threshold.html" aria-labelledby="t-threshold v-threshold" aria-describedby="d-threshold">
+            <img class="settings-row__icon" src="assets/icons/settings/alert-threshold.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-threshold">위험 경고 기준</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-threshold">주의 · 위험으로 판정하는 값</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-threshold">잠김</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+        </ul>
+        <aside class="notice-box" aria-labelledby="lock-title">
+          <div class="notice-box__head">
+            <img src="assets/icons/settings/lock.svg" width="16" height="16" alt="">
+            <h4 class="notice-box__title text-body-medium-semibold" id="lock-title">안전을 위해 기준을 잠가 두었어요</h4>
+          </div>
+          <p class="text-body-small-regular">기준을 느슨하게 바꾸면 위험을 놓칠 수 있어요. 바꿔야 한다면 의료진과 상의한 뒤 고객 지원에 요청해 주세요.</p>
+        </aside>
+      </section>
+
+      <section class="set-card" aria-labelledby="card-wearable">
+        <div class="section-title">
+          <img class="section-title__icon" src="assets/icons/settings/section-wearable.svg" width="24" height="24" alt="">
+          <div class="section-title__texts">
+            <h3 class="section-title__title text-title-small-semibold" id="card-wearable">웨어러블 및 연결</h3>
+            <p class="section-title__caption text-body-small-regular">Galaxy Watch 8 · 오른쪽 손목</p>
+          </div>
+          <span class="section-title__trailing"><span class="tag tag--need text-body-small-semibold">점검 필요</span></span>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="true" aria-labelledby="t-bluetooth" aria-describedby="d-bluetooth" data-switch="bluetooth" data-confirm>
+            <img class="settings-row__icon" src="assets/icons/settings/bluetooth.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-bluetooth">블루투스</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-bluetooth">끄면 모든 감지가 멈춥니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="true" aria-labelledby="t-autoconnect" aria-describedby="d-autoconnect" data-switch="autoconnect">
+            <img class="settings-row__icon" src="assets/icons/settings/auto-connect.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-autoconnect">자동 연결</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-autoconnect">워치가 가까이 오면 다시 연결합니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <a class="settings-row" href="settings-sensors.html" aria-labelledby="t-sensors v-sensors" aria-describedby="d-sensors">
+            <img class="settings-row__icon" src="assets/icons/settings/sensor-status.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-sensors">센서 상태</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-sensors">센서별 작동 상태와 점검 방법</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-sensors">오류 1 · 측정 불가 1</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+        </ul>
+        <ul class="sensor-status-list" aria-label="센서별 작동 상태">
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">피부 온도</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">주변 온도</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">움직임 (충격)</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">근접 (접촉)</span><span class="sensor-status-row__state"><span class="status-label status-label--danger text-body-small-medium">오류</span><span class="sensor-status-row__reason text-body-small-regular">신호 없음 · 3분 전부터</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">압력</span><span class="sensor-status-row__state"><span class="status-label status-label--none text-body-small-medium">측정 불가</span><span class="sensor-status-row__reason text-body-small-regular">워치로 직접 측정할 수 없음</span></span></li>
+        </ul>
+        <ul class="settings-list">
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="true" aria-labelledby="t-disconnect" aria-describedby="d-disconnect" data-switch="disconnect">
+            <img class="settings-row__icon" src="assets/icons/settings/disconnect-alert.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-disconnect">연결 끊김 알림</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-disconnect">워치 연결이 끊기면 바로 알립니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+
+      <section class="set-card" aria-labelledby="card-guardian">
+        <div class="section-title">
+          <img class="section-title__icon" src="assets/icons/settings/section-guardian.svg" width="24" height="24" alt="">
+          <div class="section-title__texts">
+            <h3 class="section-title__title text-title-small-semibold" id="card-guardian">보호자 알림</h3>
+            <p class="section-title__caption text-body-small-regular">동의한 정보만 보호자에게 공유됩니다</p>
+          </div>
+          <span class="section-title__trailing"><span class="tag tag--done text-body-small-medium">공유 꺼짐</span></span>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="false" aria-labelledby="t-guardian" aria-describedby="d-guardian" data-switch="emergency" data-consent>
+            <img class="settings-row__icon" src="assets/icons/settings/guardian-alert.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-guardian">보호자 알림</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-guardian">켜면 동의 확인 후 적용됩니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <a class="settings-row" href="mypage-guardian.html" aria-labelledby="t-levelshare v-levelshare" aria-describedby="d-levelshare">
+            <img class="settings-row__icon" src="assets/icons/settings/level-share.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-levelshare">위험 단계별 공유</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-levelshare">주의 · 위험 중 어느 단계를 보낼지</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-levelshare">꺼짐</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="mypage-guardian.html" aria-labelledby="t-recordshare v-recordshare" aria-describedby="d-recordshare">
+            <img class="settings-row__icon" src="assets/icons/settings/record-share.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-recordshare">위험 기록 공유</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-recordshare">지난 위험 기록을 보호자가 볼 수 있게</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-recordshare">꺼짐</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+        </ul>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+      </section>
+
+      <!-- 일반 묶음: 띠 없음 -->
+      <section class="set__group" aria-labelledby="group-general">
+        <h2 class="set__group-title text-title-small-semibold" id="group-general">일반 설정</h2>
+
+      <section class="set-card" aria-labelledby="card-environment">
+        <div class="section-title">
+          <img class="section-title__icon" src="assets/icons/settings/section-environment.svg" width="24" height="24" alt="">
+          <div class="section-title__texts">
+            <h3 class="section-title__title text-title-small-semibold" id="card-environment">사용 환경</h3>
+          </div>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-textsize v-textsize" aria-describedby="d-textsize" data-pending>
+            <img class="settings-row__icon" src="assets/icons/settings/text-size.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-textsize">글자 크기</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-textsize">앱 전체 글자 크기</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-textsize">보통</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="false" aria-labelledby="t-contrast" aria-describedby="d-contrast" data-switch="contrast">
+            <img class="settings-row__icon" src="assets/icons/settings/contrast.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-contrast">화면 대비</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-contrast">글자와 테두리를 더 진하게 보여줍니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="true" aria-labelledby="t-voiceguide" aria-describedby="d-voiceguide" data-switch="voiceguide">
+            <img class="settings-row__icon" src="assets/icons/settings/voice-guide.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-voiceguide">음성 안내</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-voiceguide">버튼과 화면 내용을 읽어 줍니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" role="switch" aria-checked="true" aria-labelledby="t-vibrationguide" aria-describedby="d-vibrationguide" data-switch="vibrationguide">
+            <img class="settings-row__icon" src="assets/icons/settings/vibration-guide.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-vibrationguide">진동 안내</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-vibrationguide">버튼을 누르면 짧게 진동합니다</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-buttonsize v-buttonsize" aria-describedby="d-buttonsize" data-pending>
+            <img class="settings-row__icon" src="assets/icons/settings/button-size.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-buttonsize">버튼 크기</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-buttonsize">누르는 영역 크기</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-buttonsize">보통</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+        </ul>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+
+      <section class="set-card" aria-labelledby="card-privacy">
+        <div class="section-title">
+          <img class="section-title__icon" src="assets/icons/settings/section-privacy.svg" width="24" height="24" alt="">
+          <div class="section-title__texts">
+            <h3 class="section-title__title text-title-small-semibold" id="card-privacy">개인정보 및 앱</h3>
+          </div>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <a class="settings-row" href="mypage-privacy.html" aria-labelledby="t-storage v-storage" aria-describedby="d-storage">
+            <img class="settings-row__icon" src="assets/icons/settings/record-storage.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-storage">기록 저장</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-storage">지난 기록을 보관하는 기간</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-storage">1년</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="mypage-privacy.html" aria-labelledby="t-photos v-photos" aria-describedby="d-photos">
+            <img class="settings-row__icon" src="assets/icons/settings/photo-manage.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-photos">사진 관리</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-photos">상처 사진은 이 휴대폰에만 저장됩니다</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-photos">30일</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="mypage-privacy.html" aria-labelledby="t-sharing v-sharing" aria-describedby="d-sharing">
+            <img class="settings-row__icon" src="assets/icons/settings/share-permission.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-sharing">공유 권한</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-sharing">누구와 무엇을 공유하는지</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-sharing">꺼짐</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="mypage-support.html" aria-labelledby="t-version v-version">
+            <img class="settings-row__icon" src="assets/icons/settings/app-version.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-version">앱 버전</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-version">1.0.0 (최신)</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+          <li>
+            <a class="settings-row" href="mypage-support.html" aria-labelledby="t-support" aria-describedby="d-support">
+            <img class="settings-row__icon" src="assets/icons/settings/support.svg" width="20" height="20" alt="">
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-support">고객 지원</span>
+              <span class="settings-row__desc text-body-small-regular" id="d-support">사용 방법 · 자주 묻는 질문 · 문의</span>
+            </span>
+            <span class="settings-row__trailing"><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </a>
+          </li>
+        </ul>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+      </section>
+    </main>
+
+    <!-- 5-4 블루투스 끄기 확인 (Bottom Sheet Type=Confirm, 02 설계 5차 H2) -->
+    <dialog class="sheet" id="bt-sheet" aria-labelledby="bt-sheet-title" aria-describedby="bt-sheet-caption">
+      <div class="sheet__titles">
+        <h2 class="text-title-small-semibold" id="bt-sheet-title">블루투스를 끌까요?</h2>
+        <p class="sheet__caption text-body-small-regular" id="bt-sheet-caption">끄면 워치와 연결이 끊겨 위험을 감지할 수 없어요.</p>
+      </div>
+      <dl class="sheet__list">
+        <div class="kv-row kv-row--plain">
+          <dt class="text-body-small-regular">멈추는 것</dt>
+          <dd><span class="text-body-medium-semibold">온도 · 압력 · 충격 감지</span></dd>
+        </div>
+        <div class="kv-row kv-row--plain">
+          <dt class="text-body-small-regular">울리지 않는 것</dt>
+          <dd><span class="text-body-medium-semibold">음성 · 진동 · 화면 알림</span></dd>
+        </div>
+        <div class="kv-row kv-row--plain">
+          <dt class="text-body-small-regular">보호자 알림</dt>
+          <dd><span class="text-body-medium-semibold">보내지 않음</span></dd>
+        </div>
+      </dl>
+      <div class="btn-row">
+        <button class="btn btn--large btn--brand text-body-medium-semibold" type="button" id="bt-keep" autofocus>켜 두기</button>
+        <button class="btn btn--large btn--inverse text-body-medium-semibold" type="button" id="bt-off">끄기</button>
+      </div>
+    </dialog>
+
+    <!-- 6-9 공유 동의 시트 · 5-1 보호자 알림 (02 설계 6차 L4) (Bottom Sheet Type=Consent, 02 설계 6차). 초점은 "취소"로 (M3) -->
+    <dialog class="sheet" id="consent-sheet" aria-labelledby="consent-title" aria-describedby="consent-caption">
+      <div class="sheet__titles">
+        <h2 class="text-title-small-semibold" id="consent-title">보호자에게 긴급 상황을 공유할까요?</h2>
+        <p class="sheet__caption text-body-small-regular" id="consent-caption">동의하면 아래 정보가 김보호(딸)에게 전달됩니다.</p>
+      </div>
+      <dl class="sheet__list">
+        <div class="kv-row kv-row--plain">
+          <dt class="text-body-small-regular">받는 사람</dt>
+          <dd><span class="text-body-medium-semibold">김보호 (딸)</span></dd>
+        </div>
+        <div class="kv-row kv-row--plain">
+          <dt class="text-body-small-regular">보내는 때</dt>
+          <dd><span class="text-body-medium-semibold">위험 단계가 되었을 때</span></dd>
+        </div>
+        <div class="kv-row kv-row--plain">
+          <dt class="text-body-small-regular">보내는 내용</dt>
+          <dd><span class="text-body-medium-semibold">위험 종류 · 부위 · 시각</span></dd>
+        </div>
+        <div class="kv-row kv-row--plain">
+          <dt class="text-body-small-regular">보내지 않는 것</dt>
+          <dd><span class="text-body-medium-semibold">위치 · 사진 · 메모</span></dd>
+        </div>
+      </dl>
+      <p class="sheet__note text-body-small-regular">언제든 보호자 관리에서 끌 수 있어요. 끄면 바로 공유가 멈춥니다.</p>
+      <div class="btn-row">
+        <button class="btn btn--large btn--brand text-body-medium-semibold" type="button" id="consent-agree">동의하고 켜기</button>
+        <button class="btn btn--large btn--inverse text-body-medium-semibold" type="button" id="consent-cancel" autofocus>취소</button>
+      </div>
+    </dialog>
+
+    <!-- Navigation Active=Settings -->
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <ul class="tabbar__list">
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="home.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-home.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">홈</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="sensor.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-sensor.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">센서</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="body-map.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-bodymap.svg" width="13.5322" height="21" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">신체 지도</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="history.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-history.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">기록</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="settings.html" aria-current="page">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-settings-active.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">설정</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/consent.js"></script>
+</body>
+</html>

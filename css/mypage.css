@@ -1,0 +1,137 @@
+/*
+ * 6-x 마이페이지 (02 설계 6차). 카드·줄 간격·배터리 막대는 css/settings.css를 함께 쓴다.
+ */
+
+/* ======================================================================
+ * Avatar — Avatar 계약. 장식이라 aria-hidden (계약 4장)
+ * ==================================================================== */
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-neutral-tertiary);
+}
+
+.avatar--large {
+  width: 64px; /* 원시값 (계약 6장 1) */
+  height: 64px;
+}
+
+.avatar--default {
+  width: var(--size-avatar-default);
+  height: var(--size-avatar-default);
+}
+
+/* ---------- 6-1A 프로필 ---------- */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  width: 324px;
+  max-width: 100%;
+}
+
+.profile__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-width: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+.profile__info h2,
+.profile__info p {
+  margin: 0;
+}
+
+.profile__status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+}
+
+.profile__label {
+  color: var(--foreground-neutral-secondary);
+}
+
+/* ---------- 6-6 보호자 줄 (계약 없음) ---------- */
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-m);
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--foreground-neutral-primary);
+}
+
+.person__info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-width: 0;
+}
+
+.person__phone {
+  color: var(--foreground-neutral-secondary);
+}
+
+/* ======================================================================
+ * 6-2 주의 부위 고르기 그림 (02 설계 6차 L6 · M8)
+ * 3-0과 같은 좌표(css/body-figure.css), 모양만 고름/안 고름 두 가지
+ * ==================================================================== */
+.figure--select {
+  display: flex;
+  justify-content: center;
+  width: 324px;
+  max-width: 100%;
+}
+
+.figure__body--select .part {
+  border: 1px solid var(--border-control-default); /* 7차 P2 */
+  background: var(--surface-neutral-primary);
+}
+
+.figure__body--select .part[aria-pressed="true"] {
+  border-color: var(--border-neutral-strong);
+  background: var(--surface-inverse-primary);
+}
+
+.figure__body--select .part:focus-visible {
+  z-index: 1;
+}
+
+.legend-item__swatch--picked {
+  border: 1px solid var(--border-neutral-strong);
+  background: var(--surface-inverse-primary);
+}
+
+.legend-item__swatch--unpicked {
+  border: 1px solid var(--border-control-default); /* 7차 P2 */
+  background: var(--surface-neutral-primary);
+}
+
+.my__row {
+  width: 324px;
+  max-width: 100%;
+}
+
+.my__legend {
+  display: flex;
+  gap: var(--spacing-gap-m);
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 6-6 기록 공유 범위: 공유를 켜기 전에는 막는다. 모양은 바꾸지 않는다 (02 설계 6차 L11 · M6) */
+.check-item:has(:disabled) {
+  cursor: default;
+}

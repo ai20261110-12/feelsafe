@@ -1,0 +1,151 @@
+/*
+ * FeelSafe 디자인 토큰
+ * 출처: DESIGN.md Frontmatter, 디자인 시스템 값 목록.md ② (Figma Variables 사본)
+ * 이름 규칙: Figma 변수 이름을 소문자로, "/"를 "-"로 바꾼다.
+ *
+ * Atomic(--color-…)은 이 파일 안에서만 쓴다. 화면과 컴포넌트는 Semantic만 쓴다.
+ */
+
+:root {
+  /* ---------- Color — Atomic (숨김 층, 직접 쓰지 않음) ---------- */
+  --color-navy-900: #173b57;
+  --color-navy-900-a50: rgba(23, 59, 87, 0.5);
+  --color-navy-900-a45: rgba(23, 59, 87, 0.45);
+  --color-navy-900-a60: rgba(23, 59, 87, 0.6);
+  --color-navy-900-a90: rgba(23, 59, 87, 0.9);
+  --color-gray-600: #5b6b7c;
+  --color-gray-200: #dce3ec;
+  --color-gray-50: #f4f7fa;
+  --color-base-white: #ffffff;
+  --color-base-black-a12: rgba(0, 0, 0, 0.12);
+  --color-base-black-a25: rgba(0, 0, 0, 0.25);
+  --color-teal-700: #0f8577;
+  --color-teal-500: #20b8a6;
+  --color-teal-500-a40: rgba(32, 184, 166, 0.4);
+  --color-teal-50: #e3f6f3;
+  --color-amber-900: #7a4800;
+  --color-amber-800: #a86400;
+  --color-amber-400: #f5b942;
+  --color-amber-400-a40: rgba(245, 185, 66, 0.4);
+  --color-amber-400-a18: rgba(245, 185, 66, 0.18);
+  --color-red-700: #b92b2b;
+  --color-red-500: #e85d5d;
+  --color-red-500-a40: rgba(232, 93, 93, 0.4);
+
+  /* ---------- Color — Semantic: Foreground (글자·아이콘) ---------- */
+  --foreground-neutral-primary: var(--color-navy-900);
+  --foreground-neutral-secondary: var(--color-gray-600);
+  --foreground-inverse-primary: var(--color-base-white);
+  --foreground-safe-primary: var(--color-teal-500);
+  --foreground-warning-primary: var(--color-amber-400);
+  --foreground-danger-primary: var(--color-red-500);
+  /* 흰·회색 바탕 위 상태 글자 (02 설계 7차 P1, 2026-12-10) */
+  --foreground-safe-strong: var(--color-teal-700);
+  --foreground-warning-strong: var(--color-amber-800);
+  --foreground-danger-strong: var(--color-red-700);
+
+  /* ---------- Color — Semantic: Surface (배경·채움) ---------- */
+  --surface-neutral-primary: var(--color-base-white);
+  --surface-neutral-secondary: var(--color-gray-50);
+  --surface-neutral-tertiary: var(--color-gray-200);
+  --surface-inverse-primary: var(--color-navy-900);
+  --surface-inverse-scrim: var(--color-navy-900-a50);
+  --surface-brand-primary: var(--color-teal-700);
+  --surface-brand-secondary: var(--color-teal-50);
+  --surface-safe-primary: var(--color-teal-500);
+  --surface-warning-primary: var(--color-amber-400);
+  --surface-warning-secondary: var(--color-amber-400-a18);
+  --surface-danger-primary: var(--color-red-500);
+  --surface-danger-strong: var(--color-red-700);
+  --surface-overlay-pressed: var(--color-base-black-a12);
+  --surface-overlay-popup: var(--color-navy-900-a60);
+  --surface-overlay-popup-strong: var(--color-navy-900-a90);
+
+  /* ---------- Color — Semantic: Border (테두리) ---------- */
+  --border-neutral-primary: var(--color-gray-200);
+  --border-neutral-secondary: var(--color-navy-900-a45);
+  /* 조작 요소 테두리 · 초점 링 (02 설계 7차 P2 · P15, 2026-12-10) */
+  --border-control-default: var(--color-navy-900-a60);
+  --border-focus-ring: var(--color-navy-900);
+  --border-neutral-strong: var(--color-navy-900);
+  --border-warning-primary: var(--color-amber-400);
+
+  /* ---------- Color — Semantic: Shadow (그림자 색) ---------- */
+  --shadow-neutral-primary: var(--color-base-black-a25);
+  --shadow-safe-primary: var(--color-teal-500-a40);
+  --shadow-warning-primary: var(--color-amber-400-a40);
+  --shadow-danger-primary: var(--color-red-500-a40);
+
+  /* ---------- Dimension — Spacing ---------- */
+  --spacing-gap-xs: 4px;
+  --spacing-gap-s: 8px;
+  --spacing-gap-m: 12px;
+  --spacing-gap-l: 16px;
+  --spacing-gap-xl: 20px;
+  --spacing-gap-4xl: 48px;
+  --spacing-inset-xs: 4px;
+  --spacing-inset-s: 8px;
+  --spacing-inset-m: 12px;
+  --spacing-inset-l: 16px;
+  --spacing-inset-xl: 20px;
+  --spacing-inset-2xl: 24px;
+  --spacing-inset-3xl: 36px;
+  --spacing-margin-screen: 24px;
+
+  /* ---------- Dimension — Radius ---------- */
+  --radius-control-default: 8px;
+  --radius-container-small: 12px;
+  --radius-container-medium: 24px;
+  --radius-container-large: 36px;
+  --radius-pill-full: 9999px;
+
+  /* ---------- Dimension — Size ---------- */
+  --size-button-width: 158px;
+  --size-button-height: 44px;
+  --size-chip-height: 24px;
+  --size-sensorrow-width: 168px;
+  --size-sensorrow-height: 44px;
+  --size-statuscard-width: 167px;
+  --size-statuscard-height: 160px;
+  --size-card-width: 354px;
+  /* Figma에는 코드 이름이 --size-card-width로 잘못 들어가 있음(값 목록 ②). 코드에서는 바른 이름을 쓴다. (02 설계 C3) */
+  --size-card-height: 72px;
+  --size-devicecard-width: 354px;
+  --size-devicecard-height: 60px;
+  --size-avatar-default: 36px;
+  --size-sectionheader-width: 312px;
+  --size-tabbar-width: 402px;
+  --size-tabbar-height: 64px;
+  --size-tabindicator-width: 56px;
+  --size-tabindicator-height: 40px;
+
+  /* ---------- Typography — 변수 ---------- */
+  --typography-family-base: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --typography-weight-regular: 400;
+  --typography-weight-medium: 500;
+  --typography-weight-semibold: 600;
+  --typography-weight-bold: 700;
+  --typography-size-display-large: 64px;
+  --typography-lineheight-display-large: 77px;
+  --typography-size-display-medium: 40px;
+  --typography-lineheight-display-medium: 48px;
+  --typography-size-title-large: 24px;
+  --typography-lineheight-title-large: 31px;
+  --typography-size-title-medium: 20px;
+  --typography-lineheight-title-medium: 27px;
+  --typography-size-title-small: 16px;
+  --typography-lineheight-title-small: 25px;
+  --typography-size-body-medium: 12px;
+  --typography-lineheight-body-medium: 18px;
+  --typography-size-body-small: 10px;
+  --typography-lineheight-body-small: 14px;
+  --typography-size-caption-small: 8px;
+  --typography-lineheight-caption-small: 12px;
+  --typography-letterspacing-default: -0.4px;
+
+  /* ---------- 효과 스타일 — Elevation ---------- */
+  --elevation-card-default: 0 1px 4px var(--shadow-neutral-primary);
+  --elevation-status-safe: 0 2px 4px var(--shadow-safe-primary);
+  --elevation-status-warning: 0 2px 4px var(--shadow-warning-primary);
+  --elevation-status-danger: 0 2px 4px var(--shadow-danger-primary);
+}

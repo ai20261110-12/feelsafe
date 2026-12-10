@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>통합 센서 모니터링 - FeelSafe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sensor.css">
+</head>
+<body>
+  <div class="app sensor">
+    <!-- Header Theme=Light -->
+    <header class="app-header app-header--light">
+      <a href="home.html" aria-label="FeelSafe 홈">
+        <img src="assets/icons/logo-navy.svg" width="59.2156" height="12.0156" alt="">
+      </a>
+      <div class="app-header__actions">
+        <!-- 02 설계 A4: 알림 화면 없음, 동작 없음 / C4: 새 알림 점 표시 -->
+        <button class="icon-btn" type="button" aria-label="알림, 새 알림 있음" data-bell>
+          <img src="assets/icons/bell-navy.svg" width="16" height="16" alt="">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <a class="icon-btn" href="mypage.html" aria-label="프로필">
+          <img src="assets/icons/account-navy.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="sensor__main">
+      <!-- Page Title: Show Back 켬, Show Caption·Show Example 끔 -->
+      <div class="page-title">
+        <div class="page-title__row">
+          <!-- 02 설계 B9: 이전 화면, 없으면 홈 -->
+          <button class="page-title__back" type="button" aria-label="뒤로 가기" data-back="home.html">
+            <img src="assets/icons/arrow-back.svg" width="16" height="16" alt="">
+          </button>
+          <h1 class="text-title-medium-semibold">통합 센서 모니터링</h1>
+        </div>
+      </div>
+
+      <section class="monitor" aria-labelledby="monitor-title" data-fit="354">
+        <h2 class="sr-only" id="monitor-title">센서별 현재 값</h2>
+        <!-- 02 설계 B10: 그림은 장식, 점의 뜻은 글자로 -->
+        <img class="monitor__body" src="assets/images/body.png" width="227" height="341" alt="">
+        <span class="monitor__risk monitor__risk--danger" aria-hidden="true"></span>
+        <span class="monitor__risk monitor__risk--warning" aria-hidden="true"></span>
+        <p class="sr-only">신체 지도 표시: 엉치뼈 위험, 오른손 부근 주의</p>
+
+        <ul class="sensor-rows">
+          <li class="sensor-row sensor-row--safe">
+            <span class="sr-only">신체 온도 36.5도, 안전</span>
+            <span class="sensor-row__leading" aria-hidden="true">
+              <span class="text-body-small-regular">신체 온도</span>
+              <span class="sensor-row__value"><span class="text-title-large-semibold">36.5</span><img src="assets/icons/unit-celsius-safe.svg" width="8" height="8" alt=""></span>
+            </span>
+            <button class="sensor-row__more" type="button" aria-label="신체 온도 자세히 보기" aria-expanded="false" aria-controls="popup-temperature" data-row="0">
+              <img src="assets/icons/plus.svg" width="8" height="8" alt="">
+            </button>
+          </li>
+          <li class="sensor-row sensor-row--danger">
+            <span class="sr-only">주변 온도 영하 5도, 위험</span>
+            <span class="sensor-row__leading" aria-hidden="true">
+              <span class="text-body-small-regular">주변 온도</span>
+              <span class="sensor-row__value"><span class="text-title-large-semibold">-5</span><img src="assets/icons/unit-celsius-danger.svg" width="8" height="8" alt=""></span>
+            </span>
+            <button class="sensor-row__more" type="button" aria-label="주변 온도 자세히 보기" aria-expanded="false" aria-controls="popup-temperature" data-row="1">
+              <img src="assets/icons/plus.svg" width="8" height="8" alt="">
+            </button>
+          </li>
+          <li class="sensor-row sensor-row--danger">
+            <span class="sr-only">압력 감지 22.4 킬로파스칼, 시스템 추정, 위험</span>
+            <span class="sensor-row__leading" aria-hidden="true">
+              <span class="text-body-small-regular">압력 감지 · 추정</span><!-- 02 설계 8차 D2-9: 센서가 아닌 시스템 추정 값 -->
+              <span class="sensor-row__value"><span class="text-title-large-semibold">22.4</span><span class="sensor-row__unit"><img src="assets/icons/unit-kpa-danger.svg" width="6" height="4" alt=""></span></span>
+            </span>
+            <button class="sensor-row__more" type="button" aria-label="압력 감지 자세히 보기" aria-expanded="false" aria-controls="popup-pressure" data-row="2">
+              <img src="assets/icons/plus.svg" width="8" height="8" alt="">
+            </button>
+          </li>
+          <li class="sensor-row sensor-row--safe">
+            <span class="sr-only">충격 감지 0.0 G, 안전</span>
+            <span class="sensor-row__leading" aria-hidden="true">
+              <span class="text-body-small-regular">충격 감지</span>
+              <span class="sensor-row__value"><span class="text-title-large-semibold">0.0</span><img src="assets/icons/unit-g-safe.svg" width="8" height="8" alt=""></span>
+            </span>
+            <button class="sensor-row__more" type="button" aria-label="충격 감지 자세히 보기" aria-expanded="false" aria-controls="popup-impact" data-row="3">
+              <img src="assets/icons/plus.svg" width="8" height="8" alt="">
+            </button>
+          </li>
+          <li class="sensor-row sensor-row--warning">
+            <span class="sr-only">움직임 감지 0.2 G, 주의</span>
+            <span class="sensor-row__leading" aria-hidden="true">
+              <span class="text-body-small-regular">움직임 감지</span>
+              <span class="sensor-row__value"><span class="text-title-large-semibold">0.2</span><img src="assets/icons/unit-g-warning.svg" width="8" height="8" alt=""></span>
+            </span>
+            <button class="sensor-row__more" type="button" aria-label="움직임 감지 자세히 보기" aria-expanded="false" aria-controls="popup-impact" data-row="4">
+              <img src="assets/icons/plus.svg" width="8" height="8" alt="">
+            </button>
+          </li>
+          <li class="sensor-row sensor-row--safe">
+            <span class="sr-only">전방 물체 35센티미터 이상, 안전</span>
+            <span class="sensor-row__leading" aria-hidden="true">
+              <span class="text-body-small-regular">전방 물체</span>
+              <span class="sensor-row__value"><span class="text-title-large-semibold">35</span><span class="sensor-row__unit"><img src="assets/icons/unit-cm-safe.svg" width="6" height="4" alt=""></span><span class="text-body-small-regular">이상</span></span>
+            </span>
+            <button class="sensor-row__more" type="button" aria-label="전방 물체 자세히 보기" aria-expanded="false" aria-controls="popup-contact" data-row="5">
+              <img src="assets/icons/plus.svg" width="8" height="8" alt="">
+            </button>
+          </li>
+        </ul>
+
+        <!-- 2-2 센서B: Popup 4종. 닫기 버튼 없음, 아무 곳이나 누르거나 Esc로 닫힘. 초점은 옮기지 않음 (Popup 계약 4장) -->
+        <div class="popup" id="popup-temperature" role="alert" hidden>
+          <div class="popup__message">
+            <span class="popup__badge" aria-hidden="true"><img src="assets/icons/siren.svg" width="11" height="10.5" alt=""></span>
+            <p class="text-title-small-semibold">주변 온도가 영하권이니<br>따뜻한 옷을 입으세요.</p>
+          </div>
+          <dl class="popup__stats">
+            <div class="popup-stat popup-stat--safe">
+              <dt class="text-body-medium-regular">신체 온도</dt>
+              <dd class="text-title-large-semibold">36.5<span class="sr-only">도, 안전</span></dd>
+            </div>
+            <div class="popup-stat popup-stat--danger">
+              <dt class="text-body-medium-regular">주변 온도</dt>
+              <dd class="text-title-large-semibold">-5<span class="sr-only">도, 위험</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="popup" id="popup-pressure" role="alert" hidden>
+          <div class="popup__message">
+            <span class="popup__badge" aria-hidden="true"><img src="assets/icons/siren.svg" width="11" height="10.5" alt=""></span>
+            <p class="text-title-small-semibold">엉치뼈에 압력이<br>가해지고 있습니다.</p>
+          </div>
+          <dl class="popup__stats">
+            <div class="popup-stat popup-stat--danger">
+              <dt class="text-body-medium-regular">신체 부위</dt>
+              <dd class="text-title-large-semibold">엉치뼈<span class="sr-only">, 위험</span></dd>
+            </div>
+            <div class="popup-stat popup-stat--danger">
+              <dt class="text-body-medium-regular">압력 감지 (추정)</dt>
+              <dd class="text-title-large-semibold">22.4<span class="sr-only"> 킬로파스칼, 위험</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="popup" id="popup-impact" role="status" hidden>
+          <div class="popup__message">
+            <span class="popup__badge" aria-hidden="true"><img src="assets/icons/siren.svg" width="11" height="10.5" alt=""></span>
+            <p class="text-title-small-semibold">2시간 동안 자세가 유지되고 있습니다.<br>지속적인 자세 유지는 압력이 가해집니다.</p>
+          </div>
+          <dl class="popup__stats">
+            <div class="popup-stat popup-stat--safe">
+              <dt class="text-body-medium-regular">충격 감지</dt>
+              <dd class="text-title-large-semibold">0.0<span class="sr-only"> G, 안전</span></dd>
+            </div>
+            <div class="popup-stat popup-stat--warning">
+              <dt class="text-body-medium-regular">움직임 감지</dt>
+              <dd class="text-title-large-semibold">0.2<span class="sr-only"> G, 주의</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="popup" id="popup-contact" role="status" hidden>
+          <div class="popup__message">
+            <span class="popup__badge" aria-hidden="true"><img src="assets/icons/siren.svg" width="11" height="10.5" alt=""></span>
+            <p class="text-title-small-semibold">주변에 위험 요소가 없습니다.<br>안전합니다.</p>
+          </div>
+          <dl class="popup__stats">
+            <div class="popup-stat popup-stat--safe">
+              <dt class="text-body-medium-regular">접촉</dt>
+              <dd class="text-title-large-semibold">비접촉 안전</dd>
+            </div>
+            <div class="popup-stat popup-stat--safe">
+              <dt class="text-body-medium-regular">근접</dt>
+              <dd class="text-title-small-semibold">전방 물체 35cm<span class="sr-only">, 안전</span></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="graph-card" aria-labelledby="graph-title">
+        <div class="graph-card__head">
+          <!-- Section Title: 기간에 따라 제목·오른쪽 표시가 바뀜 (Sensor Chart 계약 2장) -->
+          <div class="section-title">
+            <div class="section-title__texts">
+              <h2 class="section-title__title text-title-small-semibold" id="graph-title">실시간 통합 그래프</h2>
+              <p class="section-title__caption text-body-small-regular">예시 데이터 · 기준선은 예시 기준입니다</p>
+            </div>
+            <span class="section-title__trailing" id="graph-trailing">
+              <span class="status-label text-body-small-medium" data-trailing="live">수신 중</span>
+              <span class="tag tag--done text-body-small-medium" data-trailing="updated" hidden>15:30 갱신</span>
+            </span>
+          </div>
+
+          <div class="graph-card__chips">
+            <div class="chip-group" role="radiogroup" aria-label="센서" data-group="sensor">
+              <button class="chip text-body-medium-regular" type="button" role="radio" aria-checked="true" tabindex="0" data-value="temperature">신체·주변 온도</button>
+              <button class="chip text-body-medium-regular" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="pressure">압력</button>
+              <button class="chip text-body-medium-regular" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="impact">충격·움직임</button>
+              <button class="chip text-body-medium-regular" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="contact">접촉·근접</button>
+            </div>
+            <div class="chip-group" role="radiogroup" aria-label="기간" data-group="range">
+              <button class="chip chip--fixed text-body-medium-regular" type="button" role="radio" aria-checked="true" tabindex="0" data-value="live">실시간</button>
+              <button class="chip chip--fixed text-body-medium-regular" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="1h">1시간</button>
+              <button class="chip chip--fixed text-body-medium-regular" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="6h">6시간</button>
+              <button class="chip chip--fixed text-body-medium-regular" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="24h">24시간</button>
+              <button class="chip chip--fixed text-body-medium-regular" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="weekday">평일</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sensor Chart 20가지 (docs/ai-workflow/evidence/03-gen-charts.ps1로 Figma 좌표에서 만듦). 고른 조합 하나만 보임 -->
+        <figure class="chart" id="chart-temperature-live" data-sensor="temperature" data-range="live">
+          <figcaption class="sr-only">신체·주변 온도 그래프, 최근 10분</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="신체·주변 온도, 최근 10분. 신체 온도 36.4에서 36.5 도, 주변 온도 −5.0에서 −5.0 도. 기준선 위험 37.5, 위험 −5">
+            <span class="chart__name text-body-small-semibold" style="top:13px">신체 온도</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">36.5</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">38</span>
+            <span class="chart__grid" style="top:58.4px"></span><span class="chart__tick text-body-small-regular" style="top:51.4px">37</span>
+            <span class="chart__grid" style="top:80.8px"></span><span class="chart__tick text-body-small-regular" style="top:73.8px">36</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <img class="chart__series" src="assets/charts/series-temp-body-live.svg" style="top:68.6px;height:4.2px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 37.5</span>
+            <span class="chart__latest" style="top:63.6px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">주변 온도</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">−5.0</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">10</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">−10</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:174px"></span>
+            <img class="chart__series" src="assets/charts/series-temp-amb-live.svg" style="top:172.8px;height:2.4px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:160px">위험 −5</span>
+            <span class="chart__latest" style="top:168px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">15:20</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:94.4px">15:22</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:148.8px">15:24</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:203.2px">15:26</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:257.6px">15:28</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+            <span class="chart__crosshair"></span>
+            <span class="chart__hover" style="top:64.31px"></span>
+            <span class="chart__hover" style="top:166.85px"></span>
+            <span class="chart__tooltip" style="left:127.63px;top:71px">
+              <span class="text-body-medium-semibold">15:27</span>
+              <span class="chart__tooltip-line text-body-small-regular">신체 온도  36.4 ℃</span>
+              <span class="chart__tooltip-line text-body-small-regular">주변 온도  −4.9 ℃</span>
+            </span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>신체·주변 온도 최근 10분 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">신체 온도 (℃)</th><th scope="col">주변 온도 (℃)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">15:20</th><td>36.4</td><td>−5.0</td></tr>
+              <tr><th scope="row">15:22</th><td>36.4</td><td>−4.9</td></tr>
+              <tr><th scope="row">15:24</th><td>36.4</td><td>−5.0</td></tr>
+              <tr><th scope="row">15:26</th><td>36.5</td><td>−5.0</td></tr>
+              <tr><th scope="row">15:28</th><td>36.5</td><td>−5.0</td></tr>
+              <tr><th scope="row">15:30</th><td>36.5</td><td>−5.0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-temperature-1h" data-sensor="temperature" data-range="1h" hidden>
+          <figcaption class="sr-only">신체·주변 온도 그래프, 최근 1시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="신체·주변 온도, 최근 1시간. 신체 온도 36.4에서 36.5 도, 주변 온도 −4.1에서 −5.0 도. 기준선 위험 37.5, 위험 −5">
+            <span class="chart__name text-body-small-semibold" style="top:13px">신체 온도</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">36.5</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">38</span>
+            <span class="chart__grid" style="top:58.4px"></span><span class="chart__tick text-body-small-regular" style="top:51.4px">37</span>
+            <span class="chart__grid" style="top:80.8px"></span><span class="chart__tick text-body-small-regular" style="top:73.8px">36</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <img class="chart__series" src="assets/charts/series-temp-body-1h.svg" style="top:68.3px;height:5px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 37.5</span>
+            <span class="chart__latest" style="top:63.6px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">주변 온도</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">−5.0</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">10</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">−10</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:174px"></span>
+            <img class="chart__series" src="assets/charts/series-temp-amb-1h.svg" style="top:170.5px;height:4.7px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:160px">위험 −5</span>
+            <span class="chart__latest" style="top:168px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">14:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">15:00</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>신체·주변 온도 최근 1시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">신체 온도 (℃)</th><th scope="col">주변 온도 (℃)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">14:30</th><td>36.4</td><td>−4.1</td></tr>
+              <tr><th scope="row">15:00</th><td>36.5</td><td>−5.0</td></tr>
+              <tr><th scope="row">15:30</th><td>36.5</td><td>−5.0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-temperature-6h" data-sensor="temperature" data-range="6h" hidden>
+          <figcaption class="sr-only">신체·주변 온도 그래프, 최근 6시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="신체·주변 온도, 최근 6시간. 신체 온도 36.3에서 36.5 도, 주변 온도 0.6에서 −5.0 도. 기준선 위험 37.5, 위험 −5">
+            <span class="chart__name text-body-small-semibold" style="top:13px">신체 온도</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">36.5</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">38</span>
+            <span class="chart__grid" style="top:58.4px"></span><span class="chart__tick text-body-small-regular" style="top:51.4px">37</span>
+            <span class="chart__grid" style="top:80.8px"></span><span class="chart__tick text-body-small-regular" style="top:73.8px">36</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <img class="chart__series" src="assets/charts/series-temp-body-6h.svg" style="top:67.9px;height:8.2px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 37.5</span>
+            <span class="chart__latest" style="top:63.6px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">주변 온도</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">−5.0</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">10</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">−10</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:174px"></span>
+            <img class="chart__series" src="assets/charts/series-temp-amb-6h.svg" style="top:157.4px;height:17.6px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:160px">위험 −5</span>
+            <span class="chart__latest" style="top:168px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">09:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:130.67px">11:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:221.33px">13:30</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>신체·주변 온도 최근 6시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">신체 온도 (℃)</th><th scope="col">주변 온도 (℃)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">09:30</th><td>36.3</td><td>0.6</td></tr>
+              <tr><th scope="row">11:30</th><td>36.4</td><td>−0.7</td></tr>
+              <tr><th scope="row">13:30</th><td>36.4</td><td>−2.1</td></tr>
+              <tr><th scope="row">15:30</th><td>36.5</td><td>−5.0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-temperature-24h" data-sensor="temperature" data-range="24h" hidden>
+          <figcaption class="sr-only">신체·주변 온도 그래프, 최근 24시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="신체·주변 온도, 최근 24시간. 신체 온도 36.5에서 36.5 도, 주변 온도 1.9에서 −5.0 도. 기준선 위험 37.5, 위험 −5">
+            <span class="chart__name text-body-small-semibold" style="top:13px">신체 온도</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">36.5</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">38</span>
+            <span class="chart__grid" style="top:58.4px"></span><span class="chart__tick text-body-small-regular" style="top:51.4px">37</span>
+            <span class="chart__grid" style="top:80.8px"></span><span class="chart__tick text-body-small-regular" style="top:73.8px">36</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <img class="chart__series" src="assets/charts/series-temp-body-24h.svg" style="top:61.6px;height:16.6px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 37.5</span>
+            <span class="chart__latest" style="top:63.6px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">주변 온도</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">−5.0</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">10</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">−10</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:174px"></span>
+            <img class="chart__series" src="assets/charts/series-temp-amb-24h.svg" style="top:153.8px;height:23.6px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:160px">위험 −5</span>
+            <span class="chart__latest" style="top:168px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">어제 15:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:108px">21:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">03:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:244px">09:30</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>신체·주변 온도 최근 24시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">신체 온도 (℃)</th><th scope="col">주변 온도 (℃)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">어제 15:30</th><td>36.5</td><td>1.9</td></tr>
+              <tr><th scope="row">21:30</th><td>36.8</td><td>−1.9</td></tr>
+              <tr><th scope="row">03:30</th><td>36.5</td><td>−5.9</td></tr>
+              <tr><th scope="row">09:30</th><td>36.2</td><td>−3.6</td></tr>
+              <tr><th scope="row">15:30</th><td>36.5</td><td>−5.0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-temperature-weekday" data-sensor="temperature" data-range="weekday" hidden>
+          <figcaption class="sr-only">신체·주변 온도 그래프, 평일 (월~금)</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="신체·주변 온도, 평일 (월~금). 신체 온도 월요일 36.1~36.8, 금요일 36.1~36.8 도, 주변 온도 월요일 −7.0~3.0, 금요일 −9.0~1.0 도. 기준선 위험 37.5, 위험 −5">
+            <span class="chart__name text-body-small-semibold" style="top:13px">신체 온도</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">36.5</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">38</span>
+            <span class="chart__grid" style="top:58.4px"></span><span class="chart__tick text-body-small-regular" style="top:51.4px">37</span>
+            <span class="chart__grid" style="top:80.8px"></span><span class="chart__tick text-body-small-regular" style="top:73.8px">36</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <span class="chart__bar" style="left:63.2px;top:62.88px;height:15.68px"></span>
+            <span class="chart__bar" style="left:117.6px;top:60.64px;height:15.68px"></span>
+            <span class="chart__bar" style="left:172px;top:65.12px;height:15.68px"></span>
+            <span class="chart__bar" style="left:226.4px;top:56.16px;height:20.16px"></span>
+            <span class="chart__bar" style="left:280.8px;top:62.88px;height:15.68px"></span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 37.5</span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">주변 온도</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">−5.0</span><span class="chart__unit text-body-small-regular">℃</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">10</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">−10</span>
+            <span class="chart__threshold chart__threshold--danger" style="top:174px"></span>
+            <span class="chart__bar" style="left:63.2px;top:151.6px;height:28px"></span>
+            <span class="chart__bar" style="left:117.6px;top:148.8px;height:28px"></span>
+            <span class="chart__bar" style="left:172px;top:154.4px;height:28px"></span>
+            <span class="chart__bar" style="left:226.4px;top:146px;height:28px"></span>
+            <span class="chart__bar" style="left:280.8px;top:157.2px;height:28px"></span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:160px">위험 −5</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:67.2px">월</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:121.6px">화</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">수</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:230.4px">목</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:284.8px">금</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>신체·주변 온도 평일 (월~금) 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">요일</th><th scope="col">신체 온도 최저~최고 (℃)</th><th scope="col">주변 온도 최저~최고 (℃)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">월</th><td>36.1~36.8</td><td>−7.0~3.0</td></tr>
+              <tr><th scope="row">화</th><td>36.2~36.9</td><td>−6.0~4.0</td></tr>
+              <tr><th scope="row">수</th><td>36.0~36.7</td><td>−8.0~2.0</td></tr>
+              <tr><th scope="row">목</th><td>36.2~37.1</td><td>−5.0~5.0</td></tr>
+              <tr><th scope="row">금</th><td>36.1~36.8</td><td>−9.0~1.0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-pressure-live" data-sensor="pressure" data-range="live" hidden>
+          <figcaption class="sr-only">압력 그래프, 최근 10분</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="압력, 최근 10분. 압력 22.2에서 22.4 킬로파스칼. 기준선 주의 15, 위험 20">
+            <span class="chart__name text-body-small-semibold" style="top:13px">압력</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">22.4</span><span class="chart__unit text-body-small-regular">kPa</span></span>
+            <span class="chart__grid" style="top:48px"></span><span class="chart__tick text-body-small-regular" style="top:41px">30</span>
+            <span class="chart__grid" style="top:118px"></span><span class="chart__tick text-body-small-regular" style="top:111px">15</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:118px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:94.67px"></span>
+            <img class="chart__series" src="assets/charts/series-pressure-live.svg" style="top:82.5px;height:3.5px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:104px">주의 15</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:80.67px">위험 20</span>
+            <span class="chart__latest" style="top:77.47px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">15:20</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:94.4px">15:22</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:148.8px">15:24</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:203.2px">15:26</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:257.6px">15:28</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+            <span class="chart__crosshair"></span>
+            <span class="chart__hover" style="top:77.14px"></span>
+            <span class="chart__tooltip" style="left:141.63px;top:70px">
+              <span class="text-body-medium-semibold">15:27</span>
+              <span class="chart__tooltip-line text-body-small-regular">압력  22.3 kPa</span>
+            </span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>압력 최근 10분 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">압력 (kPa)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">15:20</th><td>22.2</td></tr>
+              <tr><th scope="row">15:22</th><td>22.1</td></tr>
+              <tr><th scope="row">15:24</th><td>22.3</td></tr>
+              <tr><th scope="row">15:26</th><td>22.1</td></tr>
+              <tr><th scope="row">15:28</th><td>22.1</td></tr>
+              <tr><th scope="row">15:30</th><td>22.4</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-pressure-1h" data-sensor="pressure" data-range="1h" hidden>
+          <figcaption class="sr-only">압력 그래프, 최근 1시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="압력, 최근 1시간. 압력 20.7에서 22.4 킬로파스칼. 기준선 주의 15, 위험 20">
+            <span class="chart__name text-body-small-semibold" style="top:13px">압력</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">22.4</span><span class="chart__unit text-body-small-regular">kPa</span></span>
+            <span class="chart__grid" style="top:48px"></span><span class="chart__tick text-body-small-regular" style="top:41px">30</span>
+            <span class="chart__grid" style="top:118px"></span><span class="chart__tick text-body-small-regular" style="top:111px">15</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:118px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:94.67px"></span>
+            <img class="chart__series" src="assets/charts/series-pressure-1h.svg" style="top:82.5px;height:10.1px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:104px">주의 15</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:80.67px">위험 20</span>
+            <span class="chart__latest" style="top:77.47px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">14:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">15:00</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>압력 최근 1시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">압력 (kPa)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">14:30</th><td>20.7</td></tr>
+              <tr><th scope="row">15:00</th><td>22.1</td></tr>
+              <tr><th scope="row">15:30</th><td>22.4</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-pressure-6h" data-sensor="pressure" data-range="6h" hidden>
+          <figcaption class="sr-only">압력 그래프, 최근 6시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="압력, 최근 6시간. 압력 4.1에서 22.4 킬로파스칼. 기준선 주의 15, 위험 20">
+            <span class="chart__name text-body-small-semibold" style="top:13px">압력</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">22.4</span><span class="chart__unit text-body-small-regular">kPa</span></span>
+            <span class="chart__grid" style="top:48px"></span><span class="chart__tick text-body-small-regular" style="top:41px">30</span>
+            <span class="chart__grid" style="top:118px"></span><span class="chart__tick text-body-small-regular" style="top:111px">15</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:118px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:94.67px"></span>
+            <img class="chart__series" src="assets/charts/series-pressure-6h.svg" style="top:82.5px;height:96.9px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:104px">주의 15</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:80.67px">위험 20</span>
+            <span class="chart__latest" style="top:77.47px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">09:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:130.67px">11:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:221.33px">13:30</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>압력 최근 6시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">압력 (kPa)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">09:30</th><td>4.1</td></tr>
+              <tr><th scope="row">11:30</th><td>2.1</td></tr>
+              <tr><th scope="row">13:30</th><td>6.0</td></tr>
+              <tr><th scope="row">15:30</th><td>22.4</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-pressure-24h" data-sensor="pressure" data-range="24h" hidden>
+          <figcaption class="sr-only">압력 그래프, 최근 24시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="압력, 최근 24시간. 압력 2.2에서 22.4 킬로파스칼. 기준선 주의 15, 위험 20">
+            <span class="chart__name text-body-small-semibold" style="top:13px">압력</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">22.4</span><span class="chart__unit text-body-small-regular">kPa</span></span>
+            <span class="chart__grid" style="top:48px"></span><span class="chart__tick text-body-small-regular" style="top:41px">30</span>
+            <span class="chart__grid" style="top:118px"></span><span class="chart__tick text-body-small-regular" style="top:111px">15</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:118px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:94.67px"></span>
+            <img class="chart__series" src="assets/charts/series-pressure-24h.svg" style="top:82.5px;height:99.6px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:104px">주의 15</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:80.67px">위험 20</span>
+            <span class="chart__latest" style="top:77.47px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">어제 15:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:108px">21:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">03:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:244px">09:30</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>압력 최근 24시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">압력 (kPa)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">어제 15:30</th><td>2.2</td></tr>
+              <tr><th scope="row">21:30</th><td>1.9</td></tr>
+              <tr><th scope="row">03:30</th><td>7.3</td></tr>
+              <tr><th scope="row">09:30</th><td>8.9</td></tr>
+              <tr><th scope="row">15:30</th><td>22.4</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-pressure-weekday" data-sensor="pressure" data-range="weekday" hidden>
+          <figcaption class="sr-only">압력 그래프, 평일 (월~금)</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="압력, 평일 (월~금). 압력 월요일 2.0~23.0, 금요일 1.0~19.0 킬로파스칼. 기준선 주의 15, 위험 20">
+            <span class="chart__name text-body-small-semibold" style="top:13px">압력</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">22.4</span><span class="chart__unit text-body-small-regular">kPa</span></span>
+            <span class="chart__grid" style="top:48px"></span><span class="chart__tick text-body-small-regular" style="top:41px">30</span>
+            <span class="chart__grid" style="top:118px"></span><span class="chart__tick text-body-small-regular" style="top:111px">15</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:118px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:94.67px"></span>
+            <span class="chart__bar" style="left:63.2px;top:80.67px;height:98px"></span>
+            <span class="chart__bar" style="left:117.6px;top:66.67px;height:116.67px"></span>
+            <span class="chart__bar" style="left:172px;top:90px;height:84px"></span>
+            <span class="chart__bar" style="left:226.4px;top:76px;height:102.67px"></span>
+            <span class="chart__bar" style="left:280.8px;top:99.33px;height:84px"></span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:104px">주의 15</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:80.67px">위험 20</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:67.2px">월</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:121.6px">화</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">수</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:230.4px">목</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:284.8px">금</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>압력 평일 (월~금) 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">요일</th><th scope="col">압력 최저~최고 (kPa)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">월</th><td>2.0~23.0</td></tr>
+              <tr><th scope="row">화</th><td>1.0~26.0</td></tr>
+              <tr><th scope="row">수</th><td>3.0~21.0</td></tr>
+              <tr><th scope="row">목</th><td>2.0~24.0</td></tr>
+              <tr><th scope="row">금</th><td>1.0~19.0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-impact-live" data-sensor="impact" data-range="live" hidden>
+          <figcaption class="sr-only">충격·움직임 그래프, 최근 10분</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="충격·움직임, 최근 10분. 충격 0.1에서 0.0 G, 움직임 0.1에서 0.2 G. 기준선 주의 2, 위험 4, 주의 0.2">
+            <span class="chart__name text-body-small-semibold" style="top:13px">충격</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">0.0</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:47.2px"></span><span class="chart__tick text-body-small-regular" style="top:40.2px">4</span>
+            <span class="chart__grid" style="top:69.6px"></span><span class="chart__tick text-body-small-regular" style="top:62.6px">2</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:69.6px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <img class="chart__series" src="assets/charts/series-impact-live.svg" style="top:90.1px;height:2.9px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:55.6px">주의 2</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 4</span>
+            <span class="chart__latest" style="top:86px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">움직임</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">0.2</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">1</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0.5</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:176.8px"></span>
+            <img class="chart__series" src="assets/charts/series-motion-live.svg" style="top:175.8px;height:6.7px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:162.8px">주의 0.2</span>
+            <span class="chart__latest" style="top:170.8px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">15:20</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:94.4px">15:22</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:148.8px">15:24</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:203.2px">15:26</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:257.6px">15:28</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+            <span class="chart__crosshair"></span>
+            <span class="chart__hover" style="top:84.32px"></span>
+            <span class="chart__hover" style="top:170.99px"></span>
+            <span class="chart__tooltip" style="left:147.63px;top:71px">
+              <span class="text-body-medium-semibold">15:27</span>
+              <span class="chart__tooltip-line text-body-small-regular">충격  0.1 G</span>
+              <span class="chart__tooltip-line text-body-small-regular">움직임  0.2 G</span>
+            </span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>충격·움직임 최근 10분 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">충격 (G)</th><th scope="col">움직임 (G)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">15:20</th><td>0.1</td><td>0.1</td></tr>
+              <tr><th scope="row">15:22</th><td>0.1</td><td>0.1</td></tr>
+              <tr><th scope="row">15:24</th><td>0.1</td><td>0.1</td></tr>
+              <tr><th scope="row">15:26</th><td>0.1</td><td>0.2</td></tr>
+              <tr><th scope="row">15:28</th><td>0.1</td><td>0.1</td></tr>
+              <tr><th scope="row">15:30</th><td>0.0</td><td>0.2</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-impact-1h" data-sensor="impact" data-range="1h" hidden>
+          <figcaption class="sr-only">충격·움직임 그래프, 최근 1시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="충격·움직임, 최근 1시간. 충격 0.1에서 0.0 G, 움직임 0.1에서 0.2 G. 기준선 주의 2, 위험 4, 주의 0.2">
+            <span class="chart__name text-body-small-semibold" style="top:13px">충격</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">0.0</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:47.2px"></span><span class="chart__tick text-body-small-regular" style="top:40.2px">4</span>
+            <span class="chart__grid" style="top:69.6px"></span><span class="chart__tick text-body-small-regular" style="top:62.6px">2</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:69.6px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <img class="chart__series" src="assets/charts/series-impact-1h.svg" style="top:77.6px;height:15.4px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:55.6px">주의 2</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 4</span>
+            <span class="chart__latest" style="top:86px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">움직임</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">0.2</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">1</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0.5</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:176.8px"></span>
+            <img class="chart__series" src="assets/charts/series-motion-1h.svg" style="top:175.4px;height:13.6px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:162.8px">주의 0.2</span>
+            <span class="chart__latest" style="top:170.8px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">14:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">15:00</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>충격·움직임 최근 1시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">충격 (G)</th><th scope="col">움직임 (G)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">14:30</th><td>0.1</td><td>0.1</td></tr>
+              <tr><th scope="row">15:00</th><td>0.1</td><td>0.1</td></tr>
+              <tr><th scope="row">15:30</th><td>0.0</td><td>0.2</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-impact-6h" data-sensor="impact" data-range="6h" hidden>
+          <figcaption class="sr-only">충격·움직임 그래프, 최근 6시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="충격·움직임, 최근 6시간. 충격 0.1에서 0.0 G, 움직임 0.2에서 0.2 G. 기준선 주의 2, 위험 4, 주의 0.2">
+            <span class="chart__name text-body-small-semibold" style="top:13px">충격</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">0.0</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:47.2px"></span><span class="chart__tick text-body-small-regular" style="top:40.2px">4</span>
+            <span class="chart__grid" style="top:69.6px"></span><span class="chart__tick text-body-small-regular" style="top:62.6px">2</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:69.6px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <img class="chart__series" src="assets/charts/series-impact-6h.svg" style="top:64.1px;height:28.9px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:55.6px">주의 2</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 4</span>
+            <span class="chart__latest" style="top:86px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">움직임</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">0.2</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">1</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0.5</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:176.8px"></span>
+            <img class="chart__series" src="assets/charts/series-motion-6h.svg" style="top:170.6px;height:16.6px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:162.8px">주의 0.2</span>
+            <span class="chart__latest" style="top:170.8px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">09:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:130.67px">11:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:221.33px">13:30</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>충격·움직임 최근 6시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">충격 (G)</th><th scope="col">움직임 (G)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">09:30</th><td>0.1</td><td>0.2</td></tr>
+              <tr><th scope="row">11:30</th><td>0.0</td><td>0.2</td></tr>
+              <tr><th scope="row">13:30</th><td>0.1</td><td>0.1</td></tr>
+              <tr><th scope="row">15:30</th><td>0.0</td><td>0.2</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-impact-24h" data-sensor="impact" data-range="24h" hidden>
+          <figcaption class="sr-only">충격·움직임 그래프, 최근 24시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="충격·움직임, 최근 24시간. 충격 0.1에서 0.0 G, 움직임 0.4에서 0.2 G. 기준선 주의 2, 위험 4, 주의 0.2">
+            <span class="chart__name text-body-small-semibold" style="top:13px">충격</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">0.0</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:47.2px"></span><span class="chart__tick text-body-small-regular" style="top:40.2px">4</span>
+            <span class="chart__grid" style="top:69.6px"></span><span class="chart__tick text-body-small-regular" style="top:62.6px">2</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:69.6px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <img class="chart__series" src="assets/charts/series-impact-24h.svg" style="top:64.1px;height:28.9px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:55.6px">주의 2</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 4</span>
+            <span class="chart__latest" style="top:86px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">움직임</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">0.2</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">1</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0.5</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:176.8px"></span>
+            <img class="chart__series" src="assets/charts/series-motion-24h.svg" style="top:165px;height:20.8px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:162.8px">주의 0.2</span>
+            <span class="chart__latest" style="top:170.8px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">어제 15:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:108px">21:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">03:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:244px">09:30</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>충격·움직임 최근 24시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">충격 (G)</th><th scope="col">움직임 (G)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">어제 15:30</th><td>0.1</td><td>0.4</td></tr>
+              <tr><th scope="row">21:30</th><td>0.1</td><td>0.2</td></tr>
+              <tr><th scope="row">03:30</th><td>0.1</td><td>0.1</td></tr>
+              <tr><th scope="row">09:30</th><td>0.0</td><td>0.2</td></tr>
+              <tr><th scope="row">15:30</th><td>0.0</td><td>0.2</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-impact-weekday" data-sensor="impact" data-range="weekday" hidden>
+          <figcaption class="sr-only">충격·움직임 그래프, 평일 (월~금)</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="충격·움직임, 평일 (월~금). 충격 월요일 0.0~0.3, 금요일 0.0~0.2 G, 움직임 월요일 0.0~0.6, 금요일 0.0~0.6 G. 기준선 주의 2, 위험 4, 주의 0.2">
+            <span class="chart__name text-body-small-semibold" style="top:13px">충격</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">0.0</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:47.2px"></span><span class="chart__tick text-body-small-regular" style="top:40.2px">4</span>
+            <span class="chart__grid" style="top:69.6px"></span><span class="chart__tick text-body-small-regular" style="top:62.6px">2</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:69.6px"></span>
+            <span class="chart__threshold chart__threshold--danger" style="top:47.2px"></span>
+            <span class="chart__bar" style="left:63.2px;top:88.64px;height:4px"></span>
+            <span class="chart__bar" style="left:117.6px;top:79.68px;height:12.32px"></span>
+            <span class="chart__bar" style="left:172px;top:62.88px;height:29.12px"></span>
+            <span class="chart__bar" style="left:226.4px;top:87.52px;height:4.48px"></span>
+            <span class="chart__bar" style="left:280.8px;top:89.76px;height:4px"></span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:55.6px">주의 2</span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:33.2px">위험 4</span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">움직임</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">0.2</span><span class="chart__unit text-body-small-regular">G</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">1</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">0.5</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:176.8px"></span>
+            <span class="chart__bar" style="left:63.2px;top:154.4px;height:32.48px"></span>
+            <span class="chart__bar" style="left:117.6px;top:148.8px;height:37.52px"></span>
+            <span class="chart__bar" style="left:172px;top:160px;height:27.44px"></span>
+            <span class="chart__bar" style="left:226.4px;top:143.2px;height:43.68px"></span>
+            <span class="chart__bar" style="left:280.8px;top:154.4px;height:32.48px"></span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:162.8px">주의 0.2</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:67.2px">월</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:121.6px">화</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">수</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:230.4px">목</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:284.8px">금</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>충격·움직임 평일 (월~금) 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">요일</th><th scope="col">충격 최저~최고 (G)</th><th scope="col">움직임 최저~최고 (G)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">월</th><td>0.0~0.3</td><td>0.0~0.6</td></tr>
+              <tr><th scope="row">화</th><td>0.0~1.1</td><td>0.0~0.7</td></tr>
+              <tr><th scope="row">수</th><td>0.0~2.6</td><td>0.0~0.5</td></tr>
+              <tr><th scope="row">목</th><td>0.0~0.4</td><td>0.0~0.8</td></tr>
+              <tr><th scope="row">금</th><td>0.0~0.2</td><td>0.0~0.6</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-contact-live" data-sensor="contact" data-range="live" hidden>
+          <figcaption class="sr-only">접촉·근접 그래프, 최근 10분</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="접촉·근접, 최근 10분. 접촉 없음에서 있음, 전방 물체 거리 61에서 35 센티미터. 기준선 주의 30">
+            <span class="chart__name text-body-small-semibold" style="top:13px">접촉</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">있음</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">있음</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">없음</span>
+            <img class="chart__series" src="assets/charts/series-contact-live.svg" style="top:35px;height:58px" alt="">
+            <span class="chart__latest" style="top:30px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">전방 물체 거리</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">35</span><span class="chart__unit text-body-small-regular">cm</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">100</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">50</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:171.2px"></span>
+            <img class="chart__series" src="assets/charts/series-distance-live.svg" style="top:152.5px;height:16.9px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:157.2px">주의 30</span>
+            <span class="chart__latest" style="top:162.4px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">15:20</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:94.4px">15:22</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:148.8px">15:24</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:203.2px">15:26</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:257.6px">15:28</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+            <span class="chart__crosshair"></span>
+            <span class="chart__hover" style="top:29px"></span>
+            <span class="chart__hover" style="top:156.68px"></span>
+            <span class="chart__tooltip" style="left:114.63px;top:71px">
+              <span class="text-body-medium-semibold">15:27</span>
+              <span class="chart__tooltip-line text-body-small-regular">접촉  있음</span>
+              <span class="chart__tooltip-line text-body-small-regular">전방 물체 거리  43 cm</span>
+            </span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>접촉·근접 최근 10분 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">접촉</th><th scope="col">전방 물체 거리 (cm)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">15:20</th><td>없음</td><td>61</td></tr>
+              <tr><th scope="row">15:22</th><td>없음</td><td>57</td></tr>
+              <tr><th scope="row">15:24</th><td>있음</td><td>51</td></tr>
+              <tr><th scope="row">15:26</th><td>있음</td><td>47</td></tr>
+              <tr><th scope="row">15:28</th><td>있음</td><td>41</td></tr>
+              <tr><th scope="row">15:30</th><td>있음</td><td>35</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-contact-1h" data-sensor="contact" data-range="1h" hidden>
+          <figcaption class="sr-only">접촉·근접 그래프, 최근 1시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="접촉·근접, 최근 1시간. 접촉 없음에서 있음, 전방 물체 거리 57에서 35 센티미터. 기준선 주의 30">
+            <span class="chart__name text-body-small-semibold" style="top:13px">접촉</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">있음</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">있음</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">없음</span>
+            <img class="chart__series" src="assets/charts/series-contact-1h.svg" style="top:35px;height:58px" alt="">
+            <span class="chart__latest" style="top:30px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">전방 물체 거리</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">35</span><span class="chart__unit text-body-small-regular">cm</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">100</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">50</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:171.2px"></span>
+            <img class="chart__series" src="assets/charts/series-distance-1h.svg" style="top:138.5px;height:36.1px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:157.2px">주의 30</span>
+            <span class="chart__latest" style="top:162.4px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">14:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">15:00</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>접촉·근접 최근 1시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">접촉</th><th scope="col">전방 물체 거리 (cm)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">14:30</th><td>없음</td><td>57</td></tr>
+              <tr><th scope="row">15:00</th><td>없음</td><td>26</td></tr>
+              <tr><th scope="row">15:30</th><td>있음</td><td>35</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-contact-6h" data-sensor="contact" data-range="6h" hidden>
+          <figcaption class="sr-only">접촉·근접 그래프, 최근 6시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="접촉·근접, 최근 6시간. 접촉 없음에서 있음, 전방 물체 거리 66에서 35 센티미터. 기준선 주의 30">
+            <span class="chart__name text-body-small-semibold" style="top:13px">접촉</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">있음</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">있음</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">없음</span>
+            <img class="chart__series" src="assets/charts/series-contact-6h.svg" style="top:35px;height:58px" alt="">
+            <span class="chart__latest" style="top:30px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">전방 물체 거리</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">35</span><span class="chart__unit text-body-small-regular">cm</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">100</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">50</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:171.2px"></span>
+            <img class="chart__series" src="assets/charts/series-distance-6h.svg" style="top:134.7px;height:37.6px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:157.2px">주의 30</span>
+            <span class="chart__latest" style="top:162.4px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">09:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:130.67px">11:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:221.33px">13:30</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>접촉·근접 최근 6시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">접촉</th><th scope="col">전방 물체 거리 (cm)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">09:30</th><td>없음</td><td>66</td></tr>
+              <tr><th scope="row">11:30</th><td>없음</td><td>33</td></tr>
+              <tr><th scope="row">13:30</th><td>있음</td><td>88</td></tr>
+              <tr><th scope="row">15:30</th><td>있음</td><td>35</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-contact-24h" data-sensor="contact" data-range="24h" hidden>
+          <figcaption class="sr-only">접촉·근접 그래프, 최근 24시간</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="접촉·근접, 최근 24시간. 접촉 없음에서 있음, 전방 물체 거리 67에서 35 센티미터. 기준선 주의 30">
+            <span class="chart__name text-body-small-semibold" style="top:13px">접촉</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">있음</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">있음</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">없음</span>
+            <img class="chart__series" src="assets/charts/series-contact-24h.svg" style="top:35px;height:58px" alt="">
+            <span class="chart__latest" style="top:30px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">전방 물체 거리</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">35</span><span class="chart__unit text-body-small-regular">cm</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">100</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">50</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:171.2px"></span>
+            <img class="chart__series" src="assets/charts/series-distance-24h.svg" style="top:137px;height:35.2px" alt="">
+            <span class="chart__threshold-label text-body-small-regular" style="top:157.2px">주의 30</span>
+            <span class="chart__latest" style="top:162.4px"></span>
+            <span class="chart__axis chart__axis--start text-body-small-regular">어제 15:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:108px">21:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">03:30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:244px">09:30</span>
+            <span class="chart__axis chart__axis--end text-body-small-regular">15:30</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>접촉·근접 최근 24시간 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">접촉</th><th scope="col">전방 물체 거리 (cm)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">어제 15:30</th><td>없음</td><td>67</td></tr>
+              <tr><th scope="row">21:30</th><td>있음</td><td>30</td></tr>
+              <tr><th scope="row">03:30</th><td>없음</td><td>61</td></tr>
+              <tr><th scope="row">09:30</th><td>있음</td><td>86</td></tr>
+              <tr><th scope="row">15:30</th><td>있음</td><td>35</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <figure class="chart" id="chart-contact-weekday" data-sensor="contact" data-range="weekday" hidden>
+          <figcaption class="sr-only">접촉·근접 그래프, 평일 (월~금)</figcaption>
+          <div class="chart__plot" data-fit="324" role="img" aria-label="접촉·근접, 평일 (월~금). 접촉 횟수 (하루) 월요일 3, 금요일 4 회, 전방 물체 거리 월요일 22~95, 금요일 30~99 센티미터. 기준선 주의 30">
+            <span class="chart__name text-body-small-semibold" style="top:13px">접촉 횟수 (하루)</span>
+            <span class="chart__current" style="top:11px"><span class="text-body-medium-semibold">5</span><span class="chart__unit text-body-small-regular">회</span></span>
+            <span class="chart__grid" style="top:36px"></span><span class="chart__tick text-body-small-regular" style="top:29px">10</span>
+            <span class="chart__grid" style="top:64px"></span><span class="chart__tick text-body-small-regular" style="top:57px">5</span>
+            <span class="chart__grid" style="top:92px"></span><span class="chart__tick text-body-small-regular" style="top:85px">0</span>
+            <span class="chart__bar" style="left:63.2px;top:75.2px;height:16.8px"></span>
+            <span class="chart__bar" style="left:117.6px;top:64px;height:28px"></span>
+            <span class="chart__bar" style="left:172px;top:80.8px;height:11.2px"></span>
+            <span class="chart__bar" style="left:226.4px;top:58.4px;height:33.6px"></span>
+            <span class="chart__bar" style="left:280.8px;top:69.6px;height:22.4px"></span>
+            <span class="chart__name text-body-small-semibold" style="top:109px">전방 물체 거리</span>
+            <span class="chart__current" style="top:107px"><span class="text-body-medium-semibold">35</span><span class="chart__unit text-body-small-regular">cm</span></span>
+            <span class="chart__grid" style="top:132px"></span><span class="chart__tick text-body-small-regular" style="top:125px">100</span>
+            <span class="chart__grid" style="top:160px"></span><span class="chart__tick text-body-small-regular" style="top:153px">50</span>
+            <span class="chart__grid" style="top:188px"></span><span class="chart__tick text-body-small-regular" style="top:181px">0</span>
+            <span class="chart__threshold chart__threshold--warning" style="top:171.2px"></span>
+            <span class="chart__bar" style="left:63.2px;top:134.8px;height:40.88px"></span>
+            <span class="chart__bar" style="left:117.6px;top:133.12px;height:39.2px"></span>
+            <span class="chart__bar" style="left:172px;top:137.6px;height:40.32px"></span>
+            <span class="chart__bar" style="left:226.4px;top:134.24px;height:39.76px"></span>
+            <span class="chart__bar" style="left:280.8px;top:132.56px;height:38.64px"></span>
+            <span class="chart__threshold-label text-body-small-regular" style="top:157.2px">주의 30</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:67.2px">월</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:121.6px">화</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:176px">수</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:230.4px">목</span>
+            <span class="chart__axis chart__axis--center text-body-small-regular" style="left:284.8px">금</span>
+          </div>
+          <table class="sr-only chart__table">
+            <caption>접촉·근접 평일 (월~금) 값 (예시 데이터)</caption>
+            <thead><tr><th scope="col">요일</th><th scope="col">하루 접촉 횟수 (회)</th><th scope="col">전방 물체 거리 최저~최고 (cm)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">월</th><td>3</td><td>22~95</td></tr>
+              <tr><th scope="row">화</th><td>5</td><td>28~98</td></tr>
+              <tr><th scope="row">수</th><td>2</td><td>18~90</td></tr>
+              <tr><th scope="row">목</th><td>6</td><td>25~96</td></tr>
+              <tr><th scope="row">금</th><td>4</td><td>30~99</td></tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <div class="btn-row">
+          <!-- 02 설계 B6: 보이는 그래프의 표 값을 CSV로 -->
+          <button class="btn btn--large btn--brand text-body-medium-semibold" type="button" id="csv-download">CSV 다운로드</button>
+          <!-- 02 설계 B7: 시안 값 고정이라 동작 없음 -->
+          <button class="btn btn--large btn--inverse text-body-medium-semibold" type="button">새로고침</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation Active=Sensor -->
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <ul class="tabbar__list">
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="home.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-home.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">홈</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="sensor.html" aria-current="page">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-sensor-active.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">센서</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="body-map.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-bodymap.svg" width="13.5322" height="21" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">신체 지도</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="history.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-history.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">기록</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="settings.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-settings.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">설정</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/sensor.js"></script>
+</body>
+</html>

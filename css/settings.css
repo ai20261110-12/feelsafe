@@ -1,0 +1,145 @@
+/*
+ * 5-1 ~ 5-4 설정 (02 설계 5차)
+ * settings.html(5-1 · 5-4 시트), settings-threshold.html(5-2), settings-sensors.html(5-3)이 함께 쓴다.
+ */
+:root {
+  scroll-padding-top: 48px;
+}
+
+.set {
+  background: var(--surface-neutral-secondary);
+}
+
+.set__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  padding: var(--spacing-inset-2xl) var(--spacing-margin-screen) calc(var(--size-tabbar-height) + var(--spacing-gap-4xl));
+}
+
+/* 5-1 위험 관련 묶음 · 일반 묶음 (02 설계 5차 H9) */
+.set__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  width: 100%;
+}
+
+/* "일반 설정" 묶음 제목: 컴포넌트가 아닌 글자 (Title/Small/SemiBold) */
+.set__group-title {
+  width: var(--size-card-width);
+  max-width: 100%;
+  margin: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+/* 설정 화면의 Section Title은 계약 값 324 (02 설계 3차 C8과 같다) */
+.set .section-title {
+  width: 324px;
+  max-width: 100%;
+}
+
+/* ---------- 카드 (기록 화면 카드와 같은 값) ---------- */
+.set-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+  width: var(--size-card-width);
+  max-width: 100%;
+  padding: var(--spacing-inset-2xl) var(--spacing-inset-m);
+  border-radius: var(--radius-container-large);
+  background: var(--surface-neutral-primary);
+  box-shadow: var(--elevation-card-default);
+}
+
+/* 시안은 줄 사이에 카드 간격(Gap/L)이 들어 있다. 계약(간격 없음)과 다르지만 시안 위치를 따른다 (03 구현 5차) */
+.set-card .settings-list,
+.set-card .sensor-status-list,
+.set-card .kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-l);
+}
+
+/* 카드 밖 Notice Box (띠 · 5-2 잠금 안내)는 354 (Notice Box 계약 1장) */
+.notice-box--wide {
+  width: var(--size-card-width);
+  max-width: 100%; /* 02 설계 7차 P5 */
+}
+
+/* 동작 결과 안내 (02 설계 5차 H3·H4·H5·H8·H10~H12) */
+.set-status {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+.set-status:empty {
+  display: none;
+}
+
+/* ---------- 5-2 ---------- */
+/* ℃를 "섭씨 도"로 읽게 감싼 abbr: 브라우저 기본 점선 밑줄을 없앤다 (02 설계 5차 J8) */
+.set abbr[title] {
+  text-decoration: none;
+}
+
+.set-steps {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--foreground-neutral-primary);
+}
+
+.set__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+}
+
+/* ---------- 5-3 배터리 막대 (계약 없음, 02 설계 5차 H13) ---------- */
+.battery {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-m);
+  width: 324px;
+  max-width: 100%;
+  color: var(--foreground-neutral-primary);
+}
+
+.battery__label {
+  color: var(--foreground-neutral-secondary);
+}
+
+.battery__track {
+  flex: 1 1 0;
+  height: 8px; /* 4-4 비율 막대와 같은 원시값 */
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-neutral-secondary);
+  overflow: hidden;
+}
+
+.battery__bar {
+  display: block;
+  width: var(--level);
+  height: 100%;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-inverse-primary);
+}
+
+.set-card .btn-row {
+  width: 324px;
+  max-width: 100%;
+}
+
+.set-card .btn-row .btn {
+  flex: 1 1 0;
+  min-width: 0; /* 02 설계 9차 R1: 360에서 카드 밖으로 24 넘쳐 158보다 줄어들게 함 (2-1과 같다) */
+}

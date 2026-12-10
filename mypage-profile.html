@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>나의 안전 프로필 - FeelSafe</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/body-figure.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/mypage.css">
+</head>
+<body>
+  <div class="app set">
+    <!-- Header Theme=Light -->
+    <header class="app-header app-header--light">
+      <a href="home.html" aria-label="FeelSafe 홈">
+        <img src="assets/icons/logo-navy.svg" width="59.2156" height="12.0156" alt="">
+      </a>
+      <div class="app-header__actions">
+        <button class="icon-btn" type="button" aria-label="알림, 새 알림 있음" data-bell>
+          <img src="assets/icons/bell-navy.svg" width="16" height="16" alt="">
+          <span class="icon-btn__dot" aria-hidden="true"></span>
+        </button>
+        <a class="icon-btn" href="mypage.html" aria-label="프로필">
+          <img src="assets/icons/account-navy.svg" width="16" height="16" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="set__main">
+      <!-- Page Title: Show Back 켬 -->
+      <div class="page-title">
+        <div class="page-title__row">
+          <button class="page-title__back" type="button" aria-label="뒤로 가기" data-back="mypage.html">
+            <img src="assets/icons/arrow-back.svg" width="16" height="16" alt="">
+          </button>
+          <h1 class="text-title-medium-semibold">나의 안전 프로필</h1>
+        </div>
+        <p class="page-title__caption text-body-small-regular">감각 특성과 주의 부위를 등록합니다</p>
+      </div>
+      <section class="set-card" aria-labelledby="personal-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="personal-title">개인 정보</h2>
+          </div>
+        </div>
+        <ul class="settings-list">
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-name v-name" data-pending>
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-name">이름</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-name">김안전</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-born v-born" data-pending>
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-born">태어난 해</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-born">1958년</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+          <li>
+            <button class="settings-row" type="button" aria-labelledby="t-phone v-phone" data-pending>
+            <span class="settings-row__body">
+              <span class="text-body-medium-semibold" id="t-phone">연락처</span>
+            </span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-phone">010-****-1234</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            </button>
+          </li>
+        </ul>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </section>
+
+      <section class="set-card" aria-labelledby="sense-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="sense-title">감각 특성</h2>
+            <p class="section-title__caption text-body-small-regular"><span id="sense-caption">감각이 둔해진 종류를 모두 고르세요</span></p>
+          </div>
+          <span class="section-title__trailing"><span class="tag tag--neutral text-body-small-medium">사용자 입력</span></span>
+        </div>
+        <fieldset class="check-group" aria-describedby="sense-caption">
+          <legend class="sr-only">감각 특성</legend>
+          <label class="check-item">
+            <input class="check-item__input" type="checkbox" name="sense" value="temperature" checked>
+            <span class="check-item__mark" aria-hidden="true"><img src="assets/icons/check-circle.svg" width="15.3333" height="15.3333" alt=""></span>
+            <span class="check-item__label text-body-medium-regular">온도 감각 저하</span>
+          </label>
+          <label class="check-item">
+            <input class="check-item__input" type="checkbox" name="sense" value="pain" checked>
+            <span class="check-item__mark" aria-hidden="true"><img src="assets/icons/check-circle.svg" width="15.3333" height="15.3333" alt=""></span>
+            <span class="check-item__label text-body-medium-regular">통증 감각 저하</span>
+          </label>
+          <label class="check-item">
+            <input class="check-item__input" type="checkbox" name="sense" value="touch">
+            <span class="check-item__mark" aria-hidden="true"><img src="assets/icons/check-circle.svg" width="15.3333" height="15.3333" alt=""></span>
+            <span class="check-item__label text-body-medium-regular">촉각 감각 저하</span>
+          </label>
+        </fieldset>
+      </section>
+
+      <section class="set-card" aria-labelledby="parts-title">
+        <div class="section-title">
+          <div class="section-title__texts">
+            <h2 class="section-title__title text-title-small-semibold" id="parts-title">감각 저하 부위</h2>
+            <p class="section-title__caption text-body-small-regular"><span id="parts-caption">고른 부위는 신체 지도에서 주의 부위로 표시됩니다</span></p>
+          </div>
+          <span class="section-title__trailing"><span class="tag tag--neutral text-body-small-medium">사용자 입력</span></span>
+        </div>
+        <div class="chip-group my__row" role="radiogroup" aria-label="보기" data-group="view">
+          <button class="chip text-body-medium-regular" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="front">전면</button>
+          <button class="chip text-body-medium-regular" type="button" role="radio" aria-checked="true" tabindex="0" data-value="back">후면</button>
+        </div>
+        <!-- 02 설계 6차 L6: 3-0과 같은 좌표, 누르면 주의 부위로 고르거나 뺀다 -->
+        <div class="figure--select" id="figure-back">
+          <div class="figure__body figure__body--select" role="group" aria-label="후면 신체 부위. 누르면 주의 부위로 고르거나 뺍니다" aria-describedby="parts-caption">
+            <button class="part part--head" type="button" aria-pressed="false" aria-label="머리"></button>
+            <button class="part part--neck" type="button" aria-pressed="false" aria-label="목"></button>
+            <button class="part part--back" type="button" aria-pressed="false" aria-label="등"></button>
+            <button class="part part--waist" type="button" aria-pressed="false" aria-label="허리"></button>
+            <button class="part part--hip" type="button" aria-pressed="false" aria-label="엉덩이"></button>
+            <button class="part part--sacrum" type="button" aria-pressed="true" aria-label="엉치뼈"></button>
+            <button class="part part--r-arm" type="button" aria-pressed="false" aria-label="오른팔"></button>
+            <button class="part part--r-hand" type="button" aria-pressed="true" aria-label="오른손"></button>
+            <button class="part part--l-arm" type="button" aria-pressed="false" aria-label="왼팔"></button>
+            <button class="part part--l-hand" type="button" aria-pressed="true" aria-label="왼손"></button>
+            <button class="part part--r-thigh" type="button" aria-pressed="false" aria-label="오른허벅지"></button>
+            <button class="part part--r-knee" type="button" aria-pressed="false" aria-label="오른무릎"></button>
+            <button class="part part--r-calf" type="button" aria-pressed="false" aria-label="오른종아리"></button>
+            <button class="part part--r-ankle" type="button" aria-pressed="false" aria-label="오른발목"></button>
+            <button class="part part--r-sole" type="button" aria-pressed="true" aria-label="오른발바닥"></button>
+            <button class="part part--l-thigh" type="button" aria-pressed="false" aria-label="왼허벅지"></button>
+            <button class="part part--l-knee" type="button" aria-pressed="false" aria-label="왼무릎"></button>
+            <button class="part part--l-calf" type="button" aria-pressed="false" aria-label="왼종아리"></button>
+            <button class="part part--l-ankle" type="button" aria-pressed="false" aria-label="왼발목"></button>
+            <button class="part part--l-sole" type="button" aria-pressed="true" aria-label="왼발바닥"></button>
+            <span class="figure__side figure__side--left text-caption-small-regular" aria-hidden="true">왼쪽</span>
+            <span class="figure__side figure__side--right text-caption-small-regular" aria-hidden="true">오른쪽</span>
+          </div>
+        </div>
+        <!-- 02 설계 6차 L7 (3차 C1과 같다) -->
+        <p class="figure__empty text-body-small-regular" id="figure-front" hidden>전면 그림은 아직 준비 중입니다.</p>
+        <ul class="my__legend" aria-hidden="true">
+          <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--picked"></span>주의 부위로 고름</li>
+          <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--unpicked"></span>고르지 않음</li>
+        </ul>
+      </section>
+      <div class="set__actions">
+        <button class="btn btn--large btn--brand text-body-medium-semibold" type="button" data-save>저장</button>
+        <p class="set-status text-body-small-regular" role="status"></p>
+      </div>
+    </main>
+
+    <!-- Navigation Active=Settings -->
+    <nav class="tabbar" aria-label="주요 메뉴">
+      <ul class="tabbar__list">
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="home.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-home.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">홈</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="sensor.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-sensor.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">센서</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="body-map.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-bodymap.svg" width="13.5322" height="21" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">신체 지도</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="history.html">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-history.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">기록</span>
+            </span>
+          </a>
+        </li>
+        <li class="tabbar__item">
+          <a class="tabbar__link" href="settings.html" aria-current="page">
+            <span class="tabbar__inner">
+              <span class="tabbar__icon"><img src="assets/icons/tab-settings-active.svg" width="24" height="24" alt=""></span>
+              <span class="tabbar__label text-body-medium-medium">설정</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/mypage.js"></script>
+  <script src="js/mypage-profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,1616 @@
+/*
+ * 계약 컴포넌트 (로그인·홈에 쓰는 것만)
+ * 각 블록 위에 계약 파일 이름을 적는다. 값은 계약 1장 "코드에서 쓰는 이름"을 따른다.
+ */
+
+/* ======================================================================
+ * Button — Button 컴포넌트 계약
+ * 조합: Brand/Large · Inverse/Large · Neutral/Small
+ * ==================================================================== */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control-default);
+  color: var(--foreground-inverse-primary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn--large {
+  /* 4-4: 글자 확대 시 늘어날 수 있게 min-* 사용 */
+  min-width: var(--size-button-width);
+  min-height: var(--size-button-height);
+  padding: var(--spacing-inset-m) var(--spacing-inset-3xl);
+}
+
+.btn--brand {
+  background: var(--surface-brand-primary);
+}
+
+.btn--inverse {
+  background: var(--surface-inverse-primary);
+}
+
+/* Pressed: 바탕 위에 Surface/Overlay/Pressed 판을 겹침 */
+.btn:active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface-overlay-pressed);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-secondary);
+  cursor: default;
+}
+
+.btn-row {
+  display: flex;
+  gap: var(--spacing-gap-s);
+}
+
+/* ======================================================================
+ * Input — Input 컴포넌트 계약
+ * 너비 324는 크기 토큰이 없는 원시값 (계약 6장 1번)
+ * 테두리 두께가 높이(42)에 포함되지 않도록 inset 그림자로 그린다 (계약 2장)
+ * ==================================================================== */
+.field {
+  max-width: 100%; /* 02 설계 7차 P5: 324는 최대 너비 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  width: 324px;
+}
+
+.field__label {
+  color: var(--foreground-neutral-primary);
+}
+
+.field__box {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-inset-m) var(--spacing-inset-l);
+  border: 0;
+  border-radius: var(--radius-control-default);
+  background: var(--surface-neutral-primary);
+  box-shadow: inset 0 0 0 1px var(--border-control-default); /* 7차 P2 */
+  color: var(--foreground-neutral-primary); /* Content=Filled */
+}
+
+.field__box::placeholder {
+  color: var(--foreground-neutral-secondary); /* Content=Placeholder */
+  opacity: 1;
+}
+
+/* State=Focus: 남색 2px. 입력칸은 포커스 링 대신 이 상태로 보여준다 */
+.field__box:focus-visible,
+.field__box:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--border-neutral-strong);
+}
+
+/* State=Error: 테두리는 Foreground/Danger/Primary (DESIGN.md가 정한 예외) */
+.field__box[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--foreground-danger-primary);
+}
+
+/* 오류 + 포커스: 계약 6장 2번 미결정. 오류 테두리를 지키고 바깥에 포커스 링을 더한다 (03 구현 기록) */
+.field__box[aria-invalid="true"]:focus {
+  box-shadow: inset 0 0 0 2px var(--foreground-danger-primary);
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.field__error {
+  color: var(--foreground-danger-strong); /* 7차 P1: 10px 글자 3.41 → 6.10 */
+}
+
+.field__error[hidden] {
+  display: none;
+}
+
+/* ======================================================================
+ * Header — Header 컴포넌트 계약
+ * 상태 표시줄(38)은 그리지 않고 앱 머리줄(48)만 구현 (계약 1장)
+ * ==================================================================== */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px; /* 높이 토큰 없음 (계약 6장 5번), 4-6: min-height */
+  padding: var(--spacing-inset-l) var(--spacing-inset-2xl);
+  padding-top: calc(var(--spacing-inset-l) + env(safe-area-inset-top, 0px)); /* 02 설계 A10 */
+}
+
+.app-header__actions {
+  display: flex;
+  align-items: center;
+}
+
+/* 로고 링크: 보이는 크기(59×12)는 그대로, 누르는 영역만 세로 44 (02 설계 7차 P11) */
+.app-header > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -14px 0;
+  border-radius: var(--radius-control-default);
+}
+
+/* Header 알림 "준비 중" 안내 (02 설계 7차 P8, js/common.js).
+ * 글이 있을 때만 머리줄 아래에 띄운다. 색은 Popup과 같은 반투명 남색 */
+.app-notice {
+  position: fixed;
+  z-index: 11;
+  top: calc(52px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  margin: 0;
+  padding: var(--spacing-inset-s) var(--spacing-inset-l);
+  border-radius: var(--radius-control-default);
+  background: var(--surface-overlay-popup-strong);
+  color: var(--foreground-inverse-primary);
+  font-size: var(--typography-size-body-small);
+  line-height: var(--typography-lineheight-body-small);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.app-notice:empty {
+  display: none;
+}
+
+/* 아이콘 16을 그대로 두고, 누를 수 있는 영역을 넓힌다 (계약 4-4).
+ * 가로는 최소 기준 24, 세로는 44. 머리줄 높이(48)는 음수 여백으로 유지 */
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 44px;
+  margin: -14px 0;
+  border-radius: var(--radius-control-default);
+}
+
+.icon-btn__dot {
+  position: absolute;
+  top: 14px;
+  left: 14px; /* 시안: 알림 아이콘 왼쪽에서 10 (버튼 안쪽 여백 4 + 10) */
+  width: 4px;
+  height: 4px;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-danger-strong);
+}
+
+/* ======================================================================
+ * Navigation — Navigation 컴포넌트 계약
+ * 탭바 너비를 5등분해 각 탭의 누를 수 있는 영역을 넓힌다 (계약 4장)
+ * ==================================================================== */
+/* 붙어 있는 탭바(64)에 초점 요소가 가리지 않게 아래 스크롤 여유를 둔다.
+ * 초점 링(2px + 간격)까지 보이도록 Gap/S(8)를 더한다 (WCAG 2.4.11, 04 검증 F2) */
+:root:has(.tabbar) {
+  scroll-padding-bottom: calc(var(--size-tabbar-height) + var(--spacing-gap-s));
+}
+
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 10;
+  width: var(--size-tabbar-width);
+  max-width: 100%;
+  height: var(--size-tabbar-height);
+  transform: translateX(-50%);
+  background: var(--surface-neutral-primary);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.tabbar__list {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0 var(--spacing-inset-m);
+  list-style: none;
+}
+
+.tabbar__item {
+  flex: 1 1 0;
+}
+
+.tabbar__link {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  padding-top: var(--spacing-inset-m);
+  border-radius: var(--radius-container-small);
+}
+
+.tabbar__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--foreground-neutral-primary);
+}
+
+.tabbar__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.tabbar__label {
+  position: relative;
+  white-space: nowrap;
+}
+
+/* 선택 표시: 56×40, Surface/Inverse/Primary, Radius/Container/Small */
+.tabbar__link[aria-current="page"] .tabbar__inner {
+  color: var(--foreground-inverse-primary);
+}
+
+.tabbar__link[aria-current="page"] .tabbar__inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--size-tabindicator-width);
+  height: var(--size-tabindicator-height);
+  transform: translateX(-50%);
+  border-radius: var(--radius-container-small);
+  background: var(--surface-inverse-primary);
+}
+
+/* ======================================================================
+ * Connection Status — Connection Status 컴포넌트 계약
+ * 진한 배경(히어로) 위에서만 쓴다
+ * ==================================================================== */
+.connection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+  color: var(--foreground-inverse-primary);
+}
+
+.connection__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-safe-primary); /* Style=OnHero (연결됨) */
+}
+
+.connection--off .connection__dot {
+  background: var(--surface-danger-primary); /* Style=Style2 (연결 안됨) */
+}
+
+/* ======================================================================
+ * Meta Text — "A • B" 보조 문구
+ * ==================================================================== */
+.meta {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* ======================================================================
+ * Card — Card 컴포넌트 계약 (단계 카드, 카드 전체가 링크)
+ * ==================================================================== */
+.step-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-4xl);
+  width: var(--size-card-width);
+  max-width: 100%;
+  min-height: var(--size-card-height);
+  padding: var(--spacing-inset-m) var(--spacing-inset-2xl);
+  border-radius: var(--radius-container-large);
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+
+.step-card__leading {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+}
+
+/* 배지 원 48: 크기 토큰 없음 (계약 6장 2번) */
+.step-card__badge {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  min-height: 48px;
+  border-radius: var(--radius-pill-full);
+  /* 배지 글자 색: Figma 인스턴스 기준 Foreground/Inverse/Primary (계약 1장 표는 Neutral로 적혀 있음 → 03 구현 기록) */
+  color: var(--foreground-inverse-primary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.step-card--danger .step-card__badge { background: var(--surface-danger-primary); }
+.step-card--warning .step-card__badge { background: var(--surface-warning-primary); }
+.step-card--safe .step-card__badge { background: var(--surface-safe-primary); }
+
+.step-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  width: 182px; /* 제목 칸 너비: 원시값 (계약 1장) */
+}
+
+.step-card__chevron {
+  flex: none;
+}
+
+/* ======================================================================
+ * Status Card — Status Card 컴포넌트 계약 (정보용, 초점 없음)
+ * ==================================================================== */
+.status-card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--size-statuscard-width);
+  min-height: var(--size-statuscard-height);
+  padding: var(--spacing-inset-xl);
+  border-radius: var(--radius-container-large);
+  color: var(--foreground-neutral-primary);
+}
+
+.status-card--safe {
+  background: var(--surface-safe-primary);
+  box-shadow: var(--elevation-status-safe);
+}
+
+.status-card--warning {
+  background: var(--surface-warning-primary);
+  box-shadow: var(--elevation-status-warning);
+}
+
+.status-card--danger {
+  background: var(--surface-danger-primary);
+  box-shadow: var(--elevation-status-danger);
+}
+
+.status-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-card__unit-icon {
+  flex: none;
+}
+
+.status-card__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-card--text .status-card__body {
+  gap: var(--spacing-gap-s);
+}
+
+.status-card__value {
+  color: var(--foreground-inverse-primary);
+  white-space: nowrap;
+}
+
+/* ======================================================================
+ * 아래는 센서 화면(2-1·2-2)에서 추가한 컴포넌트 (03 구현 3차)
+ * ==================================================================== */
+
+/* ======================================================================
+ * Header Theme=Light — Header 컴포넌트 계약
+ * DESIGN.md "Header 고정": 흰 화면 위 화면은 위에 붙여 둔다
+ * ==================================================================== */
+.app-header--light {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface-neutral-primary);
+}
+
+/* ======================================================================
+ * Page Title — Page Title 컴포넌트 계약
+ * ==================================================================== */
+.page-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  width: var(--size-card-width);
+  max-width: 100%;
+  color: var(--foreground-neutral-primary);
+}
+
+.page-title__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-xs);
+}
+
+/* 아이콘 16을 두고 누르는 영역만 44×44로 넓힌다 (계약 4-5). 제목 줄 높이(27)는 음수 여백으로 유지 */
+.page-title__back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -8.5px -14px;
+  border-radius: var(--radius-control-default);
+}
+
+/* ======================================================================
+ * Section Title — Section Title 컴포넌트 계약
+ * 너비: 시안 인스턴스는 312(Size/SectionHeader/Width). 계약 표의 324와 다름 (계약 6장 1번)
+ * ==================================================================== */
+.section-title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-gap-s);
+  width: var(--size-sectionheader-width);
+  max-width: 100%;
+}
+
+.section-title__texts {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-width: 0;
+}
+
+.section-title__title {
+  color: var(--foreground-neutral-primary);
+}
+
+.section-title__caption {
+  color: var(--foreground-neutral-secondary);
+}
+
+.section-title__trailing {
+  flex: none;
+}
+
+/* ======================================================================
+ * Status Label — Status Label 컴포넌트 계약
+ * ==================================================================== */
+.status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-xs);
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+
+.status-label::before {
+  content: "";
+  flex: none;
+  width: 8px; /* 점 크기: 크기 토큰 없음 (계약 1장) */
+  height: 8px;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-safe-primary);
+}
+
+.status-label--warning::before { background: var(--surface-warning-primary); }
+.status-label--danger::before { background: var(--surface-danger-primary); }
+.status-label--none::before { background: var(--surface-neutral-tertiary); }
+
+/* ======================================================================
+ * Tag — Tag 컴포넌트 계약 (Kind=Done만 사용)
+ * ==================================================================== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-inset-xs) var(--spacing-inset-s);
+  white-space: nowrap;
+}
+
+.tag--done {
+  border-radius: var(--radius-pill-full);
+  box-shadow: inset 0 0 0 1px var(--border-neutral-primary);
+  color: var(--foreground-neutral-secondary);
+}
+
+/* ======================================================================
+ * Chip — Chip 컴포넌트 계약
+ * 라디오 그룹으로 만든다 (02 설계 D1)
+ * ==================================================================== */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-gap-s);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-chip-height);
+  /* 시안은 높이 24 고정이라 위·아래 Inset/XS(4)를 더하면 26이 된다. 높이를 지키고 글자를 가운데 둔다 (03 구현 기록) */
+  padding: 0 var(--spacing-inset-m);
+  border-radius: var(--radius-control-default);
+  background: var(--surface-neutral-primary);
+  box-shadow: inset 0 0 0 1px var(--border-control-default); /* 7차 P2 */
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+
+/* 기간 칩 너비 56: 시안에서 덮어쓴 원시값 (계약 6장 1번, 02 설계 D7) */
+.chip--fixed {
+  width: 56px; /* 02 설계 7차 P4: 시안 1223:1799는 56 고정 (56 × 5 + 8 × 4 = 312) */
+  padding: 0;
+}
+
+.chip[aria-checked="true"] {
+  background: var(--surface-inverse-primary);
+  box-shadow: none;
+  color: var(--foreground-inverse-primary);
+}
+
+/* 칩 높이(24)는 유지하고 누르는 영역만 세로 44로 넓힌다 */
+.chip::after {
+  content: "";
+  position: absolute;
+  inset: -10px 0;
+}
+
+/* ======================================================================
+ * Sensor Value Row — Sensor Value Row 컴포넌트 계약
+ * ==================================================================== */
+.sensor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--size-sensorrow-width);
+  min-height: var(--size-sensorrow-height);
+  /* 시안은 높이 44 고정이라 위·아래 Inset/S(8)와 값 줄 높이(31)를 더하면 47이 된다. 높이를 지키고 가운데 둔다 (03 구현 기록) */
+  padding: 0 var(--spacing-inset-l);
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-neutral-primary);
+  box-shadow: inset 0 0 0 1px var(--border-neutral-primary);
+}
+
+.sensor-row__leading {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+
+.sensor-row__value {
+  display: flex;
+  align-items: center;
+}
+
+/* 흰 바탕 위 상태 글자는 …/Strong (DESIGN.md, 02 설계 7차 P1) */
+.sensor-row--safe .sensor-row__value { color: var(--foreground-safe-strong); }
+.sensor-row--warning .sensor-row__value { color: var(--foreground-warning-strong); }
+.sensor-row--danger .sensor-row__value { color: var(--foreground-danger-strong); }
+
+/* 더하기 아이콘 8을 두고 누르는 영역을 44×44로 넓힌다 (계약 4장). 줄 높이(44)는 음수 여백으로 유지 */
+.sensor-row__more {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -18px -18px -18px 0;
+  border-radius: var(--radius-pill-full);
+}
+
+/* ======================================================================
+ * Popup · Popup Stat — Popup / Popup Stat 컴포넌트 계약
+ * ==================================================================== */
+.popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+  width: var(--size-card-width);
+  max-width: 100%;
+  padding: 20px var(--spacing-inset-l); /* 위·아래 20: 원시값 (계약 1장) */
+  border-radius: var(--radius-container-medium);
+  background: var(--surface-overlay-popup);
+  /* 흰 20% 그림자·흐림 4: 토큰 없는 원시값. Popup 전용 예외로 확정 (계약 변경 기록, 02 설계 9차 R4) */
+  box-shadow: 0 2px 4px rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.popup[hidden] {
+  display: none;
+}
+
+.popup__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px; /* 원시값 (계약 1장) */
+  color: var(--foreground-inverse-primary);
+  text-align: center;
+}
+
+.popup__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-warning-primary);
+}
+
+.popup__stats {
+  display: flex;
+  gap: var(--spacing-gap-s);
+  width: 100%;
+  margin: 0;
+}
+
+.popup-stat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-gap-l);
+  min-width: 0;
+  min-height: 108px; /* 크기 토큰 없음 (계약 6장 3번), 4-3: min-height */
+  margin: 0;
+  padding: 0 var(--spacing-inset-2xl);
+  border-radius: var(--radius-container-medium);
+  background: var(--surface-overlay-popup-strong);
+}
+
+.popup-stat dt {
+  color: var(--foreground-inverse-primary);
+}
+
+.popup-stat dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* 값 색: 계약은 청록 고정이지만 판정 색을 쓴다 (02 설계 B5·D3) */
+.popup-stat--safe dd { color: var(--foreground-safe-primary); }
+.popup-stat--warning dd { color: var(--foreground-warning-primary); }
+.popup-stat--danger dd { color: var(--foreground-danger-primary); }
+
+/* ======================================================================
+ * Sensor Chart — Sensor Chart 컴포넌트 계약
+ * 324×220 칸 안 좌표는 Figma 값을 각 요소의 style에 둔다 (원시값, 02 설계 B1)
+ * ==================================================================== */
+.chart {
+  margin: 0;
+}
+
+.chart[hidden] {
+  display: none;
+}
+
+.chart__plot {
+  position: relative;
+  width: 324px;
+  height: 220px;
+  overflow: hidden;
+  border-radius: var(--radius-container-small);
+  background: var(--surface-neutral-primary);
+  box-shadow: inset 0 0 0 1px var(--border-neutral-primary);
+}
+
+.chart__plot > * {
+  position: absolute;
+}
+
+.chart__name {
+  left: 12px;
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+
+.chart__current {
+  right: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-gap-xs);
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+
+.chart__unit {
+  color: var(--foreground-neutral-secondary);
+}
+
+.chart__grid,
+.chart__threshold {
+  left: 40px;
+  width: 272px;
+  height: 0;
+}
+
+.chart__grid {
+  border-top: 1px solid var(--border-neutral-primary);
+}
+
+/* 기준선: 점선 4·3, 글자가 붙은 선에만 상태 색 (계약 1장) */
+.chart__threshold {
+  height: 1px;
+  background-image: linear-gradient(to right, var(--threshold-color) 4px, transparent 4px);
+  background-size: 7px 1px;
+}
+
+.chart__threshold--danger { --threshold-color: var(--foreground-danger-primary); }
+.chart__threshold--warning { --threshold-color: var(--foreground-warning-primary); }
+
+.chart__tick {
+  right: calc(100% - 34px);
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+
+.chart__threshold-label {
+  left: 40px;
+  padding: 0 var(--spacing-inset-xs);
+  border-radius: var(--radius-control-default);
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+
+/* 선 SVG는 Figma 그대로(남색, 굵기 2). 선 굵기만큼 그림이 1씩 넓다 */
+.chart__series {
+  left: 39px;
+  width: 274px;
+  max-width: none;
+}
+
+.chart__bar {
+  width: 8px;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-inverse-primary);
+}
+
+.chart__latest,
+.chart__hover {
+  border: 2px solid var(--surface-neutral-primary);
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-inverse-primary);
+}
+
+.chart__latest {
+  left: 306px;
+  width: 12px;
+  height: 12px;
+}
+
+.chart__hover {
+  left: 226.63px;
+  width: 14px;
+  height: 14px;
+}
+
+.chart__crosshair {
+  left: 233.63px;
+  top: 36px;
+  height: 152px;
+  border-left: 1px solid var(--border-neutral-secondary);
+}
+
+.chart__axis {
+  top: 199px;
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+
+.chart__axis--start { left: 40px; }
+.chart__axis--end { right: 12px; }
+.chart__axis--center { transform: translateX(-50%); }
+
+.chart__tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  padding: var(--spacing-inset-s) var(--spacing-inset-m);
+  border-radius: var(--radius-control-default);
+  background: var(--surface-inverse-primary);
+  color: var(--foreground-inverse-primary);
+  white-space: nowrap;
+}
+
+.chart__tooltip-line {
+  white-space: pre;
+}
+
+/* ======================================================================
+ * Page Title 설명 줄 (Show Caption 켬)
+ * ==================================================================== */
+.page-title__caption {
+  margin: 0;
+  color: var(--foreground-neutral-secondary);
+}
+
+/* ======================================================================
+ * Legend Item — Legend Item 계약 (02 설계 3차)
+ * 견본 12×12, 선 견본은 원시값 (계약 1장)
+ * ==================================================================== */
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-xs);
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+
+.legend-item__swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-control-default);
+}
+
+.legend-item__swatch--safe { background: var(--surface-safe-primary); }
+.legend-item__swatch--warning { background: var(--surface-warning-primary); }
+.legend-item__swatch--danger { background: var(--surface-danger-primary); }
+.legend-item__swatch--neutral { background: var(--surface-neutral-tertiary); }
+
+.legend-item__swatch--outline-strong,
+.legend-item__swatch--outline-dashed {
+  border: 1px solid var(--border-neutral-strong);
+  background: var(--surface-neutral-primary);
+}
+
+.legend-item__swatch--outline-dashed { border-style: dashed; }
+
+/* ======================================================================
+ * Repeat Badge — Repeat Badge 계약 (18 원시값)
+ * ==================================================================== */
+.repeat-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-inverse-primary);
+  color: var(--foreground-inverse-primary);
+  white-space: nowrap;
+}
+
+/* ======================================================================
+ * History Item — History Item 계약 (Show Trailing 끔: 누를 수 없는 줄)
+ * ==================================================================== */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  width: 324px; /* 카드 안쪽 너비, 원시값 (계약 1장) */
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-m);
+  padding: var(--spacing-inset-m) 0;
+  border-bottom: 1px solid var(--border-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+
+.history-item__time {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+.history-item__date {
+  color: var(--foreground-neutral-secondary);
+}
+
+.history-item__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-width: 0;
+}
+
+/* ======================================================================
+ * Notice Box — Notice Box 계약 (Show Icon 끔)
+ * ==================================================================== */
+.notice-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  width: 324px; /* 카드 안 너비 (계약 1장) */
+  max-width: 100%;
+  padding: var(--spacing-inset-m) var(--spacing-inset-l);
+  border-radius: var(--radius-container-small);
+  background: var(--surface-inverse-primary);
+  color: var(--foreground-inverse-primary);
+}
+
+.notice-box__title,
+.notice-box p {
+  margin: 0;
+}
+
+/* ======================================================================
+ * Photo Slot — Photo Slot 계약 (96 원시값)
+ * ==================================================================== */
+.photo-slot {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-gap-xs);
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: var(--radius-control-default);
+}
+
+.photo-slot--filled {
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-secondary);
+}
+
+.photo-slot--filled img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 점선 4·3은 CSS dashed로 그릴 수 없어 SVG 테두리로 그린다 (계약 1장).
+ * 선 색은 Border/Control/Default(남색 60%)와 같은 값 (02 설계 7차 P2, SVG 안이라 변수를 쓸 수 없다) */
+.photo-slot--empty {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='.5' y='.5' width='95' height='95' rx='7.5' fill='none' stroke='%23173B57' stroke-opacity='.6' stroke-dasharray='4 3'/%3E%3C/svg%3E"),
+    var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+
+/* ======================================================================
+ * Memo Field — Memo Field 계약 (너비 324, 글자 칸 72 원시값)
+ * ==================================================================== */
+.memo-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  width: 324px;
+  max-width: 100%;
+  color: var(--foreground-neutral-primary);
+}
+
+.memo-field__box {
+  display: block;
+  width: 100%;
+  height: calc(72px + var(--spacing-inset-m) * 2); /* 96 고정, 넘치면 상자 안 스크롤 */
+  padding: var(--spacing-inset-m) var(--spacing-inset-l);
+  border: 0;
+  border-radius: var(--radius-control-default);
+  box-shadow: inset 0 0 0 1px var(--border-control-default); /* 7차 P2 */
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+  font-family: inherit; /* 크기·굵기는 text-body-medium-regular */
+  resize: none;
+  overflow-y: auto;
+}
+
+.memo-field__box::placeholder {
+  color: var(--foreground-neutral-secondary);
+  opacity: 1;
+}
+
+.memo-field__box:focus,
+.memo-field__box:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--border-neutral-strong);
+}
+
+/* ======================================================================
+ * Tag — 나머지 Kind (02 설계 4차). Done은 위에 있다
+ * ==================================================================== */
+.tag--need {
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-inverse-primary);
+  color: var(--foreground-inverse-primary);
+}
+
+.tag--sensor,
+.tag--estimate {
+  border-radius: var(--radius-control-default);
+  box-shadow: inset 0 0 0 1px var(--border-neutral-strong);
+  color: var(--foreground-neutral-primary);
+}
+
+/* 점선 테두리: box-shadow로는 점선을 그릴 수 없어 border를 쓰고 여백에서 1px을 뺀다 */
+.tag--estimate {
+  padding: calc(var(--spacing-inset-xs) - 1px) calc(var(--spacing-inset-s) - 1px);
+  border: 1px dashed var(--border-neutral-strong);
+  box-shadow: none;
+}
+
+.tag--neutral {
+  border-radius: var(--radius-control-default);
+  background: var(--surface-neutral-tertiary);
+  color: var(--foreground-neutral-primary);
+}
+
+/* Page Title 예시 데이터 표시 (Show Example 켬) */
+.page-title .tag {
+  align-self: flex-start;
+}
+
+/* ======================================================================
+ * Meta Text — "A • B" (점은 장식, 스크린리더용 쉼표를 따로 둔다)
+ * ==================================================================== */
+.meta-text {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  color: var(--foreground-neutral-primary);
+  white-space: nowrap;
+}
+
+.meta-text__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+}
+
+.meta-text__dot::before {
+  content: "";
+  width: 2px;
+  height: 2px;
+  border-radius: var(--radius-pill-full);
+  background: currentColor;
+}
+
+/* ======================================================================
+ * History Item — Show Trailing 켬: 줄 전체가 링크 (계약 4-1)
+ * ==================================================================== */
+.history-item--link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.history-item--link:focus-visible {
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+  border-radius: var(--radius-control-default);
+}
+
+.history-item__trailing {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+}
+
+/* ======================================================================
+ * Date Row — Date Row 계약
+ * ==================================================================== */
+.date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--size-card-width);
+  max-width: 100%;
+  padding: var(--spacing-inset-m) var(--spacing-inset-l);
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+
+.date-row__date {
+  margin: 0;
+}
+
+/* 화살표 16을 두고 누르는 영역만 44×44로 넓힌다 (계약 4-5) */
+.date-row__btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -14px;
+  border-radius: var(--radius-pill-full);
+}
+
+.date-row__btn--prev img {
+  transform: rotate(180deg);
+}
+
+.date-row__btn[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* ======================================================================
+ * Key Value Row — Key Value Row 계약 (Divider=On)
+ * ==================================================================== */
+.kv-list {
+  width: 324px; /* 원시값 (계약 1장) */
+  max-width: 100%;
+  margin: 0;
+}
+
+.kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-gap-s);
+  padding: var(--spacing-inset-s) 0;
+  border-bottom: 1px solid var(--border-neutral-primary);
+}
+
+.kv-row dt {
+  color: var(--foreground-neutral-secondary);
+}
+
+.kv-row dd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-gap-xs);
+  min-height: var(--typography-lineheight-body-medium); /* Status Label만 있는 줄도 높이 35를 지킨다 */
+  margin: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+.kv-row__unit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+}
+
+/* ======================================================================
+ * Check Item — Check Item 계약
+ * 테두리 두께가 바뀌어도 크기가 그대로이도록 inset 그림자로 그린다
+ * ==================================================================== */
+.check-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-gap-s);
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.check-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+  width: 158px; /* 원시값 (계약 1장) */
+  padding: var(--spacing-inset-m) var(--spacing-inset-l);
+  border-radius: var(--radius-control-default);
+  background: var(--surface-neutral-primary);
+  box-shadow: inset 0 0 0 1px var(--border-control-default); /* 7차 P2 */
+  color: var(--foreground-neutral-primary);
+  cursor: pointer;
+}
+
+.check-item__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.check-item__mark {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* 안 고름: 빈 동그라미 (Border/Neutral/Strong 1px) */
+.check-item__mark::before {
+  content: "";
+  position: absolute;
+  inset: 1.33px;
+  border: 1px solid var(--border-neutral-strong);
+  border-radius: var(--radius-pill-full);
+}
+
+.check-item__mark img {
+  position: absolute;
+  inset: 0.33px;
+  display: none;
+}
+
+.check-item:has(.check-item__input:checked) {
+  box-shadow: inset 0 0 0 2px var(--border-neutral-strong);
+}
+
+.check-item:has(.check-item__input:checked) .check-item__mark::before { display: none; }
+.check-item:has(.check-item__input:checked) .check-item__mark img { display: block; }
+.check-item:has(.check-item__input:checked) .check-item__label { font-weight: var(--typography-weight-semibold); }
+
+.check-item:has(.check-item__input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ======================================================================
+ * Legend Item — 선 견본 16×2 (Line · Line Dashed)
+ * ==================================================================== */
+.legend-item__swatch--line,
+.legend-item__swatch--line-dashed {
+  width: 16px;
+  height: 2px;
+  border-radius: 0;
+  background: var(--foreground-neutral-primary);
+}
+
+.legend-item__swatch--line-dashed {
+  background: repeating-linear-gradient(90deg, var(--foreground-neutral-primary) 0 4px, transparent 4px 6px);
+}
+
+/* ======================================================================
+ * Record Chart — Record Chart 계약
+ * 좌표는 시안 원시값 (계약 6장 2번). 선은 내려받은 SVG
+ * ==================================================================== */
+.record-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-l);
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.record-chart__name {
+  margin: 0;
+  color: var(--foreground-neutral-primary);
+}
+
+.record-chart__plot {
+  position: relative;
+  width: 324px;
+}
+
+.record-chart__plot > * {
+  position: absolute;
+  margin: 0;
+}
+
+.record-chart__grid {
+  left: 28px;
+  width: 292px;
+  height: 1px;
+  background: var(--border-neutral-primary);
+}
+
+.record-chart__baseline {
+  left: 0;
+  width: 324px;
+  height: 1px;
+  background: var(--border-neutral-primary);
+}
+
+.record-chart__tick,
+.record-chart__axis {
+  color: var(--foreground-neutral-secondary);
+  white-space: nowrap;
+}
+
+.record-chart__tick { left: 0; }
+
+
+.record-chart__bar {
+  width: 20px;
+  border-radius: var(--radius-control-default) var(--radius-control-default) 0 0;
+  background: var(--surface-inverse-primary);
+}
+
+.record-chart__bar-value {
+  color: var(--foreground-neutral-primary);
+}
+
+.record-chart__band {
+  background: var(--surface-neutral-secondary);
+}
+
+.record-chart__band-label {
+  color: var(--foreground-neutral-secondary);
+}
+
+.record-chart__legend {
+  display: flex;
+  gap: var(--spacing-gap-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ======================================================================
+ * 반복 위험 줄 (계약 없음. 3-0 신체 지도와 4-4 통계에서 함께 쓴다, 02 설계 3차 E10)
+ * ==================================================================== */
+.repeat-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-l); /* 시안: 줄 사이 16 (Repeat Row y 83 → 160) */
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repeat-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-m);
+  padding: var(--spacing-inset-m) 0;
+  border-bottom: 1px solid var(--border-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+
+.repeat-row__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-width: 0;
+}
+
+.repeat-row__body p {
+  margin: 0;
+}
+
+.repeat-row__meta {
+  color: var(--foreground-neutral-secondary);
+}
+
+/* ======================================================================
+ * Section Title — 아이콘 (설정 탭 5-x만 켬, 계약 2장)
+ * ==================================================================== */
+.section-title__icon {
+  flex: none;
+  width: 24px; /* 원시값 (계약 6장 2) */
+  height: 24px;
+}
+
+/* ======================================================================
+ * Settings Row — Settings Row 계약
+ * 줄 사이 간격 없이 아래 구분선으로 나눈다. 너비 324·앞 아이콘 20은 원시값 (계약 6장 1)
+ * Toggle 줄은 줄 전체가 스위치 버튼 하나다 (Toggle 계약 4-5)
+ * ==================================================================== */
+.settings-list {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-m);
+  width: 100%;
+  padding: var(--spacing-inset-m) 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-neutral-primary);
+  border-radius: 0;
+  background: none;
+  color: var(--foreground-neutral-primary);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.settings-row:focus-visible {
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+  border-radius: var(--radius-control-default);
+}
+
+.settings-row__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.settings-row__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  min-width: 0;
+}
+
+.settings-row__desc,
+.settings-row__value {
+  color: var(--foreground-neutral-secondary);
+}
+
+.settings-row__trailing {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-gap-s);
+}
+
+/* ======================================================================
+ * Toggle — Toggle 계약
+ * 40×24, 손잡이 20, 여백 2는 원시값 (계약 6장 1). 상태는 색과 손잡이 위치로 함께 보인다
+ * ==================================================================== */
+.toggle {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-neutral-tertiary);
+  /* 꺼짐 테두리 (02 설계 7차 P2: 1.29 → 3.62) */
+  box-shadow: inset 0 0 0 1px var(--border-control-default);
+}
+
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill-full);
+  background: var(--surface-neutral-primary);
+}
+
+[aria-checked="true"] > .toggle {
+  background: var(--surface-inverse-primary);
+}
+
+[aria-checked="true"] > .toggle::after {
+  left: 18px;
+}
+
+/* ======================================================================
+ * Sensor Status Row — Sensor Status Row 계약
+ * ==================================================================== */
+.sensor-status-list {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sensor-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-gap-m);
+  padding: var(--spacing-inset-m) 0;
+  border-bottom: 1px solid var(--border-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+
+.sensor-status-row__state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.sensor-status-row__reason {
+  color: var(--foreground-neutral-secondary);
+}
+
+/* ======================================================================
+ * Key Value Row — 상태 1~2개 (5-2) · Divider=Off (5-3)
+ * ==================================================================== */
+.kv-row__levels {
+  flex-direction: column;
+  align-items: flex-end !important; /* dd 기본 정렬(가운데)을 세로 목록으로 바꾼다 */
+}
+
+.kv-row--plain {
+  padding: 0;
+  border-bottom: 0;
+}
+
+/* ======================================================================
+ * Bottom Sheet — Bottom Sheet 계약 (Type=Confirm)
+ * <dialog>의 showModal(): 뒤 화면 막기(inert)와 Esc를 브라우저가 맡는다 (계약 4-1·4-2)
+ * ==================================================================== */
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 402px; /* 화면 너비 원시값 (계약 6장 1) */
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-inset-2xl) var(--spacing-margin-screen) var(--spacing-gap-4xl);
+  overflow-y: auto; /* 글자 확대 때 시트 안을 스크롤 (계약 4-5) */
+  border: 0;
+  border-radius: var(--radius-container-large) var(--radius-container-large) 0 0;
+  background: var(--surface-neutral-primary);
+  color: var(--foreground-neutral-primary);
+}
+
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-gap-l);
+}
+
+.sheet::backdrop {
+  background: var(--surface-inverse-scrim);
+}
+
+.sheet__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  width: 324px;
+  max-width: 100%;
+}
+
+.sheet__titles h2,
+.sheet__titles p {
+  margin: 0;
+}
+
+.sheet__caption,
+.sheet__note {
+  color: var(--foreground-neutral-secondary);
+}
+
+/* Consent 안내 한 줄 (계약 1장) */
+.sheet__note {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.sheet__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-gap-xs);
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--spacing-inset-m) var(--spacing-inset-l);
+  border-radius: var(--radius-container-small);
+  background: var(--surface-neutral-secondary);
+}
+
+/* Notice Box 아이콘 + 제목 줄 (Show Icon 켬). 아이콘 16, 사이 Gap/XS (계약 1장) */
+.notice-box__head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-gap-xs);
+}
+
+.notice-box__head img {
+  flex: none;
+}

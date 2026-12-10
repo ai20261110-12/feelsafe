@@ -1,0 +1,224 @@
+/*
+ * 기본: 초기화, 텍스트 스타일 15종, 포커스, 402 칸
+ * 텍스트 스타일 이름 {단계}/{크기}/{굵기} → .text-{단계}-{크기}-{굵기}
+ */
+
+/* ---------- 글꼴 (02 설계 9차 R2) ----------
+ * Pretendard v1.3.9 woff2를 프로젝트 안(assets/fonts, SIL OFL 1.1)에서 먼저 읽는다.
+ * 파일을 못 읽으면 같은 버전 CDN 파일로 넘어간다. HTML의 CDN 링크보다 뒤에 있어 이 선언이 쓰인다.
+ * 굵기는 Typography/Weight 4단계(400 · 500 · 600 · 700)만 둔다.
+ */
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/Pretendard-Regular.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/Pretendard-Medium.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/Pretendard-SemiBold.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/Pretendard-Bold.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/static/woff2/Pretendard-Bold.woff2") format("woff2");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  /* 02 설계 A11: 402보다 넓은 창에서는 바깥을 화면 배경색으로 채움 */
+  background: var(--surface-neutral-secondary);
+  color: var(--foreground-neutral-primary);
+  font-family: var(--typography-family-base);
+  font-size: var(--typography-size-body-medium);
+  line-height: var(--typography-lineheight-body-medium);
+  letter-spacing: var(--typography-letterspacing-default);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---------- 402 칸 (모바일 기준, 01 결정) ---------- */
+.app {
+  position: relative;
+  width: 100%;
+  max-width: var(--size-tabbar-width);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  overflow-x: clip;
+}
+
+/* ---------- 포커스 (02 설계 A7 · C2 → 7차 P15) ----------
+ * 초점 링 색은 Border/Focus/Ring 토큰이다 (2026-12-10 등록).
+ */
+:root {
+  --focus-ring-color: var(--border-focus-ring);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+.on-hero {
+  --focus-ring-color: var(--foreground-inverse-primary);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* hidden 속성은 컴포넌트의 display 값보다 앞선다 (센서 화면 상태 전환) */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 스크린리더 전용 ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 텍스트 스타일 15종 ---------- */
+[class*="text-"] {
+  font-family: var(--typography-family-base);
+  letter-spacing: var(--typography-letterspacing-default);
+}
+
+.text-display-large-semibold {
+  font-size: var(--typography-size-display-large);
+  line-height: var(--typography-lineheight-display-large);
+  font-weight: var(--typography-weight-semibold);
+}
+.text-display-medium-semibold {
+  font-size: var(--typography-size-display-medium);
+  line-height: var(--typography-lineheight-display-medium);
+  font-weight: var(--typography-weight-semibold);
+}
+.text-title-large-semibold {
+  font-size: var(--typography-size-title-large);
+  line-height: var(--typography-lineheight-title-large);
+  font-weight: var(--typography-weight-semibold);
+}
+.text-title-large-bold {
+  font-size: var(--typography-size-title-large);
+  line-height: var(--typography-lineheight-title-large);
+  font-weight: var(--typography-weight-bold);
+}
+.text-title-medium-semibold {
+  font-size: var(--typography-size-title-medium);
+  line-height: var(--typography-lineheight-title-medium);
+  font-weight: var(--typography-weight-semibold);
+}
+.text-title-small-semibold {
+  font-size: var(--typography-size-title-small);
+  line-height: var(--typography-lineheight-title-small);
+  font-weight: var(--typography-weight-semibold);
+}
+.text-title-small-medium {
+  font-size: var(--typography-size-title-small);
+  line-height: var(--typography-lineheight-title-small);
+  font-weight: var(--typography-weight-medium);
+}
+.text-body-medium-semibold {
+  font-size: var(--typography-size-body-medium);
+  line-height: var(--typography-lineheight-body-medium);
+  font-weight: var(--typography-weight-semibold);
+}
+.text-body-medium-medium {
+  font-size: var(--typography-size-body-medium);
+  line-height: var(--typography-lineheight-body-medium);
+  font-weight: var(--typography-weight-medium);
+}
+.text-body-medium-regular {
+  font-size: var(--typography-size-body-medium);
+  line-height: var(--typography-lineheight-body-medium);
+  font-weight: var(--typography-weight-regular);
+}
+.text-body-small-semibold {
+  font-size: var(--typography-size-body-small);
+  line-height: var(--typography-lineheight-body-small);
+  font-weight: var(--typography-weight-semibold);
+}
+.text-body-small-medium {
+  font-size: var(--typography-size-body-small);
+  line-height: var(--typography-lineheight-body-small);
+  font-weight: var(--typography-weight-medium);
+}
+.text-body-small-regular {
+  font-size: var(--typography-size-body-small);
+  line-height: var(--typography-lineheight-body-small);
+  font-weight: var(--typography-weight-regular);
+}
+.text-caption-small-semibold {
+  font-size: var(--typography-size-caption-small);
+  line-height: var(--typography-lineheight-caption-small);
+  font-weight: var(--typography-weight-semibold);
+}
+.text-caption-small-regular {
+  font-size: var(--typography-size-caption-small);
+  line-height: var(--typography-lineheight-caption-small);
+  font-weight: var(--typography-weight-regular);
+}
