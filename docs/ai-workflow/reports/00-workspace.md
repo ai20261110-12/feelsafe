@@ -108,3 +108,19 @@
 | 파일 | 내용 |
 |---|---|
 | `README.md` (루트) | 바로 보기 주소(Pages), 작업 기록 4단계 표, 검증 근거 · 결과 · 알려진 문제 추가 |
+## 5차 결과 — Commit · Push (2026-12-13)
+
+| 항목 | 결과 |
+|---|---|
+| Commit | `47c3357` "FeelSafe 03 구현 11~21차 · 04 검증 5차 · README 보강" (61개 파일: 수정 41, 새 파일 20) |
+| 원격 합치기 | `e93b0b5` "원격 Initial commit(.gitattributes) 합치기" (`--allow-unrelated-histories`, 충돌 없음) |
+| Push | `origin` = `github.com/ai20261110-12/feelsafe`, `main` `dbc79f3..e93b0b5` 일반 Push (강제 아님, 삭제 없음). 사용자가 브라우저에서 GitHub 로그인 |
+| 원격 확인 | `ls-remote` `main` = 로컬 `HEAD` `e93b0b5`. 원격 파일 282개(로컬 281 + `.gitattributes`). 저장소 첫 화면에 README 표시 |
+| Pages | `pages build and deployment #2` 성공(42초). `https://ai20261110-12.github.io/feelsafe/` 로그인 화면 열림 |
+| 배포 화면 검사 | 16개 페이지 모두 열림, 깨진 그림 0, Pretendard 적용, 콘솔 오류 없음. 4-2 "추정" 0 · 22.4 표시, Toggle 꺼짐 테두리 없음 |
+
+## 남은 것
+
+- 저장소가 **공개**다 (3차 결정은 비공개). 무료 계정 Pages는 공개 저장소가 필요해 그대로 둠. 비공개로 바꾸면 Pages가 꺼진다
+- 저장소 About(설명 · 웹사이트 주소)이 비어 있다. GitHub 설정은 사용자 몫
+- ~~이 결과 기록(00 리포트 · README 상태 줄)은 Push 뒤에 적어 로컬에만 있다~~ → 2026-12-13 "기록도 올리기"로 따로 Commit · Push

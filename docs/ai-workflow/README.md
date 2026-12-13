@@ -14,7 +14,7 @@ AI와 함께 작업한 과정을 단계별로 기록한다. 각 단계는 같은
 
 | 번호 | 단계 | 프롬프트 | 리포트 | 승인 상태 | 승인일 |
 |---|---|---|---|---|---|
-| 00 | 작업 공간 | [prompts/00-workspace.md](prompts/00-workspace.md) | [reports/00-workspace.md](reports/00-workspace.md) | 검토 중, 3차(R5 GitHub 준비) 확인 대기, 5차(GitHub 저장소 업데이트) 확인 대기 | 2026-12-10, 5차 2026-12-13 |
+| 00 | 작업 공간 | [prompts/00-workspace.md](prompts/00-workspace.md) | [reports/00-workspace.md](reports/00-workspace.md) | 검토 중, 3차(R5 GitHub 준비) 확인 대기, 5차(GitHub 저장소 업데이트) Push 완료 `e93b0b5` | 2026-12-10, 5차 2026-12-13 |
 | 01 | 리서치 | [prompts/01-research.md](prompts/01-research.md) | [reports/01-research.md](reports/01-research.md) | 1~4차 승인, 5차(다시 조사) 승인 | 2026-12-10 |
 | 02 | 설계 | [prompts/02-design.md](prompts/02-design.md) | [reports/02-design.md](reports/02-design.md) | 1차(로그인·홈)·2차(센서)·3차(신체 지도)·4차(기록)·5차(설정)·6차(마이페이지) 승인, 7차(남은 문제 결정) 승인, 8차(문서 변경안) 승인, 9차(구현 계획) 승인 | 2026-12-10 |
 | 03 | 구현 | [prompts/03-implementation.md](prompts/03-implementation.md) | [reports/03-implementation.md](reports/03-implementation.md) | 1차(로그인·홈)·2차(센서)·3차(신체 지도)·4차(기록)·5차(설정)·6차(마이페이지) 승인, 7차(남은 문제 반영) 승인, 8차(9차 R3 · R4) 승인, 9차(R2 글꼴) 승인, 10차(Page · Section Title 계약 변경) 승인, 11차(3-0 전면 신체 그림) 승인, 12차(홈 카드 줄 마우스 스크롤) 승인, 13차(6-2 전면 신체 그림) 승인, 14차(센서 줄 간격 8, 15차로 대체) · 15차(센서 줄 더하기를 압력 줄 위치에 맞춤) 승인, 16 · 17차(2-1 압력의 "추정" 빼기) 승인, 18차(앱 전체 "추정" 빼기) 승인, 19차(압력 측정 불가 → 22.4 · 정상 작동) 승인, 20차(4-2 압력 그래프 실선) 승인, 21차(Toggle 꺼짐 테두리 지우기) 승인 | 2026-12-10, 10~21차 2026-12-13 |
