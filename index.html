@@ -3,51 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>로그인 - FeelSafe</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/login.css">
+  <title>FeelSafe</title>
+  <!-- 03 구현 22차: 로그인을 빼고 홈에서 바로 시작한다. 로그인 화면은 login.html로 옮겼고 어디에서도 연결하지 않는다 -->
+  <meta http-equiv="refresh" content="0; url=home.html">
+  <script>window.location.replace("home.html");</script>
 </head>
 <body>
-  <main class="app login">
-    <!-- 0-0 로그인 / 0-1 로그인 오류: 같은 화면의 두 상태. 오류 상태는 js/login.js가 바꾼다 -->
-    <form class="login__form" id="login-form" novalidate>
-      <div class="login__brand">
-        <img src="assets/icons/logo-navy.svg" width="59.2156" height="12.0156" alt="FeelSafe">
-        <h1 class="text-title-medium-semibold">로그인</h1>
-      </div>
-
-      <div class="login__fields">
-        <!-- Input Label=아이디 -->
-        <div class="field">
-          <label class="field__label text-body-medium-semibold" for="login-id">아이디</label>
-          <input class="field__box text-body-medium-regular" id="login-id" name="id" type="text"
-                 placeholder="아이디를 입력하세요" autocomplete="username" autocapitalize="off" spellcheck="false">
-        </div>
-
-        <!-- Input Label=비밀번호 (02 설계 A2: 오류일 때 이 칸만 State=Error) -->
-        <div class="field">
-          <label class="field__label text-body-medium-semibold" for="login-pw">비밀번호</label>
-          <input class="field__box text-body-medium-regular" id="login-pw" name="password" type="password"
-                 placeholder="비밀번호를 입력하세요" autocomplete="current-password">
-          <p class="field__error text-body-small-regular" id="login-pw-error" role="alert" hidden></p>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn--large btn--brand text-body-medium-semibold" type="submit">로그인</button>
-        <!-- 02 설계 A3: 회원가입 화면 없음 → 7차 P8: 누르면 "준비 중" 안내 (js/login.js) -->
-        <button id="signup" class="btn btn--large btn--inverse text-body-medium-semibold" type="button">회원가입</button>
-      </div>
-      <p id="signup-status" class="login__status text-body-small-regular" role="status"></p>
-    </form>
-  </main>
-
-  <script src="js/common.js"></script>
-
-  <script src="js/config.js"></script>
-  <script src="js/login.js"></script>
+  <p><a href="home.html">FeelSafe 홈으로 이동</a></p>
 </body>
 </html>

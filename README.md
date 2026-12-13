@@ -7,11 +7,11 @@ Figma 시안(휴대폰 402 폭)을 HTML · CSS · 바닐라 JS로 옮겼고, 디
 - 휴대폰 폭 360 ~ 430 대응, 키보드 · 스크린리더 · 대비 기준 확인
 - 서버 · 실제 데이터 없음. 모든 값은 예시 데이터입니다
 
-**바로 보기:** https://ai20261110-12.github.io/feelsafe/ (GitHub Pages, 로그인 화면에서 시작)
+**바로 보기:** https://ai20261110-12.github.io/feelsafe/ (GitHub Pages, 홈 화면에서 시작)
 
 ## 실행
 
-빌드 과정이 없습니다. 폴더를 정적 웹 서버로 열고 `index.html`(로그인)에서 시작합니다.
+빌드 과정이 없습니다. 폴더를 정적 웹 서버로 열면 `index.html`이 홈(`home.html`)으로 바로 넘어갑니다.
 파일을 브라우저로 바로 열면(`file://`) 일부 스크립트가 막힐 수 있으니 로컬 서버를 권장합니다.
 
 ```powershell
@@ -21,13 +21,13 @@ powershell -ExecutionPolicy Bypass -File docs/ai-workflow/evidence/04-serve.ps1 
 
 다른 정적 서버(예: VS Code Live Server)를 써도 됩니다.
 
-- 로그인은 **데모 계정**입니다. 아이디와 비밀번호는 `js/config.js`에 있고, 실제 계정이 아닙니다.
+- 로그인 없이 홈에서 시작합니다. 로그인 화면(0-0 · 0-1)은 `login.html`에 남아 있지만 앱 안에서는 연결하지 않습니다. 이 화면의 **데모 계정**은 `js/config.js`에 있고, 실제 계정이 아닙니다.
 
 ## 폴더
 
 | 경로 | 내용 |
 |---|---|
-| `*.html` | 화면 16개 (`index.html` = 로그인) |
+| `*.html` | 화면 16개 (`index.html` = 홈으로 이동, `login.html` = 로그인, 연결 안 함) |
 | `css/tokens.css` | 디자인 토큰 (Figma Variables 이름 그대로) |
 | `css/base.css` · `css/components.css` | 기본 스타일 · 컴포넌트 29종 |
 | `css/<화면>.css` · `js/<화면>.js` | 화면별 스타일 · 동작, `js/common.js`는 공용 |
