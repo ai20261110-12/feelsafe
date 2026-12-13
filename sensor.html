@@ -30,7 +30,7 @@
     </header>
 
     <main class="sensor__main">
-      <!-- Page Title: Show Back 켬, Show Caption·Show Example 끔 -->
+      <!-- Page Title: Show Back 켬 -->
       <div class="page-title">
         <div class="page-title__row">
           <!-- 02 설계 B9: 이전 화면, 없으면 홈 -->
@@ -71,9 +71,9 @@
             </button>
           </li>
           <li class="sensor-row sensor-row--danger">
-            <span class="sr-only">압력 감지 22.4 킬로파스칼, 시스템 추정, 위험</span>
+            <span class="sr-only">압력 감지 22.4 킬로파스칼, 위험</span>
             <span class="sensor-row__leading" aria-hidden="true">
-              <span class="text-body-small-regular">압력 감지 · 추정</span><!-- 02 설계 8차 D2-9: 센서가 아닌 시스템 추정 값 -->
+              <span class="text-body-small-regular">압력 감지</span><!-- 03 구현 16 · 17차: 이름 · 읽는 글자 · 팝업 제목에서 "추정"을 뺌 (02 8차 D2-9를 사용자가 바꿈) -->
               <span class="sensor-row__value"><span class="text-title-large-semibold">22.4</span><span class="sensor-row__unit"><img src="assets/icons/unit-kpa-danger.svg" width="6" height="4" alt=""></span></span>
             </span>
             <button class="sensor-row__more" type="button" aria-label="압력 감지 자세히 보기" aria-expanded="false" aria-controls="popup-pressure" data-row="2">
@@ -141,7 +141,7 @@
               <dd class="text-title-large-semibold">엉치뼈<span class="sr-only">, 위험</span></dd>
             </div>
             <div class="popup-stat popup-stat--danger">
-              <dt class="text-body-medium-regular">압력 감지 (추정)</dt>
+              <dt class="text-body-medium-regular">압력 감지</dt>
               <dd class="text-title-large-semibold">22.4<span class="sr-only"> 킬로파스칼, 위험</span></dd>
             </div>
           </dl>
@@ -188,13 +188,13 @@
           <div class="section-title">
             <div class="section-title__texts">
               <h2 class="section-title__title text-title-small-semibold" id="graph-title">실시간 통합 그래프</h2>
-              <p class="section-title__caption text-body-small-regular">예시 데이터 · 기준선은 예시 기준입니다</p>
             </div>
             <span class="section-title__trailing" id="graph-trailing">
               <span class="status-label text-body-small-medium" data-trailing="live">수신 중</span>
               <span class="tag tag--done text-body-small-medium" data-trailing="updated" hidden>15:30 갱신</span>
             </span>
           </div>
+          <p class="body-caption text-body-small-regular">예시 데이터 · 기준선은 예시 기준입니다</p>
 
           <div class="graph-card__chips">
             <div class="chip-group" role="radiogroup" aria-label="센서" data-group="sensor">

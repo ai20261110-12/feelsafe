@@ -18,11 +18,6 @@
   padding: var(--spacing-inset-2xl) var(--spacing-margin-screen) calc(var(--size-tabbar-height) + var(--spacing-gap-4xl));
 }
 
-/* 기록 화면의 Section Title은 계약 값 324 (02 설계 3차 C8과 같다) */
-.rec .section-title {
-  width: 324px;
-  max-width: 100%; /* 02 설계 7차 P5 */
-}
 
 /* 4-1 목록 · 4-4 통계 보기 (02 설계 4차 F2) */
 .rec__panel {

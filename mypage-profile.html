@@ -39,7 +39,6 @@
           </button>
           <h1 class="text-title-medium-semibold">나의 안전 프로필</h1>
         </div>
-        <p class="page-title__caption text-body-small-regular">감각 특성과 주의 부위를 등록합니다</p>
       </div>
       <section class="set-card" aria-labelledby="personal-title">
         <div class="section-title">
@@ -80,10 +79,10 @@
         <div class="section-title">
           <div class="section-title__texts">
             <h2 class="section-title__title text-title-small-semibold" id="sense-title">감각 특성</h2>
-            <p class="section-title__caption text-body-small-regular"><span id="sense-caption">감각이 둔해진 종류를 모두 고르세요</span></p>
           </div>
           <span class="section-title__trailing"><span class="tag tag--neutral text-body-small-medium">사용자 입력</span></span>
         </div>
+        <p class="body-caption text-body-small-regular" id="sense-caption">감각이 둔해진 종류를 모두 고르세요</p>
         <fieldset class="check-group" aria-describedby="sense-caption">
           <legend class="sr-only">감각 특성</legend>
           <label class="check-item">
@@ -108,10 +107,10 @@
         <div class="section-title">
           <div class="section-title__texts">
             <h2 class="section-title__title text-title-small-semibold" id="parts-title">감각 저하 부위</h2>
-            <p class="section-title__caption text-body-small-regular"><span id="parts-caption">고른 부위는 신체 지도에서 주의 부위로 표시됩니다</span></p>
           </div>
           <span class="section-title__trailing"><span class="tag tag--neutral text-body-small-medium">사용자 입력</span></span>
         </div>
+        <p class="body-caption text-body-small-regular" id="parts-caption">고른 부위는 신체 지도에서 주의 부위로 표시됩니다</p>
         <div class="chip-group my__row" role="radiogroup" aria-label="보기" data-group="view">
           <button class="chip text-body-medium-regular" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="front">전면</button>
           <button class="chip text-body-medium-regular" type="button" role="radio" aria-checked="true" tabindex="0" data-value="back">후면</button>
@@ -119,32 +118,56 @@
         <!-- 02 설계 6차 L6: 3-0과 같은 좌표, 누르면 주의 부위로 고르거나 뺀다 -->
         <div class="figure--select" id="figure-back">
           <div class="figure__body figure__body--select" role="group" aria-label="후면 신체 부위. 누르면 주의 부위로 고르거나 뺍니다" aria-describedby="parts-caption">
-            <button class="part part--head" type="button" aria-pressed="false" aria-label="머리"></button>
-            <button class="part part--neck" type="button" aria-pressed="false" aria-label="목"></button>
-            <button class="part part--back" type="button" aria-pressed="false" aria-label="등"></button>
-            <button class="part part--waist" type="button" aria-pressed="false" aria-label="허리"></button>
-            <button class="part part--hip" type="button" aria-pressed="false" aria-label="엉덩이"></button>
-            <button class="part part--sacrum" type="button" aria-pressed="true" aria-label="엉치뼈"></button>
-            <button class="part part--r-arm" type="button" aria-pressed="false" aria-label="오른팔"></button>
-            <button class="part part--r-hand" type="button" aria-pressed="true" aria-label="오른손"></button>
-            <button class="part part--l-arm" type="button" aria-pressed="false" aria-label="왼팔"></button>
-            <button class="part part--l-hand" type="button" aria-pressed="true" aria-label="왼손"></button>
-            <button class="part part--r-thigh" type="button" aria-pressed="false" aria-label="오른허벅지"></button>
-            <button class="part part--r-knee" type="button" aria-pressed="false" aria-label="오른무릎"></button>
-            <button class="part part--r-calf" type="button" aria-pressed="false" aria-label="오른종아리"></button>
-            <button class="part part--r-ankle" type="button" aria-pressed="false" aria-label="오른발목"></button>
-            <button class="part part--r-sole" type="button" aria-pressed="true" aria-label="오른발바닥"></button>
-            <button class="part part--l-thigh" type="button" aria-pressed="false" aria-label="왼허벅지"></button>
-            <button class="part part--l-knee" type="button" aria-pressed="false" aria-label="왼무릎"></button>
-            <button class="part part--l-calf" type="button" aria-pressed="false" aria-label="왼종아리"></button>
-            <button class="part part--l-ankle" type="button" aria-pressed="false" aria-label="왼발목"></button>
-            <button class="part part--l-sole" type="button" aria-pressed="true" aria-label="왼발바닥"></button>
+            <button class="part part--head" type="button" data-part="head" aria-pressed="false" aria-label="머리"></button>
+            <button class="part part--neck" type="button" data-part="neck" aria-pressed="false" aria-label="목"></button>
+            <button class="part part--back" type="button" data-part="back" aria-pressed="false" aria-label="등"></button>
+            <button class="part part--waist" type="button" data-part="waist" aria-pressed="false" aria-label="허리"></button>
+            <button class="part part--hip" type="button" data-part="hip" aria-pressed="false" aria-label="엉덩이"></button>
+            <button class="part part--sacrum" type="button" data-part="sacrum" aria-pressed="true" aria-label="엉치뼈"></button>
+            <button class="part part--r-arm" type="button" data-part="r-arm" aria-pressed="false" aria-label="오른팔"></button>
+            <button class="part part--r-hand" type="button" data-part="r-hand" aria-pressed="true" aria-label="오른손"></button>
+            <button class="part part--l-arm" type="button" data-part="l-arm" aria-pressed="false" aria-label="왼팔"></button>
+            <button class="part part--l-hand" type="button" data-part="l-hand" aria-pressed="true" aria-label="왼손"></button>
+            <button class="part part--r-thigh" type="button" data-part="r-thigh" aria-pressed="false" aria-label="오른허벅지"></button>
+            <button class="part part--r-knee" type="button" data-part="r-knee" aria-pressed="false" aria-label="오른무릎"></button>
+            <button class="part part--r-calf" type="button" data-part="r-calf" aria-pressed="false" aria-label="오른종아리"></button>
+            <button class="part part--r-ankle" type="button" data-part="r-ankle" aria-pressed="false" aria-label="오른발목"></button>
+            <button class="part part--r-sole" type="button" data-part="r-sole" aria-pressed="true" aria-label="오른발바닥"></button>
+            <button class="part part--l-thigh" type="button" data-part="l-thigh" aria-pressed="false" aria-label="왼허벅지"></button>
+            <button class="part part--l-knee" type="button" data-part="l-knee" aria-pressed="false" aria-label="왼무릎"></button>
+            <button class="part part--l-calf" type="button" data-part="l-calf" aria-pressed="false" aria-label="왼종아리"></button>
+            <button class="part part--l-ankle" type="button" data-part="l-ankle" aria-pressed="false" aria-label="왼발목"></button>
+            <button class="part part--l-sole" type="button" data-part="l-sole" aria-pressed="true" aria-label="왼발바닥"></button>
             <span class="figure__side figure__side--left text-caption-small-regular" aria-hidden="true">왼쪽</span>
             <span class="figure__side figure__side--right text-caption-small-regular" aria-hidden="true">오른쪽</span>
           </div>
         </div>
-        <!-- 02 설계 6차 L7 (3차 C1과 같다) -->
-        <p class="figure__empty text-body-small-regular" id="figure-front" hidden>전면 그림은 아직 준비 중입니다.</p>
+        <!-- 03 구현 13차: Figma 1524:9491(후면 복사본)에서 등 · 허리 · 엉덩이 · 엉치뼈를 빼고 3-0 전면처럼 가슴 · 복부를 넣음.
+             좌우는 아래 글자에 맞춤(화면 왼쪽 = 오른쪽 몸). 같은 부위는 후면과 고른 상태를 함께 쓴다 (js/mypage-profile.js) -->
+        <div class="figure--select" id="figure-front" hidden>
+          <div class="figure__body figure__body--select figure__body--front" role="group" aria-label="전면 신체 부위. 누르면 주의 부위로 고르거나 뺍니다" aria-describedby="parts-caption">
+            <button class="part part--head" type="button" data-part="head" aria-pressed="false" aria-label="머리"></button>
+            <button class="part part--neck" type="button" data-part="neck" aria-pressed="false" aria-label="목"></button>
+            <button class="part part--chest" type="button" data-part="chest" aria-pressed="false" aria-label="가슴"></button>
+            <button class="part part--belly" type="button" data-part="belly" aria-pressed="false" aria-label="복부"></button>
+            <button class="part part--r-arm" type="button" data-part="r-arm" aria-pressed="false" aria-label="오른팔"></button>
+            <button class="part part--r-hand" type="button" data-part="r-hand" aria-pressed="true" aria-label="오른손"></button>
+            <button class="part part--l-arm" type="button" data-part="l-arm" aria-pressed="false" aria-label="왼팔"></button>
+            <button class="part part--l-hand" type="button" data-part="l-hand" aria-pressed="true" aria-label="왼손"></button>
+            <button class="part part--r-thigh" type="button" data-part="r-thigh" aria-pressed="false" aria-label="오른허벅지"></button>
+            <button class="part part--r-knee" type="button" data-part="r-knee" aria-pressed="false" aria-label="오른무릎"></button>
+            <button class="part part--r-calf" type="button" data-part="r-calf" aria-pressed="false" aria-label="오른종아리"></button>
+            <button class="part part--r-ankle" type="button" data-part="r-ankle" aria-pressed="false" aria-label="오른발목"></button>
+            <button class="part part--r-sole" type="button" data-part="r-sole" aria-pressed="true" aria-label="오른발바닥"></button>
+            <button class="part part--l-thigh" type="button" data-part="l-thigh" aria-pressed="false" aria-label="왼허벅지"></button>
+            <button class="part part--l-knee" type="button" data-part="l-knee" aria-pressed="false" aria-label="왼무릎"></button>
+            <button class="part part--l-calf" type="button" data-part="l-calf" aria-pressed="false" aria-label="왼종아리"></button>
+            <button class="part part--l-ankle" type="button" data-part="l-ankle" aria-pressed="false" aria-label="왼발목"></button>
+            <button class="part part--l-sole" type="button" data-part="l-sole" aria-pressed="true" aria-label="왼발바닥"></button>
+            <span class="figure__side figure__side--front-right text-caption-small-regular" aria-hidden="true">오른쪽</span>
+            <span class="figure__side figure__side--front-left text-caption-small-regular" aria-hidden="true">왼쪽</span>
+          </div>
+        </div>
         <ul class="my__legend" aria-hidden="true">
           <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--picked"></span>주의 부위로 고름</li>
           <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--unpicked"></span>고르지 않음</li>

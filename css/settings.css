@@ -35,11 +35,6 @@
   color: var(--foreground-neutral-primary);
 }
 
-/* 설정 화면의 Section Title은 계약 값 324 (02 설계 3차 C8과 같다) */
-.set .section-title {
-  width: 324px;
-  max-width: 100%;
-}
 
 /* ---------- 카드 (기록 화면 카드와 같은 값) ---------- */
 .set-card {

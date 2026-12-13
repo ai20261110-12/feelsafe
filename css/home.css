@@ -128,6 +128,21 @@
   scroll-snap-align: start;
 }
 
+/* 마우스로 끌기 · 휠 (03 구현 12차, js/home.js) */
+@media (hover: hover) and (pointer: fine) {
+  .status-strip { cursor: grab; }
+}
+
+.status-strip--dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* 끌거나 휠로 움직이는 동안 스냅을 끄고, 놓으면 가까운 카드에 다시 맞춘다 */
+.status-strip--free {
+  scroll-snap-type: none;
+}
+
 /* 스크롤 영역에 초점이 오면 카드 줄 둘레에 링 */
 .status-strip:focus-visible {
   outline-offset: calc(var(--focus-ring-offset) * -1);

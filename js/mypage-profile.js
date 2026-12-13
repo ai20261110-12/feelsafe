@@ -1,16 +1,21 @@
 /*
  * 6-2 나의 안전 프로필 (02 설계 6차)
- * - 보기 칩 전면/후면: 라디오 그룹. 전면은 "준비 중" (L7, 3차 C1과 같다)
+ * - 보기 칩 전면/후면: 라디오 그룹 (전면 그림은 03 구현 13차)
  * - 부위 버튼: 누르면 주의 부위로 고르거나 뺀다 (L6). 여러 개 고를 수 있다
+ * - 전면 · 후면에 같이 있는 부위(손 · 팔 · 다리 등)는 같은 몸이라 함께 바뀐다
  */
 (function () {
   'use strict';
 
   /* ---------- 부위 고르기 ---------- */
-  document.querySelectorAll('.figure__body--select .part').forEach(function (part) {
+  var parts = Array.prototype.slice.call(document.querySelectorAll('.figure__body--select .part'));
+
+  parts.forEach(function (part) {
     part.addEventListener('click', function () {
-      var on = part.getAttribute('aria-pressed') === 'true';
-      part.setAttribute('aria-pressed', on ? 'false' : 'true');
+      var next = part.getAttribute('aria-pressed') === 'true' ? 'false' : 'true';
+      parts.forEach(function (p) {
+        if (p.dataset.part === part.dataset.part) p.setAttribute('aria-pressed', next);
+      });
     });
   });
 

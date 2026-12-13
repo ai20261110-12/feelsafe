@@ -37,8 +37,6 @@
           </button>
           <h1 class="text-title-medium-semibold">센서 상태</h1>
         </div>
-        <p class="page-title__caption text-body-small-regular">센서 연결 오류와 측정 불가 상태</p>
-        <span class="tag tag--neutral text-body-small-medium">예시 데이터 · 실제 정보가 아닙니다</span>
       </div>
 
       <!-- 기기 카드: Device Connection 계약 없이 시안대로 만든 카드 (값 목록 알려진 문제 ③) -->
@@ -46,7 +44,6 @@
         <div class="section-title">
           <div class="section-title__texts">
             <h2 class="section-title__title text-title-small-semibold" id="device-title">Galaxy Watch 8</h2>
-            <p class="section-title__caption text-body-small-regular">오른쪽 손목에 착용</p>
           </div>
           <span class="section-title__trailing"><span class="status-label status-label--safe text-body-small-medium">연결됨</span></span>
         </div>
@@ -68,7 +65,6 @@
         <div class="section-title">
           <div class="section-title__texts">
             <h2 class="section-title__title text-title-small-semibold" id="sensors-title">센서별 작동 상태</h2>
-            <p class="section-title__caption text-body-small-regular">색과 함께 글자로도 상태를 표시합니다</p>
           </div>
           <span class="section-title__trailing"><span class="tag tag--sensor text-body-small-medium">센서 상태</span></span>
         </div>
@@ -77,7 +73,7 @@
           <li class="sensor-status-row"><span class="text-body-medium-semibold">주변 온도</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
           <li class="sensor-status-row"><span class="text-body-medium-semibold">움직임</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
           <li class="sensor-status-row"><span class="text-body-medium-semibold">근접 (접촉)</span><span class="sensor-status-row__state"><span class="status-label status-label--danger text-body-small-medium">오류</span><span class="sensor-status-row__reason text-body-small-regular">신호 없음 · 3분 전부터</span></span></li>
-          <li class="sensor-status-row"><span class="text-body-medium-semibold">압력</span><span class="sensor-status-row__state"><span class="status-label status-label--none text-body-small-medium">측정 불가</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">압력</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li><!-- 03 구현 19차: 측정 불가 → 정상 작동 -->
         </ul>
       </section>
 

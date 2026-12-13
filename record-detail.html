@@ -30,7 +30,7 @@
     </header>
 
     <main class="rec__main">
-      <!-- Page Title: Show Back 켬, Show Caption 켬, Show Example 켬 -->
+      <!-- Page Title: Show Back 켬 -->
       <div class="page-title">
         <div class="page-title__row">
           <button class="page-title__back" type="button" aria-label="뒤로 가기" data-back="history.html">
@@ -38,9 +38,8 @@
           </button>
           <h1 class="text-title-medium-semibold">기록 상세</h1>
         </div>
-        <p class="page-title__caption text-body-small-regular" id="detail-caption">12월 8일 14:20 · 엉치뼈 · 압력</p>
-        <span class="tag tag--neutral text-body-small-medium">예시 데이터 · 실제 정보가 아닙니다</span>
       </div>
+      <p class="body-caption body-caption--page text-body-small-regular" id="detail-caption">12월 8일 14:20 · 엉치뼈 · 압력</p>
 
       <!-- ===== 개요 ===== -->
       <section class="rec-card" aria-labelledby="part-title">
@@ -107,7 +106,6 @@
         <div class="section-title">
           <div class="section-title__texts">
             <h2 class="section-title__title text-title-small-semibold" id="facts-title">센서로 확인된 사실</h2>
-            <p class="section-title__caption text-body-small-regular">손목 워치가 직접 측정한 값</p>
           </div>
           <span class="section-title__trailing"><span class="tag tag--sensor text-body-small-medium">센서 측정</span></span>
         </div>
@@ -126,7 +124,8 @@
           </div>
           <div class="kv-row">
             <dt class="text-body-small-regular">엉치뼈 압력</dt>
-            <dd><span class="status-label status-label--none text-body-small-medium">측정 불가</span></dd>
+            <!-- 03 구현 19차: "측정 불가" → 22.4 (2-1과 맞춤) -->
+            <dd><span class="text-body-medium-semibold">22.4</span><span class="kv-row__unit-icon"><img src="assets/icons/unit-kpa-navy.svg" width="6" height="4" alt="킬로파스칼"></span></dd>
           </div>
         </dl>
       </section>
@@ -136,9 +135,9 @@
         <div class="section-title">
           <div class="section-title__texts">
             <h2 class="section-title__title text-title-small-semibold" id="graph-title">온도 및 압력 변화</h2>
-            <p class="section-title__caption text-body-small-regular">12월 8일 13:30 ~ 16:00</p>
           </div>
         </div>
+        <p class="body-caption text-body-small-regular">12월 8일 13:30 ~ 16:00</p>
         <figure class="record-chart" aria-labelledby="graph-title">
           <p class="record-chart__name text-body-small-medium" aria-hidden="true">주변 온도 · 센서 측정 (°C)</p>
           <div class="record-chart__plot" data-fit="324" style="height:120px" role="img" aria-label="주변 온도, 센서 측정. 13시 30분 영하 2도에서 15시 영하 5도까지 내려가고, 16시 영하 4도">
@@ -154,8 +153,8 @@
             <span class="record-chart__axis text-caption-small-regular" style="left:252.1px;top:106px">15:30</span>
             <span class="record-chart__axis text-caption-small-regular" style="left:310.5px;top:106px">16:00</span>
           </div>
-          <p class="record-chart__name text-body-small-medium" aria-hidden="true">엉치뼈 압력 · 시스템 추정 (kPa)</p>
-          <div class="record-chart__plot" data-fit="324" style="height:120px" role="img" aria-label="엉치뼈 압력, 시스템 추정. 13시 30분 4킬로파스칼, 14시 30분 20, 15시부터 22. 위험 구간 14시 20분부터 15시 30분">
+          <p class="record-chart__name text-body-small-medium" aria-hidden="true">엉치뼈 압력 (kPa)</p>
+          <div class="record-chart__plot" data-fit="324" style="height:120px" role="img" aria-label="엉치뼈 압력. 13시 30분 4킬로파스칼, 14시 30분 20, 15시부터 22. 위험 구간 14시 20분부터 15시 30분">
             <span class="record-chart__band" style="left:121.44px;top:8px;width:146px;height:90px"></span>
             <span class="record-chart__band-label text-caption-small-regular" style="left:125.44px;top:10px">위험 구간 14:20~15:30</span>
             <span class="record-chart__grid" style="top:98px"></span>
@@ -172,13 +171,9 @@
             <span class="record-chart__axis text-caption-small-regular" style="left:252.1px;top:106px">15:30</span>
             <span class="record-chart__axis text-caption-small-regular" style="left:310.5px;top:106px">16:00</span>
           </div>
-          <ul class="record-chart__legend">
-            <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--line" aria-hidden="true"></span>실선: 센서 측정</li>
-            <li class="legend-item text-body-small-regular"><span class="legend-item__swatch legend-item__swatch--line-dashed" aria-hidden="true"></span>점선: 시스템 추정</li>
-          </ul>
           <table class="sr-only">
-            <caption>12월 8일 주변 온도와 엉치뼈 추정 압력</caption>
-            <thead><tr><th scope="col">시각</th><th scope="col">주변 온도 (°C, 센서 측정)</th><th scope="col">압력 (kPa, 시스템 추정)</th></tr></thead>
+            <caption>12월 8일 주변 온도와 엉치뼈 압력</caption>
+            <thead><tr><th scope="col">시각</th><th scope="col">주변 온도 (°C, 센서 측정)</th><th scope="col">압력 (kPa)</th></tr></thead>
             <tbody>
               <tr><th scope="row">13:30</th><td>-2</td><td>4</td></tr>
               <tr><th scope="row">14:00</th><td>-3</td><td>6</td></tr>
@@ -191,17 +186,16 @@
         </figure>
       </section>
 
-      <!-- ===== 시스템 추정 결과 ===== -->
+      <!-- ===== 시스템 분석 결과 (03 구현 18차: "추정"을 뺌, 태그 지움) ===== -->
       <section class="rec-card" data-full aria-labelledby="estimate-title">
         <div class="section-title">
           <div class="section-title__texts">
-            <h2 class="section-title__title text-title-small-semibold" id="estimate-title">시스템 추정 결과</h2>
+            <h2 class="section-title__title text-title-small-semibold" id="estimate-title">시스템 분석 결과</h2>
           </div>
-          <span class="section-title__trailing"><span class="tag tag--estimate text-body-small-medium">시스템 추정</span></span>
         </div>
         <dl class="kv-list">
           <div class="kv-row">
-            <dt class="text-body-small-regular">추정 압력 (최고)</dt>
+            <dt class="text-body-small-regular">압력 (최고)</dt>
             <dd><span class="text-body-medium-semibold">22.4</span><span class="kv-row__unit-icon"><img src="assets/icons/unit-kpa-navy.svg" width="6" height="4" alt="킬로파스칼"></span></dd>
           </div>
           <div class="kv-row">

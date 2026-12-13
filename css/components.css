@@ -423,7 +423,8 @@
 }
 
 /* ======================================================================
- * Page Title — Page Title 컴포넌트 계약
+ * Page Title — Page Title 컴포넌트 계약 (2026-12-10 다시 작성)
+ * 뒤로 가기(선택) + 화면 제목. 설명 줄 · 예시 데이터 표시 없음.
  * ==================================================================== */
 .page-title {
   display: flex;
@@ -453,14 +454,15 @@
 }
 
 /* ======================================================================
- * Section Title — Section Title 컴포넌트 계약
- * 너비: 시안 인스턴스는 312(Size/SectionHeader/Width). 계약 표의 324와 다름 (계약 6장 1번)
+ * Section Title — Section Title 컴포넌트 계약 (2026-12-10 다시 작성)
+ * 아이콘(선택) + 제목 + 오른쪽 표시(선택). 설명 줄 없음.
+ * 너비: 카드 안 324가 최대 너비, 2-1·2-2 센서 카드 안에서는 312 (graph-card__head가 줄임)
  * ==================================================================== */
 .section-title {
   display: flex;
   align-items: flex-start;
   gap: var(--spacing-gap-s);
-  width: var(--size-sectionheader-width);
+  width: 324px;
   max-width: 100%;
 }
 
@@ -476,12 +478,23 @@
   color: var(--foreground-neutral-primary);
 }
 
-.section-title__caption {
+.section-title__trailing {
+  flex: none;
+}
+
+/* ======================================================================
+ * 본문 설명 줄 — Page Title · Section Title 계약 4-1
+ * 두 컴포넌트에 설명 자리가 없어, 필요한 설명은 화면 · 카드 본문 첫 줄에 둔다
+ * ==================================================================== */
+.body-caption {
+  width: 324px;
+  max-width: 100%;
+  margin: 0;
   color: var(--foreground-neutral-secondary);
 }
 
-.section-title__trailing {
-  flex: none;
+.body-caption--page {
+  width: var(--size-card-width);
 }
 
 /* ======================================================================
@@ -574,10 +587,12 @@
 .sensor-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  /* 글자 묶음과 더하기 사이는 최소 Gap/S(8) (03 구현 14차) */
+  gap: var(--spacing-gap-s);
   width: var(--size-sensorrow-width);
   min-height: var(--size-sensorrow-height);
-  /* 시안은 높이 44 고정이라 위·아래 Inset/S(8)와 값 줄 높이(31)를 더하면 47이 된다. 높이를 지키고 가운데 둔다 (03 구현 기록) */
+  /* 시안은 높이 44 고정이라 위·아래 Inset/S(8)와 값 줄 높이(31)를 더하면 47이 된다. 높이를 지키고 가운데 둔다 (03 구현 기록)
+     더하기는 모든 줄에서 오른쪽 여백 끝에 한 세로줄로 선다 (15차). 압력 줄 이름이 짧아져 여백을 계약값 Inset/L로 되돌림 (16차) */
   padding: 0 var(--spacing-inset-l);
   border-radius: var(--radius-pill-full);
   background: var(--surface-neutral-primary);
@@ -586,6 +601,7 @@
 
 .sensor-row__leading {
   display: flex;
+  margin-right: auto; /* 더하기를 줄 오른쪽 끝으로 (03 구현 15차) */
   align-items: center;
   gap: var(--spacing-gap-s);
   color: var(--foreground-neutral-primary);
@@ -602,7 +618,8 @@
 .sensor-row--warning .sensor-row__value { color: var(--foreground-warning-strong); }
 .sensor-row--danger .sensor-row__value { color: var(--foreground-danger-strong); }
 
-/* 더하기 아이콘 8을 두고 누르는 영역을 44×44로 넓힌다 (계약 4장). 줄 높이(44)는 음수 여백으로 유지 */
+/* 더하기 아이콘 8을 두고 누르는 영역을 44×44로 넓힌다 (계약 4장).
+   네 방향 음수 여백 18로 줄 안에서는 아이콘 크기(8)만 자리를 차지해, 줄 높이(44)와 글자와의 간격(8)을 지킨다 */
 .sensor-row__more {
   display: inline-flex;
   flex: none;
@@ -610,7 +627,7 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin: -18px -18px -18px 0;
+  margin: -18px;
   border-radius: var(--radius-pill-full);
 }
 
@@ -837,14 +854,6 @@
 }
 
 /* ======================================================================
- * Page Title 설명 줄 (Show Caption 켬)
- * ==================================================================== */
-.page-title__caption {
-  margin: 0;
-  color: var(--foreground-neutral-secondary);
-}
-
-/* ======================================================================
  * Legend Item — Legend Item 계약 (02 설계 3차)
  * 견본 12×12, 선 견본은 원시값 (계약 1장)
  * ==================================================================== */
@@ -1054,11 +1063,6 @@
   border-radius: var(--radius-control-default);
   background: var(--surface-neutral-tertiary);
   color: var(--foreground-neutral-primary);
-}
-
-/* Page Title 예시 데이터 표시 (Show Example 켬) */
-.page-title .tag {
-  align-self: flex-start;
 }
 
 /* ======================================================================
@@ -1468,9 +1472,8 @@
   width: 40px;
   height: 24px;
   border-radius: var(--radius-pill-full);
+  /* 꺼짐: 시안대로 테두리 없음 (03 구현 21차, 02 설계 7차 P2의 꺼짐 테두리를 사용자가 되돌림. 경계 대비 1.29:1) */
   background: var(--surface-neutral-tertiary);
-  /* 꺼짐 테두리 (02 설계 7차 P2: 1.29 → 3.62) */
-  box-shadow: inset 0 0 0 1px var(--border-control-default);
 }
 
 .toggle::after {

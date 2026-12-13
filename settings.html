@@ -31,9 +31,9 @@
     <main class="set__main">
       <!-- Page Title: 탭 최상위라 Show Back 끔 -->
       <div class="page-title">
-        <h1 class="text-title-medium-semibold">설정</h1>
-        <p class="page-title__caption text-body-small-regular">나에게 맞는 안전 환경을 설정하세요.</p>
-        <span class="tag tag--neutral text-body-small-medium">예시 데이터 · 실제 정보가 아닙니다</span>
+        <div class="page-title__row">
+          <h1 class="text-title-medium-semibold">설정</h1>
+        </div>
       </div>
 
       <!-- 위험 관련 묶음: 남색 "안전 설정" 띠 (Notice Box, Show Icon 끔) + 카드 4개 (02 설계 5차 H9) -->
@@ -48,9 +48,9 @@
           <img class="section-title__icon" src="assets/icons/settings/section-alerts.svg" width="24" height="24" alt="">
           <div class="section-title__texts">
             <h3 class="section-title__title text-title-small-semibold" id="card-alerts">알림 설정</h3>
-            <p class="section-title__caption text-body-small-regular">최소 한 가지 알림 방식은 켜져 있어야 해요</p>
           </div>
         </div>
+        <p class="body-caption text-body-small-regular">최소 한 가지 알림 방식은 켜져 있어야 해요</p>
         <ul class="settings-list">
           <li>
             <button class="settings-row" type="button" role="switch" aria-checked="true" aria-labelledby="t-voice" aria-describedby="d-voice" data-switch="voice" data-alert>
@@ -111,7 +111,6 @@
           <img class="section-title__icon" src="assets/icons/settings/section-detection.svg" width="24" height="24" alt="">
           <div class="section-title__texts">
             <h3 class="section-title__title text-title-small-semibold" id="card-detection">안전 감지 설정</h3>
-            <p class="section-title__caption text-body-small-regular">감지는 항상 켜져 있고, 기준은 바꿀 수 없어요</p>
           </div>
           <span class="section-title__trailing"><span class="tag tag--done text-body-small-medium">기준 잠김</span></span>
         </div>
@@ -181,7 +180,6 @@
           <img class="section-title__icon" src="assets/icons/settings/section-wearable.svg" width="24" height="24" alt="">
           <div class="section-title__texts">
             <h3 class="section-title__title text-title-small-semibold" id="card-wearable">웨어러블 및 연결</h3>
-            <p class="section-title__caption text-body-small-regular">Galaxy Watch 8 · 오른쪽 손목</p>
           </div>
           <span class="section-title__trailing"><span class="tag tag--need text-body-small-semibold">점검 필요</span></span>
         </div>
@@ -213,7 +211,7 @@
               <span class="text-body-medium-semibold" id="t-sensors">센서 상태</span>
               <span class="settings-row__desc text-body-small-regular" id="d-sensors">센서별 작동 상태와 점검 방법</span>
             </span>
-            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-sensors">오류 1 · 측정 불가 1</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
+            <span class="settings-row__trailing"><span class="settings-row__value text-body-small-regular" id="v-sensors">오류 1</span><img src="assets/icons/chevron-12.svg" width="12" height="12" alt=""></span>
             </a>
           </li>
         </ul>
@@ -222,7 +220,7 @@
           <li class="sensor-status-row"><span class="text-body-medium-semibold">주변 온도</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
           <li class="sensor-status-row"><span class="text-body-medium-semibold">움직임 (충격)</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li>
           <li class="sensor-status-row"><span class="text-body-medium-semibold">근접 (접촉)</span><span class="sensor-status-row__state"><span class="status-label status-label--danger text-body-small-medium">오류</span><span class="sensor-status-row__reason text-body-small-regular">신호 없음 · 3분 전부터</span></span></li>
-          <li class="sensor-status-row"><span class="text-body-medium-semibold">압력</span><span class="sensor-status-row__state"><span class="status-label status-label--none text-body-small-medium">측정 불가</span><span class="sensor-status-row__reason text-body-small-regular">워치로 직접 측정할 수 없음</span></span></li>
+          <li class="sensor-status-row"><span class="text-body-medium-semibold">압력</span><span class="sensor-status-row__state"><span class="status-label status-label--safe text-body-small-medium">정상 작동</span></span></li><!-- 03 구현 19차: 측정 불가 → 정상 작동 -->
         </ul>
         <ul class="settings-list">
           <li>
@@ -244,10 +242,10 @@
           <img class="section-title__icon" src="assets/icons/settings/section-guardian.svg" width="24" height="24" alt="">
           <div class="section-title__texts">
             <h3 class="section-title__title text-title-small-semibold" id="card-guardian">보호자 알림</h3>
-            <p class="section-title__caption text-body-small-regular">동의한 정보만 보호자에게 공유됩니다</p>
           </div>
           <span class="section-title__trailing"><span class="tag tag--done text-body-small-medium">공유 꺼짐</span></span>
         </div>
+        <p class="body-caption text-body-small-regular">동의한 정보만 보호자에게 공유됩니다</p>
         <ul class="settings-list">
           <li>
             <button class="settings-row" type="button" role="switch" aria-checked="false" aria-labelledby="t-guardian" aria-describedby="d-guardian" data-switch="emergency" data-consent>

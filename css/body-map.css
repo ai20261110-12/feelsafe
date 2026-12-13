@@ -19,11 +19,6 @@
   padding: var(--spacing-inset-2xl) var(--spacing-margin-screen) calc(var(--size-tabbar-height) + var(--spacing-gap-4xl));
 }
 
-/* 3-0의 Section Title 인스턴스는 계약 값 324 (02 설계 3차 C8) */
-.body-map .section-title {
-  width: 324px;
-  max-width: 100%; /* 02 설계 7차 P5 */
-}
 
 /* ---------- 카드 ---------- */
 .bm-card {
@@ -65,17 +60,6 @@
   align-items: center;
   width: 324px;
   max-width: 100%;
-}
-
-.figure__empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 220px;
-  height: 452px; /* 그림 자리를 그대로 둬 아래가 움직이지 않게 한다 */
-  margin: 0;
-  color: var(--foreground-neutral-secondary);
-  text-align: center;
 }
 
 /* ---------- 범례 ---------- */

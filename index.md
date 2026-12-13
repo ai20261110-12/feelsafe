@@ -19,8 +19,8 @@
 ### 화면 뼈대
 - [Header](<Header 컴포넌트 계약.md>): 화면 맨 위의 상태 표시줄, 로고, 알림·프로필 버튼입니다.
 - [Navigation](<Navigation 컴포넌트 계약.md>): 화면 맨 아래 다섯 칸 탭바입니다.
-- [Page Title](<Page Title 컴포넌트 계약.md>): Header 아래의 뒤로 가기, 화면 제목, 설명, 예시 데이터 표시입니다.
-- [Section Title](<Section Title 컴포넌트 계약.md>): 카드 안 묶음 제목과 설명, 오른쪽 표시입니다.
+- [Page Title](<Page Title 컴포넌트 계약.md>): Header 아래의 뒤로 가기(선택)와 화면 제목 한 줄입니다.
+- [Section Title](<Section Title 컴포넌트 계약.md>): 카드 안 묶음 제목 한 줄입니다(아이콘 선택 + 제목 + 오른쪽 표시 선택).
 
 ### 동작
 - [Button](<Button 컴포넌트 계약.md>): 화면의 주요 행동과 보조 행동을 실행하는 버튼입니다.

@@ -48,7 +48,7 @@
     });
   }
 
-  /* ---------- 보기: 전면 그림은 시안이 없어 안내만 (C1) ---------- */
+  /* ---------- 보기: 전면 · 후면 그림 바꾸기 (03 구현 11차) ---------- */
   setupRadioGroup(document.querySelector('[data-group="view"]'), function (radio) {
     var front = radio.dataset.value === 'front';
     $('figure-back').hidden = front;
@@ -81,9 +81,10 @@
     var items = historyItems.filter(function (li) { return li.dataset.part === id; });
     var latest = items[0]; // 목록은 최신이 위
     var hasMetrics = id === 'sacrum';
+    var side = part.closest('#figure-front') ? '전면' : '후면'; // S2
 
     $('detail-title').textContent = name;
-    $('detail-caption').textContent = latest ? '후면 · 최근 발생 ' + itemWhen(latest) : '후면';
+    $('detail-caption').textContent = latest ? side + ' · 최근 발생 ' + itemWhen(latest) : side;
 
     var label = $('detail-status');
     label.className = 'status-label text-body-small-medium' + (status === 'safe' ? '' : ' status-label--' + status);
@@ -115,6 +116,7 @@
   }
 
   setupRadioGroup($('figure-back'), showDetail);
+  setupRadioGroup($('figure-front'), showDetail); // 같은 부위(팔 · 손 · 다리)는 같은 이력을 보여 준다 (S3)
 
   /* ---------- 위험 이력 기간 (E6: 오늘 = 12월 8일) ---------- */
   setupRadioGroup(document.querySelector('[data-group="period"]'), function (radio) {

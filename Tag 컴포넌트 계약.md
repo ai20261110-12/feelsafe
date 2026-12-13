@@ -16,7 +16,7 @@
 
 **가져오는 방법**
 - 같은 파일: Assets 패널 → Local components → `Tag`
-- Section Title의 오른쪽 표시, Page Title의 예시 데이터 표시, History Item의 오른쪽 표시 안에도 들어 있습니다.
+- Section Title의 오른쪽 표시, History Item의 오른쪽 표시 안에도 들어 있습니다. (Page Title 안의 예시 데이터 표시는 2026-12-10 컴포넌트에서 빠짐)
 
 **코드에서 쓰는 이름**
 
@@ -134,3 +134,4 @@
 | 2026-12-08 | 첫 작성. 시안의 임시 Tag/*, Method Tag, Example Banner를 컴포넌트로 만듦. Kind 5종 |
 | 2026-12-10 | 화면 번호 변경 반영(신체 지도 3-0, 기록 4-x, 설정 5-x, 마이페이지 6-x), 점검 결과 다시 셈 |
 | 2026-12-10 | Page Title 안 예시 데이터 표시(Example Banner)로 다시 넣음 |
+| 2026-12-10 | Page Title에서 예시 데이터 표시가 빠진 것을 반영 |
